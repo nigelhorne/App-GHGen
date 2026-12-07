@@ -4,6 +4,7 @@ Revision history for App-GHGen
 	[ Enhancements ]
 	- ghgen generate records --os and --versions as an "# Options:" comment
 	  on the line under "# Created by" in generated Perl workflows
+	- Updated to actions-setup-perl to 1.44.6
 
 0.13	Fri Nov 20 04:24:16 PM EST 2026
 	[ Enhancements ]
