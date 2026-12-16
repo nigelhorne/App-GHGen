@@ -1,5 +1,9 @@
 Revision history for App-GHGen
 
+0.15
+	[ Enhancements ]
+	- Updated to actions-setup-perl to 1.44.6
+
 0.14	Tue Dec 15 08:32:12 PM EST 2026
 	[ Enhancements ]
 	- ghgen generate records --os and --versions as an "# Options:" comment
