@@ -4,7 +4,7 @@ App::GHGen - GitHub Actions workflow generator, analyzer, and optimizer
 
 ## Version
 
-Version 0.13
+Version 0.14
 
 ## Synopsis
 
@@ -178,7 +178,7 @@ When `--os` and/or `--versions` is given for a Perl workflow, the options
 are recorded as a comment on the line under the `# Created by` comment, so
 the generated file shows how it was produced:
 
-```yaml
+```
 ---
 # Created by App::GHGen::PerlCustomizer
 # Options: --os=linux,macos --versions=5.40,5.42
@@ -559,7 +559,7 @@ ghgen generate --type=perl --customize
 **Generated workflow step order:**
 
 - 1. `actions/checkout@v6`
-- 2. Setup Perl - `shogo82148/actions-setup-perl@v1.44.5`
+- 2. Setup Perl - `shogo82148/actions-setup-perl@v1.44.6`
 - 3. Cache CPAN modules - `actions/cache@v5`
 - 4. Install cpanm and `local::lib`
 - 5. Install project dependencies
@@ -1186,7 +1186,7 @@ interface lives in the submodules, each documented in its own POD:
 #### Formal Specification
 
 ```
-VERSION : seq CHAR           (the release version, e.g. "0.13")
+VERSION : seq CHAR           (the release version, e.g. "0.14")
 
 ∀ m ∈ { App::GHGen::* } • m.VERSION = App::GHGen.VERSION
 ```

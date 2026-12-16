@@ -22,11 +22,11 @@ App::GHGen - GitHub Actions workflow generator, analyzer, and optimizer
 
 =head1 VERSION
 
-Version 0.13
+Version 0.14
 
 =cut
 
-our $VERSION = '0.13';
+our $VERSION = '0.14';
 
 =head1 SYNOPSIS
 
@@ -1447,7 +1447,7 @@ interface lives in the submodules, each documented in its own POD:
 
 =head3 FORMAL SPECIFICATION
 
-    VERSION : seq CHAR           (the release version, e.g. "0.13")
+    VERSION : seq CHAR           (the release version, e.g. "0.14")
 
     ∀ m ∈ { App::GHGen::* } • m.VERSION = App::GHGen.VERSION
 
