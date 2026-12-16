@@ -2,7 +2,7 @@
 # Created by App::GHGen::PerlCustomizer
 name: Perl CI
 
-'on':
+"on":
   push:
     branches:
       - main
@@ -22,7 +22,7 @@ permissions:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -31,13 +31,10 @@ jobs:
           - macos-latest
           - windows-latest
         perl:
-          - '5.36'
-          - '5.38'
-          - '5.40'
-          - '5.42'
-        exclude:
-          - os: windows-latest
-            perl: '5.40'
+          - "5.36"
+          - "5.38"
+          - "5.40"
+          - "5.42"
     name: Perl ${{ matrix.perl }} on ${{ matrix.os }}
     env:
       AUTOMATED_TESTING: 1
@@ -48,9 +45,13 @@ jobs:
 
       - name: Setup Perl
         id: setup-perl
-        uses: shogo82148/actions-setup-perl@v1.44.5
+        uses: shogo82148/actions-setup-perl@v1.44.6
         with:
           perl-version: ${{ matrix.perl }}
+          # The default Windows 5.40 build cannot load XS modules ("loadable library
+          # and perl binaries are mismatched"), so use Strawberry Perl there.
+          # https://github.com/shogo82148/actions-setup-perl/issues/2310
+          distribution: ${{ (runner.os == 'Windows' && matrix.perl == '5.40') && 'strawberry' || 'default' }}
 
       - name: Get exact Perl binary version for cache key
         id: perl-version
@@ -87,12 +88,17 @@ jobs:
         if: runner.os == 'Windows'
         run: cpanm --notest App::cpanminus local::lib
 
+      - name: Install DB_File, needed for a lot of CPAN modules
+        if: runner.os == 'Linux'
+        run: |
+           sudo apt update
+           sudo apt install libdb-dev libperl-dev
       - name: Install dependencies
         if: runner.os != 'Windows'
         shell: bash
         run: |
-          eval $(perl -I ~/perl5/lib/perl5 -Mlocal::lib)
-          cpanm --notest --installdeps .
+          eval "$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)"
+          cpanm --notest --installdeps --verbose .
 
       - name: Install dependencies (Windows)
         if: runner.os == 'Windows'
@@ -101,7 +107,7 @@ jobs:
           @echo off
           set "PATH=%USERPROFILE%\perl5\bin;%PATH%"
           set "PERL5LIB=%USERPROFILE%\perl5\lib\perl5"
-          cpanm --notest --installdeps .
+          cpanm --notest --installdeps --verbose .
 
       - name: Reinstall YAML::XS against current Perl (Windows)
         if: runner.os == 'Windows'
@@ -140,7 +146,7 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: |
-          eval $(perl -I ~/perl5/lib/perl5 -Mlocal::lib)
+          eval "$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)"
           prove -lr t/
 
       - name: Run tests (Windows)
@@ -156,7 +162,7 @@ jobs:
         if: matrix.perl == '5.42' && matrix.os == 'ubuntu-latest'
         continue-on-error: true
         run: |
-          eval $(perl -I ~/perl5/lib/perl5 -Mlocal::lib)
+          eval "$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)"
           cpanm --notest Perl::Critic
           perlcritic --severity 3 lib/ || true
         shell: bash
@@ -165,15 +171,15 @@ jobs:
         if: matrix.perl == '5.42' && matrix.os == 'ubuntu-latest'
         continue-on-error: true
         run: |
-          eval $(perl -I ~/perl5/lib/perl5 -Mlocal::lib)
+          eval "$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)"
           cpanm --notest App::perlimports
-          find lib -name '*.pm' | xargs perlimports --lint
+          find lib -name '*.pm' -print0 | xargs -0 perlimports --lint
         shell: bash
 
       - name: Test coverage
         if: matrix.perl == '5.42' && matrix.os == 'ubuntu-latest'
         run: |
-          eval $(perl -I ~/perl5/lib/perl5 -Mlocal::lib)
+          eval "$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)"
           cpanm --notest Devel::Cover
           cover -delete
           HARNESS_PERL_SWITCHES=-MDevel::Cover prove -lr t/
