@@ -355,7 +355,7 @@ Approximate LCSAJ segments: 29<br>
 </span><span class="">   14: 	generate_custom_perl_workflow
 </span><span class="">   15: );
 </span><span class="">   16: 
-</span><span class="">   17: our $VERSION = &#39;0.13&#39;;
+</span><span class="">   17: our $VERSION = &#39;0.14&#39;;
 </span><span class="">   18: 
 </span><span class="">   19: Readonly my $DEFAULT_TIMEOUT_MINUTES =&gt; 60;
 </span><span class="">   20: 
@@ -713,298 +713,297 @@ Approximate LCSAJ segments: 29<br>
 </span><span class="">  372: 	for my $os (@os) {
 </span><span class="">  373: 		$yaml .= &quot;          - $os\n&quot;;
 </span><span class="">  374: 	}
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">375 → 376 → 385</span></span>  375: 	$yaml .= &quot;        perl:\n&quot;;
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">375 → 376 → 379</span></span>  375: 	$yaml .= &quot;        perl:\n&quot;;
 </span><span class="">  376: 	for my $version (@perl_versions) {
 </span><span class="">  377: 		$yaml .= &quot;          - \&quot;$version\&quot;\n&quot;;
 </span><span class="">  378: 	}
-</span><span class="">  379: 	# shogo82148/build-perl perl-5.40.4-thr-win32-x64.zip ships a perl.exe and a
-</span><span class="">  380: 	# libperl540.a from two different builds.  Any XS module compiled against that
-</span><span class="">  381: 	# libperl540.a (key 0x12c00080) mismatches the running perl.exe (needs
-</span><span class="">  382: 	# 0x12d00080).  Even Win32::Process (a core Windows XS module bundled in the
-</span><span class="">  383: 	# zip) fails to load, so no XS-using test can pass on this combination.
-</span><span class="">  384: 	# Exclude until the upstream distribution is fixed.
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">385 → 385 → 390</span></span>  385: 	if ((grep { $_ eq &#39;5.40&#39; } @perl_versions) &amp;&amp; (grep { $_ eq &#39;windows-latest&#39; } @os)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  386: 		$yaml .= &quot;        exclude:\n&quot;;
-</span><span class="">  387: 		$yaml .= &quot;          - os: windows-latest\n&quot;;
-</span><span class="">  388: 		$yaml .= &quot;            perl: \&quot;5.40\&quot;\n&quot;;
-</span><span class="">  389: 	}
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">390 → 449 → 457</span></span>  390: 	$yaml .= &quot;    name: Perl \${{ matrix.perl }} on \${{ matrix.os }}\n&quot;;
-</span><span class="">  391: 	$yaml .= &quot;    env:\n&quot;;
-</span><span class="">  392: 	$yaml .= &quot;      AUTOMATED_TESTING: 1\n&quot;;
-</span><span class="">  393: 	$yaml .= &quot;      NO_NETWORK_TESTING: 1\n&quot;;
-</span><span class="">  394: 	$yaml .= &quot;      NONINTERACTIVE_TESTING: 1\n&quot;;
-</span><span class="">  395: 	$yaml .= &quot;    steps:\n&quot;;
-</span><span class="">  396: 	$yaml .= &quot;      - uses: actions/checkout\@v7\n\n&quot;;
-</span><span class="">  397: 
-</span><span class="">  398: 	$yaml .= &quot;      - name: Setup Perl\n&quot;;
-</span><span class="">  399: 	$yaml .= &quot;        id: setup-perl\n&quot;;
-</span><span class="">  400: 	$yaml .= &quot;        uses: shogo82148/actions-setup-perl\@v1.44.6\n&quot;;
-</span><span class="">  401: 	$yaml .= &quot;        with:\n&quot;;
-</span><span class="">  402: 	$yaml .= &quot;          perl-version: \${{ matrix.perl }}\n\n&quot;;
-</span><span class="">  403: 
-</span><span class="">  404: 	# Hash the actual Perl binary files so the cache key changes whenever the
-</span><span class="">  405: 	# binary changes, even across silent Strawberry Perl re-releases that keep the
-</span><span class="">  406: 	# same $Config{version} string but change the DLL ABI and handshake key.
-</span><span class="">  407: 	# On Windows we hash both perl.exe and the Perl runtime DLL (e.g. perl540.dll)
-</span><span class="">  408: 	# because perl.exe is a thin stub &acirc;&#128;&#148; only the DLL contains the real runtime.
-</span><span class="">  409: 	# shell: perl {0} runs identically on Linux, macOS, and Windows.
-</span><span class="">  410: 	$yaml .= &quot;      - name: Get exact Perl binary version for cache key\n&quot;;
-</span><span class="">  411: 	$yaml .= &quot;        id: perl-version\n&quot;;
-</span><span class="">  412: 	$yaml .= &quot;        shell: perl {0}\n&quot;;
-</span><span class="">  413: 	$yaml .= &quot;        run: |\n&quot;;
-</span><span class="">  414: 	$yaml .= &lt;&lt;&#39;VERSION_STEP&#39;;
-</span><span class="">  415:           use Config;
-</span><span class="">  416:           my @paths = ($^X);
-</span><span class="">  417:           if ($^O eq &#39;MSWin32&#39; &amp;&amp; $Config{libperl}) {
-</span><span class="">  418:               (my $dir = $^X) =~ s{[\\/][^\\/]+$}{};
-</span><span class="">  419:               my $dll = &quot;$dir/$Config{libperl}&quot;;
-</span><span class="">  420:               push @paths, $dll if -f $dll;
-</span><span class="">  421:           }
-</span><span class="">  422:           my $sum = 0;
-</span><span class="">  423:           for my $path (@paths) {
-</span><span class="">  424:               open(my $fh, &#39;&lt;:raw&#39;, $path) or next;
-</span><span class="">  425:               $sum += unpack(&#39;%32C*&#39;, $_) while read $fh, $_, 65536;
-</span><span class="">  426:           }
-</span><span class="">  427:           open(my $out, &#39;&gt;&gt;&#39;, $ENV{GITHUB_OUTPUT}) or die $!;
-</span><span class="">  428:           print $out &quot;version=$Config{version}-$Config{archname}-$sum\n&quot;;
-</span><span class="">  429: 
-</span><span class="">  430: VERSION_STEP
-</span><span class="">  431: 
-</span><span class="">  432: 	$yaml .= &quot;      - name: Cache CPAN modules\n&quot;;
-</span><span class="">  433: 	$yaml .= &quot;        uses: actions/cache\@v6\n&quot;;
-</span><span class="">  434: 	$yaml .= &quot;        with:\n&quot;;
-</span><span class="">  435: 	$yaml .= &quot;          path: ~/perl5\n&quot;;
-</span><span class="">  436: 	$yaml .= &quot;          key: \${{ runner.os }}-perl-\${{ steps.perl-version.outputs.version }}-\${{ hashFiles(&#39;cpanfile&#39;) }}\n&quot;;
-</span><span class="">  437: 	$yaml .= &quot;          restore-keys: |\n&quot;;
-</span><span class="">  438: 	$yaml .= &quot;            \${{ runner.os }}-perl-\${{ steps.perl-version.outputs.version }}-\n\n&quot;;
-</span><span class="">  439: 
-</span><span class="">  440: 	$yaml .= &quot;      - name: Install cpanm and local::lib\n&quot;;
-</span><span class="">  441: 	$yaml .= &quot;        if: runner.os != &#39;Windows&#39;\n&quot;;
-</span><span class="">  442: 	$yaml .= &quot;        run: cpanm --notest --local-lib=~/perl5 local::lib\n\n&quot;;
-</span><span class="">  443: 
-</span><span class="">  444: 	$yaml .= &quot;      - name: Install cpanm and local::lib (Windows)\n&quot;;
-</span><span class="">  445: 	$yaml .= &quot;        if: runner.os == &#39;Windows&#39;\n&quot;;
-</span><span class="">  446: 	$yaml .= &quot;        run: cpanm --notest App::cpanminus local::lib\n\n&quot;;
-</span><span class="">  447: 
-</span><span class="">  448: 	# Many CPAN modules need DB_File, but projects that do not can opt out
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  449: 	if ($install_db_file) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  450: 		$yaml .= &quot;      - name: Install DB_File, needed for a lot of CPAN modules\n&quot;;
-</span><span class="">  451: 		$yaml .= &quot;        if: runner.os == &#39;Linux&#39;\n&quot;;
-</span><span class="">  452: 		$yaml .= &quot;        run: |\n&quot;;
-</span><span class="">  453: 		$yaml .= &quot;           sudo apt update\n&quot;;
-</span><span class="">  454: 		$yaml .= &quot;           sudo apt install libdb-dev libperl-dev\n&quot;;
-</span><span class="">  455: 	}
-</span><span class="">  456: 
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">457 → 491 → 529</span></span>  457: 	$yaml .= &quot;      - name: Install dependencies\n&quot;;
-</span><span class="">  458: 	$yaml .= &quot;        if: runner.os != &#39;Windows&#39;\n&quot;;
-</span><span class="">  459: 	$yaml .= &quot;        shell: bash\n&quot;;
-</span><span class="">  460: 	$yaml .= &quot;        run: |\n&quot;;
-</span><span class="">  461: 	$yaml .= &quot;          eval \&quot;\$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)\&quot;\n&quot;;
-</span><span class="">  462: 	# --verbose stops GitHub Actions cancelling the job for &quot;no activity&quot;
-</span><span class="">  463: 	# when there are a lot of prerequisites; the command is shared by the
-</span><span class="">  464: 	# Unix and Windows install steps
-</span><span class="">  465: 	my $cpanm_install = &#39;cpanm --notest --installdeps&#39; . ($cpanm_verbose ? &#39; --verbose&#39; : &#39;&#39;) . &#39; .&#39;;
-</span><span class="">  466: 	$yaml .= &quot;          $cpanm_install\n\n&quot;;
-</span><span class="">  467: 
-</span><span class="">  468: 	$yaml .= &quot;      - name: Install dependencies (Windows)\n&quot;;
-</span><span class="">  469: 	$yaml .= &quot;        if: runner.os == &#39;Windows&#39;\n&quot;;
-</span><span class="">  470: 	$yaml .= &quot;        shell: cmd\n&quot;;
-</span><span class="">  471: 	$yaml .= &quot;        run: |\n&quot;;
-</span><span class="">  472: 	$yaml .= &quot;          \@echo off\n&quot;;
-</span><span class="">  473: 	$yaml .= &quot;          set \&quot;PATH=%USERPROFILE%\\perl5\\bin;%PATH%\&quot;\n&quot;;
-</span><span class="">  474: 	$yaml .= &quot;          set \&quot;PERL5LIB=%USERPROFILE%\\perl5\\lib\\perl5\&quot;\n&quot;;
-</span><span class="">  475: 	$yaml .= &quot;          $cpanm_install\n\n&quot;;
-</span><span class="">  476: 
-</span><span class="">  477: 	# The shogo82148 Perl distributions bundle pre-compiled XS modules (e.g.
-</span><span class="">  478: 	# YAML::XS) in the Perl zip.  cpanm sees them as &quot;already installed&quot; and
-</span><span class="">  479: 	# skips recompilation, leaving a DLL that may have the wrong handshake key.
-</span><span class="">  480: 	# Force-reinstall YAML::XS into site/lib (which precedes the bundled lib in
-</span><span class="">  481: 	# @INC) to ensure a freshly compiled copy is always used.
-</span><span class="">  482: 	# NOTE: this step cannot rescue a fundamentally broken distribution where
-</span><span class="">  483: 	# libperl540.a and perl.exe themselves are from different builds (as in the
-</span><span class="">  484: 	# shogo82148 perl-5.40.4-thr-win32-x64.zip build) &acirc;&#128;&#148; that case is handled
-</span><span class="">  485: 	# by the matrix exclusion above.
-</span><span class="">  486: 	$yaml .= &quot;      - name: Reinstall YAML::XS against current Perl (Windows)\n&quot;;
-</span><span class="">  487: 	$yaml .= &quot;        if: runner.os == &#39;Windows&#39;\n&quot;;
-</span><span class="">  488: 	$yaml .= &quot;        shell: cmd\n&quot;;
-</span><span class="">  489: 	$yaml .= &quot;        run: cpanm --notest --reinstall YAML::XS\n\n&quot;;
-</span><span class="">  490: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  491: 	if ($enable_linter) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  492: 		$yaml .= &quot;      - name: Lint and syntax check\n&quot;;
-</span><span class="">  493: 		$yaml .= &quot;        shell: perl {0}\n&quot;;
-</span><span class="">  494: 		$yaml .= &quot;        run: |\n&quot;;
-</span><span class="">  495: 		$yaml .= &lt;&lt;&#39;LINT_STEP&#39;;
-</span><span class="">  496:           use strict;
-</span><span class="">  497:           use warnings;
-</span><span class="">  498:           use File::Find;
-</span><span class="">  499:           use lib &#39;lib&#39;;
-</span><span class="">  500:           my @failed;
-</span><span class="">  501:           push @INC, sub { open my $h, &#39;&lt;&#39;, \qq{1;\n}; $h };
-</span><span class="">  502:           my @dirs = grep { -d } qw(lib bin);
-</span><span class="">  503:           @dirs = (&#39;.&#39;) unless @dirs;
-</span><span class="">  504:           find({ wanted =&gt; sub {
-</span><span class="">  505:               return unless -f &amp;&amp; /\.pm$/;
-</span><span class="">  506:               my $file = $File::Find::name;
-</span><span class="">  507:               do $file;
-</span><span class="">  508:               if ($@) {
-</span><span class="">  509:                   warn &quot;Syntax check failed: $file\n&quot;;
-</span><span class="">  510:                   push @failed, $file;
-</span><span class="">  511:               }
-</span><span class="">  512:           }, no_chdir =&gt; 1 }, @dirs);
-</span><span class="">  513: 
-</span><span class="">  514: LINT_STEP
-</span><span class="">  515: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  516: 		if ($enable_linter_unused) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  517: 			$yaml .= &lt;&lt;&#39;UNUSED_CODE&#39;;
-</span><span class="">  518:           if (($ENV{RUNNER_OS} // &#39;&#39;) eq &#39;Linux&#39;) {
-</span><span class="">  519:               system(&#39;cpanm --notest --quiet warnings::unused 2&gt;/dev/null&#39;);
-</span><span class="">  520:               system(&#39;PERL5OPT=-Mwarnings::unused prove -lr t/ 2&gt;&amp;1 | grep -i unused &amp;&amp; true || echo &quot;warnings::unused: no unused variables detected&quot;&#39;);
-</span><span class="">  521:           }
-</span><span class="">  522: 
-</span><span class="">  523: UNUSED_CODE
-</span><span class="">  524: 		}
-</span><span class="">  525: 
-</span><span class="">  526: 		$yaml .= &quot;          exit(\@failed ? 1 : 0);\n\n&quot;;
-</span><span class="">  527: 	}
-</span><span class="">  528: 
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">529 → 545 → 557</span></span>  529: 	$yaml .= &quot;      - name: Run tests\n&quot;;
-</span><span class="">  530: 	$yaml .= &quot;        if: runner.os != &#39;Windows&#39;\n&quot;;
-</span><span class="">  531: 	$yaml .= &quot;        shell: bash\n&quot;;
-</span><span class="">  532: 	$yaml .= &quot;        run: |\n&quot;;
-</span><span class="">  533: 	$yaml .= &quot;          eval \&quot;\$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)\&quot;\n&quot;;
-</span><span class="">  534: 	$yaml .= &quot;          prove -lr t/\n\n&quot;;
-</span><span class="">  535: 
-</span><span class="">  536: 	$yaml .= &quot;      - name: Run tests (Windows)\n&quot;;
-</span><span class="">  537: 	$yaml .= &quot;        if: runner.os == &#39;Windows&#39;\n&quot;;
-</span><span class="">  538: 	$yaml .= &quot;        shell: cmd\n&quot;;
-</span><span class="">  539: 	$yaml .= &quot;        run: |\n&quot;;
-</span><span class="">  540: 	$yaml .= &quot;          \@echo off\n&quot;;
-</span><span class="">  541: 	$yaml .= &quot;          set \&quot;PATH=%USERPROFILE%\\perl5\\bin;%PATH%\&quot;\n&quot;;
-</span><span class="">  542: 	$yaml .= &quot;          set \&quot;PERL5LIB=%USERPROFILE%\\perl5\\lib\\perl5\&quot;\n&quot;;
-</span><span class="">  543: 	$yaml .= &quot;          prove -lr t/\n\n&quot;;
-</span><span class="">  544: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  545: 	if ($enable_critic) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  546: 		my $latest = $perl_versions[-1];
-</span><span class="">  547: 		$yaml .= &quot;      - name: Run Perl::Critic\n&quot;;
-</span><span class="">  548: 		$yaml .= &quot;        if: matrix.perl == &#39;$latest&#39; &amp;&amp; matrix.os == &#39;ubuntu-latest&#39;\n&quot;;
-</span><span class="">  549: 		$yaml .= &quot;        continue-on-error: true\n&quot;;
-</span><span class="">  550: 		$yaml .= &quot;        run: |\n&quot;;
-</span><span class="">  551: 		$yaml .= &quot;          eval \&quot;\$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)\&quot;\n&quot;;
-</span><span class="">  552: 		$yaml .= &quot;          cpanm --notest Perl::Critic\n&quot;;
-</span><span class="">  553: 		$yaml .= &quot;          perlcritic --severity 3 lib/ || true\n&quot;;
-</span><span class="">  554: 		$yaml .= &quot;        shell: bash\n\n&quot;;
-</span><span class="">  555: 	}
-</span><span class="">  556: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">557 → 557 → 569</span></span>  557: 	if ($enable_perlimports) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  558: 		my $latest = $perl_versions[-1];
-</span><span class="">  559: 		$yaml .= &quot;      - name: Check imports with perlimports\n&quot;;
-</span><span class="">  560: 		$yaml .= &quot;        if: matrix.perl == &#39;$latest&#39; &amp;&amp; matrix.os == &#39;ubuntu-latest&#39;\n&quot;;
-</span><span class="">  561: 		$yaml .= &quot;        continue-on-error: true\n&quot;;
-</span><span class="">  562: 		$yaml .= &quot;        run: |\n&quot;;
-</span><span class="">  563: 		$yaml .= &quot;          eval \&quot;\$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)\&quot;\n&quot;;
-</span><span class="">  564: 		$yaml .= &quot;          cpanm --notest App::perlimports\n&quot;;
-</span><span class="">  565: 		$yaml .= &quot;          find lib -name &#39;*.pm&#39; -print0 | xargs -0 perlimports --lint\n&quot;;
-</span><span class="">  566: 		$yaml .= &quot;        shell: bash\n\n&quot;;
-</span><span class="">  567: 	}
-</span><span class="">  568: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">569 → 569 → 582</span></span>  569: 	if ($enable_coverage) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  570: 		my $latest = $perl_versions[-1];
-</span><span class="">  571: 		$yaml .= &quot;      - name: Test coverage\n&quot;;
-</span><span class="">  572: 		$yaml .= &quot;        if: matrix.perl == &#39;$latest&#39; &amp;&amp; matrix.os == &#39;ubuntu-latest&#39;\n&quot;;
-</span><span class="">  573: 		$yaml .= &quot;        run: |\n&quot;;
-</span><span class="">  574: 		$yaml .= &quot;          eval \&quot;\$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)\&quot;\n&quot;;
-</span><span class="">  575: 		$yaml .= &quot;          cpanm --notest Devel::Cover\n&quot;;
-</span><span class="">  576: 		$yaml .= &quot;          cover -delete\n&quot;;
-</span><span class="">  577: 		$yaml .= &quot;          HARNESS_PERL_SWITCHES=-MDevel::Cover prove -lr t/\n&quot;;
-</span><span class="">  578: 		$yaml .= &quot;          cover\n&quot;;
-</span><span class="">  579: 		$yaml .= &quot;        shell: bash\n&quot;;
-</span><span class="">  580: 	}
-</span><span class="">  581: 
-</span><span class="">  582: 	$yaml .= &lt;&lt;&#39;YAML&#39;;
-</span><span class="">  583: 
-</span><span class="">  584:       - name: Show cpanm build log on failure (Windows)
-</span><span class="">  585:         if: runner.os == &#39;Windows&#39; &amp;&amp; failure()
-</span><span class="">  586:         shell: pwsh
-</span><span class="">  587:         run: Get-Content &quot;$env:USERPROFILE\.cpanm\work\*\build.log&quot; -Tail 100
-</span><span class="">  588: 
-</span><span class="">  589:       - name: Show cpanm build log on failure (non-Windows)
-</span><span class="">  590:         if: runner.os != &#39;Windows&#39; &amp;&amp; failure()
-</span><span class="">  591:         run: tail -100 &quot;$HOME/.cpanm/work/*/build.log&quot;
-</span><span class="">  592: YAML
-</span><span class="">  593: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  594: 	return $yaml;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  595: }
-</span><span class="">  596: 
-</span><span class="">  597: sub _get_perl_versions($min, $max) {
-</span><span class="">  598: 	# All available Perl versions in descending order.
-</span><span class="">  599: 	# 5.44 is listed so projects can opt in via max_perl_version =&gt; &#39;5.44&#39;,
-</span><span class="">  600: 	# but it is not included in the default matrix (max defaults to 5.42).
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">601 → 608 → 615</span></span>  601: 	my @all_versions = qw(5.44 5.42 5.40 5.38 5.36 5.34 5.32 5.30 5.28 5.26 5.24 5.22);
-</span><span class="">  602: 
-</span><span class="">  603: 	# Normalize version strings for comparison
-</span><span class="">  604: 	my $min_normalized = _normalize_version($min);
-</span><span class="">  605: 	my $max_normalized = _normalize_version($max);
-</span><span class="">  606: 
-</span><span class="">  607: 	my @selected;
-</span><span class="">  608: 	for my $version (@all_versions) {
-</span><span class="">  609: 		my $v_normalized = _normalize_version($version);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  610: 		if ($v_normalized &gt;= $min_normalized &amp;&amp; $v_normalized &lt;= $max_normalized) {
-</span><p> <b> Mutants (Total: 7, Killed: 7, Survived: 0)</b><p><span class="">  611: 			push @selected, $version;
-</span><span class="">  612: 		}
-</span><span class="">  613: 	}
-</span><span class="">  614: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  615: 	return reverse @selected;	# Return in ascending order
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  616: }
-</span><span class="">  617: 
-</span><span class="">  618: sub _normalize_version($version) {
-</span><span class="">  619: 	# Convert &quot;5.036&quot; or &quot;5.36&quot; to comparable number
-</span><span class="">  620: 	$version =~ s/^v?//;
-</span><span class="">  621: 	my @parts = split /\./, $version;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  622: 	return sprintf(&#39;%d.%03d&#39;, $parts[0] // 5, $parts[1] // 0);
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  623: }
-</span><span class="">  624: 
-</span><span class="">  625: =head1 LIMITATIONS
-</span><span class="">  626: 
-</span><span class="">  627: =head2 Windows + Perl 5.40 excluded from the generated matrix
-</span><span class="">  628: 
-</span><span class="">  629: The shogo82148 C&lt;perl-5.40.4-thr-win32-x64.zip&gt; distribution ships a
-</span><span class="">  630: C&lt;perl.exe&gt; and a C&lt;libperl540.a&gt; from two different builds.  Any XS module
-</span><span class="">  631: compiled against that C&lt;libperl540.a&gt; receives handshake key
-</span><span class="">  632: C&lt;0x12c00080&gt;, but C&lt;perl.exe&gt; needs C&lt;0x12d00080&gt;.  Even
-</span><span class="">  633: C&lt;Win32::Process&gt; - a core Windows XS module bundled in the zip and loaded
-</span><span class="">  634: transitively by C&lt;IPC::System::Simple&gt; - fails to load with this mismatch,
-</span><span class="">  635: so no XS-using test can pass on this combination.
-</span><span class="">  636: 
-</span><span class="">  637: Recompiling XS modules (e.g. via C&lt;cpanm --reinstall YAML::XS&gt;) does not
-</span><span class="">  638: help: the compilation itself links against the broken C&lt;libperl540.a&gt; and
-</span><span class="">  639: inherits the wrong key.
-</span><span class="">  640: 
-</span><span class="">  641: The generated workflow therefore includes a C&lt;matrix.exclude&gt; entry for
-</span><span class="">  642: C&lt;{os: windows-latest, perl: &#39;5.40&#39;}&gt;.  This entry is only emitted when
-</span><span class="">  643: both C&lt;windows-latest&gt; and C&lt;5.40&gt; are present in the matrix, so workflows
-</span><span class="">  644: that restrict their OS or Perl lists are unaffected.
-</span><span class="">  645: 
-</span><span class="">  646: Remove the exclusion once the upstream shogo82148/build-perl distribution
-</span><span class="">  647: is fixed and the C&lt;perl.exe&gt; and C&lt;libperl540.a&gt; in the 5.40.x zip are
-</span><span class="">  648: built from the same source tree.
-</span><span class="">  649: 
-</span><span class="">  650: See L&lt;https://github.com/shogo82148/actions-setup-perl/issues/2310&gt; for further information.
-</span><span class="">  651: 
-</span><span class="">  652: =head1 AUTHOR
-</span><span class="">  653: 
-</span><span class="">  654: Nigel Horne E&lt;lt&gt;njh@nigelhorne.comE&lt;gt&gt;
-</span><span class="">  655: 
-</span><span class="">  656: L&lt;https://github.com/nigelhorne&gt;
-</span><span class="">  657: 
-</span><span class="">  658: =head1 LICENSE
-</span><span class="">  659: 
-</span><span class="">  660: Usage is subject to the GPL2 licence terms.
-</span><span class="">  661: If you use it,
-</span><span class="">  662: please let me know.
-</span><span class="">  663: 
-</span><span class="">  664: =cut
-</span><span class="">  665: 
-</span><span class="">  666: 1;
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">379 → 397 → 403</span></span>  379: 	$yaml .= &quot;    name: Perl \${{ matrix.perl }} on \${{ matrix.os }}\n&quot;;
+</span><span class="">  380: 	$yaml .= &quot;    env:\n&quot;;
+</span><span class="">  381: 	$yaml .= &quot;      AUTOMATED_TESTING: 1\n&quot;;
+</span><span class="">  382: 	$yaml .= &quot;      NO_NETWORK_TESTING: 1\n&quot;;
+</span><span class="">  383: 	$yaml .= &quot;      NONINTERACTIVE_TESTING: 1\n&quot;;
+</span><span class="">  384: 	$yaml .= &quot;    steps:\n&quot;;
+</span><span class="">  385: 	$yaml .= &quot;      - uses: actions/checkout\@v7\n\n&quot;;
+</span><span class="">  386: 
+</span><span class="">  387: 	$yaml .= &quot;      - name: Setup Perl\n&quot;;
+</span><span class="">  388: 	$yaml .= &quot;        id: setup-perl\n&quot;;
+</span><span class="">  389: 	$yaml .= &quot;        uses: shogo82148/actions-setup-perl\@v1.44.6\n&quot;;
+</span><span class="">  390: 	$yaml .= &quot;        with:\n&quot;;
+</span><span class="">  391: 	$yaml .= &quot;          perl-version: \${{ matrix.perl }}\n&quot;;
+</span><span class="">  392: 	# shogo82148/build-perl perl-5.40.4-thr-win32-x64.zip ships a perl.exe and a
+</span><span class="">  393: 	# libperl540.a from two different builds.  Any XS module compiled against that
+</span><span class="">  394: 	# libperl540.a (key 0x12c00080) mismatches the running perl.exe (needs
+</span><span class="">  395: 	# 0x12d00080), so no XS-using test can pass on the default distribution.
+</span><span class="">  396: 	# Strawberry Perl is a separate build, so use it for that one combination.
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  397: 	if ((grep { $_ eq &#39;5.40&#39; } @perl_versions) &amp;&amp; (grep { $_ eq &#39;windows-latest&#39; } @os)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  398: 		$yaml .= &quot;          # The default Windows 5.40 build cannot load XS modules (\&quot;loadable library\n&quot;;
+</span><span class="">  399: 		$yaml .= &quot;          # and perl binaries are mismatched\&quot;), so use Strawberry Perl there.\n&quot;;
+</span><span class="">  400: 		$yaml .= &quot;          # https://github.com/shogo82148/actions-setup-perl/issues/2310\n&quot;;
+</span><span class="">  401: 		$yaml .= &quot;          distribution: \${{ (runner.os == &#39;Windows&#39; &amp;&amp; matrix.perl == &#39;5.40&#39;) &amp;&amp; &#39;strawberry&#39; || &#39;default&#39; }}\n&quot;;
+</span><span class="">  402: 	}
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">403 → 450 → 458</span></span>  403: 	$yaml .= &quot;\n&quot;;
+</span><span class="">  404: 
+</span><span class="">  405: 	# Hash the actual Perl binary files so the cache key changes whenever the
+</span><span class="">  406: 	# binary changes, even across silent Strawberry Perl re-releases that keep the
+</span><span class="">  407: 	# same $Config{version} string but change the DLL ABI and handshake key.
+</span><span class="">  408: 	# On Windows we hash both perl.exe and the Perl runtime DLL (e.g. perl540.dll)
+</span><span class="">  409: 	# because perl.exe is a thin stub &acirc;&#128;&#148; only the DLL contains the real runtime.
+</span><span class="">  410: 	# shell: perl {0} runs identically on Linux, macOS, and Windows.
+</span><span class="">  411: 	$yaml .= &quot;      - name: Get exact Perl binary version for cache key\n&quot;;
+</span><span class="">  412: 	$yaml .= &quot;        id: perl-version\n&quot;;
+</span><span class="">  413: 	$yaml .= &quot;        shell: perl {0}\n&quot;;
+</span><span class="">  414: 	$yaml .= &quot;        run: |\n&quot;;
+</span><span class="">  415: 	$yaml .= &lt;&lt;&#39;VERSION_STEP&#39;;
+</span><span class="">  416:           use Config;
+</span><span class="">  417:           my @paths = ($^X);
+</span><span class="">  418:           if ($^O eq &#39;MSWin32&#39; &amp;&amp; $Config{libperl}) {
+</span><span class="">  419:               (my $dir = $^X) =~ s{[\\/][^\\/]+$}{};
+</span><span class="">  420:               my $dll = &quot;$dir/$Config{libperl}&quot;;
+</span><span class="">  421:               push @paths, $dll if -f $dll;
+</span><span class="">  422:           }
+</span><span class="">  423:           my $sum = 0;
+</span><span class="">  424:           for my $path (@paths) {
+</span><span class="">  425:               open(my $fh, &#39;&lt;:raw&#39;, $path) or next;
+</span><span class="">  426:               $sum += unpack(&#39;%32C*&#39;, $_) while read $fh, $_, 65536;
+</span><span class="">  427:           }
+</span><span class="">  428:           open(my $out, &#39;&gt;&gt;&#39;, $ENV{GITHUB_OUTPUT}) or die $!;
+</span><span class="">  429:           print $out &quot;version=$Config{version}-$Config{archname}-$sum\n&quot;;
+</span><span class="">  430: 
+</span><span class="">  431: VERSION_STEP
+</span><span class="">  432: 
+</span><span class="">  433: 	$yaml .= &quot;      - name: Cache CPAN modules\n&quot;;
+</span><span class="">  434: 	$yaml .= &quot;        uses: actions/cache\@v6\n&quot;;
+</span><span class="">  435: 	$yaml .= &quot;        with:\n&quot;;
+</span><span class="">  436: 	$yaml .= &quot;          path: ~/perl5\n&quot;;
+</span><span class="">  437: 	$yaml .= &quot;          key: \${{ runner.os }}-perl-\${{ steps.perl-version.outputs.version }}-\${{ hashFiles(&#39;cpanfile&#39;) }}\n&quot;;
+</span><span class="">  438: 	$yaml .= &quot;          restore-keys: |\n&quot;;
+</span><span class="">  439: 	$yaml .= &quot;            \${{ runner.os }}-perl-\${{ steps.perl-version.outputs.version }}-\n\n&quot;;
+</span><span class="">  440: 
+</span><span class="">  441: 	$yaml .= &quot;      - name: Install cpanm and local::lib\n&quot;;
+</span><span class="">  442: 	$yaml .= &quot;        if: runner.os != &#39;Windows&#39;\n&quot;;
+</span><span class="">  443: 	$yaml .= &quot;        run: cpanm --notest --local-lib=~/perl5 local::lib\n\n&quot;;
+</span><span class="">  444: 
+</span><span class="">  445: 	$yaml .= &quot;      - name: Install cpanm and local::lib (Windows)\n&quot;;
+</span><span class="">  446: 	$yaml .= &quot;        if: runner.os == &#39;Windows&#39;\n&quot;;
+</span><span class="">  447: 	$yaml .= &quot;        run: cpanm --notest App::cpanminus local::lib\n\n&quot;;
+</span><span class="">  448: 
+</span><span class="">  449: 	# Many CPAN modules need DB_File, but projects that do not can opt out
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  450: 	if ($install_db_file) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  451: 		$yaml .= &quot;      - name: Install DB_File, needed for a lot of CPAN modules\n&quot;;
+</span><span class="">  452: 		$yaml .= &quot;        if: runner.os == &#39;Linux&#39;\n&quot;;
+</span><span class="">  453: 		$yaml .= &quot;        run: |\n&quot;;
+</span><span class="">  454: 		$yaml .= &quot;           sudo apt update\n&quot;;
+</span><span class="">  455: 		$yaml .= &quot;           sudo apt install libdb-dev libperl-dev\n&quot;;
+</span><span class="">  456: 	}
+</span><span class="">  457: 
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">458 → 492 → 530</span></span>  458: 	$yaml .= &quot;      - name: Install dependencies\n&quot;;
+</span><span class="">  459: 	$yaml .= &quot;        if: runner.os != &#39;Windows&#39;\n&quot;;
+</span><span class="">  460: 	$yaml .= &quot;        shell: bash\n&quot;;
+</span><span class="">  461: 	$yaml .= &quot;        run: |\n&quot;;
+</span><span class="">  462: 	$yaml .= &quot;          eval \&quot;\$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)\&quot;\n&quot;;
+</span><span class="">  463: 	# --verbose stops GitHub Actions cancelling the job for &quot;no activity&quot;
+</span><span class="">  464: 	# when there are a lot of prerequisites; the command is shared by the
+</span><span class="">  465: 	# Unix and Windows install steps
+</span><span class="">  466: 	my $cpanm_install = &#39;cpanm --notest --installdeps&#39; . ($cpanm_verbose ? &#39; --verbose&#39; : &#39;&#39;) . &#39; .&#39;;
+</span><span class="">  467: 	$yaml .= &quot;          $cpanm_install\n\n&quot;;
+</span><span class="">  468: 
+</span><span class="">  469: 	$yaml .= &quot;      - name: Install dependencies (Windows)\n&quot;;
+</span><span class="">  470: 	$yaml .= &quot;        if: runner.os == &#39;Windows&#39;\n&quot;;
+</span><span class="">  471: 	$yaml .= &quot;        shell: cmd\n&quot;;
+</span><span class="">  472: 	$yaml .= &quot;        run: |\n&quot;;
+</span><span class="">  473: 	$yaml .= &quot;          \@echo off\n&quot;;
+</span><span class="">  474: 	$yaml .= &quot;          set \&quot;PATH=%USERPROFILE%\\perl5\\bin;%PATH%\&quot;\n&quot;;
+</span><span class="">  475: 	$yaml .= &quot;          set \&quot;PERL5LIB=%USERPROFILE%\\perl5\\lib\\perl5\&quot;\n&quot;;
+</span><span class="">  476: 	$yaml .= &quot;          $cpanm_install\n\n&quot;;
+</span><span class="">  477: 
+</span><span class="">  478: 	# The shogo82148 Perl distributions bundle pre-compiled XS modules (e.g.
+</span><span class="">  479: 	# YAML::XS) in the Perl zip.  cpanm sees them as &quot;already installed&quot; and
+</span><span class="">  480: 	# skips recompilation, leaving a DLL that may have the wrong handshake key.
+</span><span class="">  481: 	# Force-reinstall YAML::XS into site/lib (which precedes the bundled lib in
+</span><span class="">  482: 	# @INC) to ensure a freshly compiled copy is always used.
+</span><span class="">  483: 	# NOTE: this step cannot rescue a fundamentally broken distribution where
+</span><span class="">  484: 	# libperl540.a and perl.exe themselves are from different builds (as in the
+</span><span class="">  485: 	# shogo82148 perl-5.40.4-thr-win32-x64.zip build) &acirc;&#128;&#148; that case is handled
+</span><span class="">  486: 	# by the matrix exclusion above.
+</span><span class="">  487: 	$yaml .= &quot;      - name: Reinstall YAML::XS against current Perl (Windows)\n&quot;;
+</span><span class="">  488: 	$yaml .= &quot;        if: runner.os == &#39;Windows&#39;\n&quot;;
+</span><span class="">  489: 	$yaml .= &quot;        shell: cmd\n&quot;;
+</span><span class="">  490: 	$yaml .= &quot;        run: cpanm --notest --reinstall YAML::XS\n\n&quot;;
+</span><span class="">  491: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  492: 	if ($enable_linter) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  493: 		$yaml .= &quot;      - name: Lint and syntax check\n&quot;;
+</span><span class="">  494: 		$yaml .= &quot;        shell: perl {0}\n&quot;;
+</span><span class="">  495: 		$yaml .= &quot;        run: |\n&quot;;
+</span><span class="">  496: 		$yaml .= &lt;&lt;&#39;LINT_STEP&#39;;
+</span><span class="">  497:           use strict;
+</span><span class="">  498:           use warnings;
+</span><span class="">  499:           use File::Find;
+</span><span class="">  500:           use lib &#39;lib&#39;;
+</span><span class="">  501:           my @failed;
+</span><span class="">  502:           push @INC, sub { open my $h, &#39;&lt;&#39;, \qq{1;\n}; $h };
+</span><span class="">  503:           my @dirs = grep { -d } qw(lib bin);
+</span><span class="">  504:           @dirs = (&#39;.&#39;) unless @dirs;
+</span><span class="">  505:           find({ wanted =&gt; sub {
+</span><span class="">  506:               return unless -f &amp;&amp; /\.pm$/;
+</span><span class="">  507:               my $file = $File::Find::name;
+</span><span class="">  508:               do $file;
+</span><span class="">  509:               if ($@) {
+</span><span class="">  510:                   warn &quot;Syntax check failed: $file\n&quot;;
+</span><span class="">  511:                   push @failed, $file;
+</span><span class="">  512:               }
+</span><span class="">  513:           }, no_chdir =&gt; 1 }, @dirs);
+</span><span class="">  514: 
+</span><span class="">  515: LINT_STEP
+</span><span class="">  516: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  517: 		if ($enable_linter_unused) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  518: 			$yaml .= &lt;&lt;&#39;UNUSED_CODE&#39;;
+</span><span class="">  519:           if (($ENV{RUNNER_OS} // &#39;&#39;) eq &#39;Linux&#39;) {
+</span><span class="">  520:               system(&#39;cpanm --notest --quiet warnings::unused 2&gt;/dev/null&#39;);
+</span><span class="">  521:               system(&#39;PERL5OPT=-Mwarnings::unused prove -lr t/ 2&gt;&amp;1 | grep -i unused &amp;&amp; true || echo &quot;warnings::unused: no unused variables detected&quot;&#39;);
+</span><span class="">  522:           }
+</span><span class="">  523: 
+</span><span class="">  524: UNUSED_CODE
+</span><span class="">  525: 		}
+</span><span class="">  526: 
+</span><span class="">  527: 		$yaml .= &quot;          exit(\@failed ? 1 : 0);\n\n&quot;;
+</span><span class="">  528: 	}
+</span><span class="">  529: 
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">530 → 546 → 558</span></span>  530: 	$yaml .= &quot;      - name: Run tests\n&quot;;
+</span><span class="">  531: 	$yaml .= &quot;        if: runner.os != &#39;Windows&#39;\n&quot;;
+</span><span class="">  532: 	$yaml .= &quot;        shell: bash\n&quot;;
+</span><span class="">  533: 	$yaml .= &quot;        run: |\n&quot;;
+</span><span class="">  534: 	$yaml .= &quot;          eval \&quot;\$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)\&quot;\n&quot;;
+</span><span class="">  535: 	$yaml .= &quot;          prove -lr t/\n\n&quot;;
+</span><span class="">  536: 
+</span><span class="">  537: 	$yaml .= &quot;      - name: Run tests (Windows)\n&quot;;
+</span><span class="">  538: 	$yaml .= &quot;        if: runner.os == &#39;Windows&#39;\n&quot;;
+</span><span class="">  539: 	$yaml .= &quot;        shell: cmd\n&quot;;
+</span><span class="">  540: 	$yaml .= &quot;        run: |\n&quot;;
+</span><span class="">  541: 	$yaml .= &quot;          \@echo off\n&quot;;
+</span><span class="">  542: 	$yaml .= &quot;          set \&quot;PATH=%USERPROFILE%\\perl5\\bin;%PATH%\&quot;\n&quot;;
+</span><span class="">  543: 	$yaml .= &quot;          set \&quot;PERL5LIB=%USERPROFILE%\\perl5\\lib\\perl5\&quot;\n&quot;;
+</span><span class="">  544: 	$yaml .= &quot;          prove -lr t/\n\n&quot;;
+</span><span class="">  545: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  546: 	if ($enable_critic) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  547: 		my $latest = $perl_versions[-1];
+</span><span class="">  548: 		$yaml .= &quot;      - name: Run Perl::Critic\n&quot;;
+</span><span class="">  549: 		$yaml .= &quot;        if: matrix.perl == &#39;$latest&#39; &amp;&amp; matrix.os == &#39;ubuntu-latest&#39;\n&quot;;
+</span><span class="">  550: 		$yaml .= &quot;        continue-on-error: true\n&quot;;
+</span><span class="">  551: 		$yaml .= &quot;        run: |\n&quot;;
+</span><span class="">  552: 		$yaml .= &quot;          eval \&quot;\$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)\&quot;\n&quot;;
+</span><span class="">  553: 		$yaml .= &quot;          cpanm --notest Perl::Critic\n&quot;;
+</span><span class="">  554: 		$yaml .= &quot;          perlcritic --severity 3 lib/ || true\n&quot;;
+</span><span class="">  555: 		$yaml .= &quot;        shell: bash\n\n&quot;;
+</span><span class="">  556: 	}
+</span><span class="">  557: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">558 → 558 → 570</span></span>  558: 	if ($enable_perlimports) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  559: 		my $latest = $perl_versions[-1];
+</span><span class="">  560: 		$yaml .= &quot;      - name: Check imports with perlimports\n&quot;;
+</span><span class="">  561: 		$yaml .= &quot;        if: matrix.perl == &#39;$latest&#39; &amp;&amp; matrix.os == &#39;ubuntu-latest&#39;\n&quot;;
+</span><span class="">  562: 		$yaml .= &quot;        continue-on-error: true\n&quot;;
+</span><span class="">  563: 		$yaml .= &quot;        run: |\n&quot;;
+</span><span class="">  564: 		$yaml .= &quot;          eval \&quot;\$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)\&quot;\n&quot;;
+</span><span class="">  565: 		$yaml .= &quot;          cpanm --notest App::perlimports\n&quot;;
+</span><span class="">  566: 		$yaml .= &quot;          find lib -name &#39;*.pm&#39; -print0 | xargs -0 perlimports --lint\n&quot;;
+</span><span class="">  567: 		$yaml .= &quot;        shell: bash\n\n&quot;;
+</span><span class="">  568: 	}
+</span><span class="">  569: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">570 → 570 → 583</span></span>  570: 	if ($enable_coverage) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  571: 		my $latest = $perl_versions[-1];
+</span><span class="">  572: 		$yaml .= &quot;      - name: Test coverage\n&quot;;
+</span><span class="">  573: 		$yaml .= &quot;        if: matrix.perl == &#39;$latest&#39; &amp;&amp; matrix.os == &#39;ubuntu-latest&#39;\n&quot;;
+</span><span class="">  574: 		$yaml .= &quot;        run: |\n&quot;;
+</span><span class="">  575: 		$yaml .= &quot;          eval \&quot;\$(perl -I ~/perl5/lib/perl5 -Mlocal::lib)\&quot;\n&quot;;
+</span><span class="">  576: 		$yaml .= &quot;          cpanm --notest Devel::Cover\n&quot;;
+</span><span class="">  577: 		$yaml .= &quot;          cover -delete\n&quot;;
+</span><span class="">  578: 		$yaml .= &quot;          HARNESS_PERL_SWITCHES=-MDevel::Cover prove -lr t/\n&quot;;
+</span><span class="">  579: 		$yaml .= &quot;          cover\n&quot;;
+</span><span class="">  580: 		$yaml .= &quot;        shell: bash\n&quot;;
+</span><span class="">  581: 	}
+</span><span class="">  582: 
+</span><span class="">  583: 	$yaml .= &lt;&lt;&#39;YAML&#39;;
+</span><span class="">  584: 
+</span><span class="">  585:       - name: Show cpanm build log on failure (Windows)
+</span><span class="">  586:         if: runner.os == &#39;Windows&#39; &amp;&amp; failure()
+</span><span class="">  587:         shell: pwsh
+</span><span class="">  588:         run: Get-Content &quot;$env:USERPROFILE\.cpanm\work\*\build.log&quot; -Tail 100
+</span><span class="">  589: 
+</span><span class="">  590:       - name: Show cpanm build log on failure (non-Windows)
+</span><span class="">  591:         if: runner.os != &#39;Windows&#39; &amp;&amp; failure()
+</span><span class="">  592:         run: tail -100 &quot;$HOME/.cpanm/work/*/build.log&quot;
+</span><span class="">  593: YAML
+</span><span class="">  594: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  595: 	return $yaml;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  596: }
+</span><span class="">  597: 
+</span><span class="">  598: sub _get_perl_versions($min, $max) {
+</span><span class="">  599: 	# All available Perl versions in descending order.
+</span><span class="">  600: 	# 5.44 is listed so projects can opt in via max_perl_version =&gt; &#39;5.44&#39;,
+</span><span class="">  601: 	# but it is not included in the default matrix (max defaults to 5.42).
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">602 → 609 → 616</span></span>  602: 	my @all_versions = qw(5.44 5.42 5.40 5.38 5.36 5.34 5.32 5.30 5.28 5.26 5.24 5.22);
+</span><span class="">  603: 
+</span><span class="">  604: 	# Normalize version strings for comparison
+</span><span class="">  605: 	my $min_normalized = _normalize_version($min);
+</span><span class="">  606: 	my $max_normalized = _normalize_version($max);
+</span><span class="">  607: 
+</span><span class="">  608: 	my @selected;
+</span><span class="">  609: 	for my $version (@all_versions) {
+</span><span class="">  610: 		my $v_normalized = _normalize_version($version);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  611: 		if ($v_normalized &gt;= $min_normalized &amp;&amp; $v_normalized &lt;= $max_normalized) {
+</span><p> <b> Mutants (Total: 7, Killed: 7, Survived: 0)</b><p><span class="">  612: 			push @selected, $version;
+</span><span class="">  613: 		}
+</span><span class="">  614: 	}
+</span><span class="">  615: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  616: 	return reverse @selected;	# Return in ascending order
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  617: }
+</span><span class="">  618: 
+</span><span class="">  619: sub _normalize_version($version) {
+</span><span class="">  620: 	# Convert &quot;5.036&quot; or &quot;5.36&quot; to comparable number
+</span><span class="">  621: 	$version =~ s/^v?//;
+</span><span class="">  622: 	my @parts = split /\./, $version;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  623: 	return sprintf(&#39;%d.%03d&#39;, $parts[0] // 5, $parts[1] // 0);
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  624: }
+</span><span class="">  625: 
+</span><span class="">  626: =head1 LIMITATIONS
+</span><span class="">  627: 
+</span><span class="">  628: =head2 Windows + Perl 5.40 uses Strawberry Perl
+</span><span class="">  629: 
+</span><span class="">  630: The shogo82148 C&lt;perl-5.40.4-thr-win32-x64.zip&gt; distribution ships a
+</span><span class="">  631: C&lt;perl.exe&gt; and a C&lt;libperl540.a&gt; from two different builds.  Any XS module
+</span><span class="">  632: compiled against that C&lt;libperl540.a&gt; receives handshake key
+</span><span class="">  633: C&lt;0x12c00080&gt;, but C&lt;perl.exe&gt; needs C&lt;0x12d00080&gt;, so XS modules fail to load
+</span><span class="">  634: with &quot;loadable library and perl binaries are mismatched&quot;.  Recompiling them
+</span><span class="">  635: does not help: the compilation itself links against the broken
+</span><span class="">  636: C&lt;libperl540.a&gt;.
+</span><span class="">  637: 
+</span><span class="">  638: The generated workflow therefore sets C&lt;distribution: strawberry&gt; in the
+</span><span class="">  639: C&lt;Setup Perl&gt; step for C&lt;{os: windows-latest, perl: &#39;5.40&#39;}&gt; only, and the
+</span><span class="">  640: default distribution everywhere else.  The setting is only emitted when both
+</span><span class="">  641: C&lt;windows-latest&gt; and C&lt;5.40&gt; are present in the matrix, so workflows that
+</span><span class="">  642: restrict their OS or Perl lists are unaffected.  (Earlier releases excluded
+</span><span class="">  643: that combination from the matrix instead.)
+</span><span class="">  644: 
+</span><span class="">  645: Remove the setting once the upstream distribution is fixed and the
+</span><span class="">  646: C&lt;perl.exe&gt; and C&lt;libperl540.a&gt; in the 5.40.x zip are built from the same
+</span><span class="">  647: source tree.
+</span><span class="">  648: 
+</span><span class="">  649: See L&lt;https://github.com/shogo82148/actions-setup-perl/issues/2310&gt; for further information.
+</span><span class="">  650: 
+</span><span class="">  651: =head1 AUTHOR
+</span><span class="">  652: 
+</span><span class="">  653: Nigel Horne E&lt;lt&gt;njh@nigelhorne.comE&lt;gt&gt;
+</span><span class="">  654: 
+</span><span class="">  655: L&lt;https://github.com/nigelhorne&gt;
+</span><span class="">  656: 
+</span><span class="">  657: =head1 LICENSE
+</span><span class="">  658: 
+</span><span class="">  659: Usage is subject to the GPL2 licence terms.
+</span><span class="">  660: If you use it,
+</span><span class="">  661: please let me know.
+</span><span class="">  662: 
+</span><span class="">  663: =cut
+</span><span class="">  664: 
+</span><span class="">  665: 1;
 </span></pre>
 
 <script>
