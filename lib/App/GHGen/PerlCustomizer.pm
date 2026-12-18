@@ -585,7 +585,13 @@ UNUSED_CODE
       - name: Show cpanm build log on failure (Windows)
         if: runner.os == 'Windows' && failure()
         shell: pwsh
-        run: Get-Content "$env:USERPROFILE\.cpanm\work\*\build.log" -Tail 100
+        run: |
+          # "Get-Content work\*\build.log -Tail" only showed the last
+          # distribution built, hiding why an earlier "Configure failed"
+          # (no MYMETA) happened.  Show the cpanm log as well.
+          $ErrorActionPreference = 'Continue'
+          Get-Content "$env:USERPROFILE\.cpanm\build.log" -Tail 400
+          Get-Content "$env:USERPROFILE\.cpanm\work\*\build.log" -Tail 100
 
       - name: Show cpanm build log on failure (non-Windows)
         if: runner.os != 'Windows' && failure()
