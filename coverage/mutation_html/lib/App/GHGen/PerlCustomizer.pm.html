@@ -926,84 +926,90 @@ Approximate LCSAJ segments: 29<br>
 </span><span class="">  585:       - name: Show cpanm build log on failure (Windows)
 </span><span class="">  586:         if: runner.os == &#39;Windows&#39; &amp;&amp; failure()
 </span><span class="">  587:         shell: pwsh
-</span><span class="">  588:         run: Get-Content &quot;$env:USERPROFILE\.cpanm\work\*\build.log&quot; -Tail 100
-</span><span class="">  589: 
-</span><span class="">  590:       - name: Show cpanm build log on failure (non-Windows)
-</span><span class="">  591:         if: runner.os != &#39;Windows&#39; &amp;&amp; failure()
-</span><span class="">  592:         run: tail -100 &quot;$HOME/.cpanm/work/*/build.log&quot;
-</span><span class="">  593: YAML
-</span><span class="">  594: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  595: 	return $yaml;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  596: }
-</span><span class="">  597: 
-</span><span class="">  598: sub _get_perl_versions($min, $max) {
-</span><span class="">  599: 	# All available Perl versions in descending order.
-</span><span class="">  600: 	# 5.44 is listed so projects can opt in via max_perl_version =&gt; &#39;5.44&#39;,
-</span><span class="">  601: 	# but it is not included in the default matrix (max defaults to 5.42).
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">602 → 609 → 616</span></span>  602: 	my @all_versions = qw(5.44 5.42 5.40 5.38 5.36 5.34 5.32 5.30 5.28 5.26 5.24 5.22);
+</span><span class="">  588:         run: |
+</span><span class="">  589:           # &quot;Get-Content work\*\build.log -Tail&quot; only showed the last
+</span><span class="">  590:           # distribution built, hiding why an earlier &quot;Configure failed&quot;
+</span><span class="">  591:           # (no MYMETA) happened.  Show the cpanm log as well.
+</span><span class="">  592:           $ErrorActionPreference = &#39;Continue&#39;
+</span><span class="">  593:           Get-Content &quot;$env:USERPROFILE\.cpanm\build.log&quot; -Tail 400
+</span><span class="">  594:           Get-Content &quot;$env:USERPROFILE\.cpanm\work\*\build.log&quot; -Tail 100
+</span><span class="">  595: 
+</span><span class="">  596:       - name: Show cpanm build log on failure (non-Windows)
+</span><span class="">  597:         if: runner.os != &#39;Windows&#39; &amp;&amp; failure()
+</span><span class="">  598:         run: tail -100 &quot;$HOME/.cpanm/work/*/build.log&quot;
+</span><span class="">  599: YAML
+</span><span class="">  600: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  601: 	return $yaml;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  602: }
 </span><span class="">  603: 
-</span><span class="">  604: 	# Normalize version strings for comparison
-</span><span class="">  605: 	my $min_normalized = _normalize_version($min);
-</span><span class="">  606: 	my $max_normalized = _normalize_version($max);
-</span><span class="">  607: 
-</span><span class="">  608: 	my @selected;
-</span><span class="">  609: 	for my $version (@all_versions) {
-</span><span class="">  610: 		my $v_normalized = _normalize_version($version);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  611: 		if ($v_normalized &gt;= $min_normalized &amp;&amp; $v_normalized &lt;= $max_normalized) {
-</span><p> <b> Mutants (Total: 7, Killed: 7, Survived: 0)</b><p><span class="">  612: 			push @selected, $version;
-</span><span class="">  613: 		}
-</span><span class="">  614: 	}
-</span><span class="">  615: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  616: 	return reverse @selected;	# Return in ascending order
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  617: }
-</span><span class="">  618: 
-</span><span class="">  619: sub _normalize_version($version) {
-</span><span class="">  620: 	# Convert &quot;5.036&quot; or &quot;5.36&quot; to comparable number
-</span><span class="">  621: 	$version =~ s/^v?//;
-</span><span class="">  622: 	my @parts = split /\./, $version;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  623: 	return sprintf(&#39;%d.%03d&#39;, $parts[0] // 5, $parts[1] // 0);
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  624: }
-</span><span class="">  625: 
-</span><span class="">  626: =head1 LIMITATIONS
-</span><span class="">  627: 
-</span><span class="">  628: =head2 Windows + Perl 5.40 uses Strawberry Perl
-</span><span class="">  629: 
-</span><span class="">  630: The shogo82148 C&lt;perl-5.40.4-thr-win32-x64.zip&gt; distribution ships a
-</span><span class="">  631: C&lt;perl.exe&gt; and a C&lt;libperl540.a&gt; from two different builds.  Any XS module
-</span><span class="">  632: compiled against that C&lt;libperl540.a&gt; receives handshake key
-</span><span class="">  633: C&lt;0x12c00080&gt;, but C&lt;perl.exe&gt; needs C&lt;0x12d00080&gt;, so XS modules fail to load
-</span><span class="">  634: with &quot;loadable library and perl binaries are mismatched&quot;.  Recompiling them
-</span><span class="">  635: does not help: the compilation itself links against the broken
-</span><span class="">  636: C&lt;libperl540.a&gt;.
-</span><span class="">  637: 
-</span><span class="">  638: The generated workflow therefore sets C&lt;distribution: strawberry&gt; in the
-</span><span class="">  639: C&lt;Setup Perl&gt; step for C&lt;{os: windows-latest, perl: &#39;5.40&#39;}&gt; only, and the
-</span><span class="">  640: default distribution everywhere else.  The setting is only emitted when both
-</span><span class="">  641: C&lt;windows-latest&gt; and C&lt;5.40&gt; are present in the matrix, so workflows that
-</span><span class="">  642: restrict their OS or Perl lists are unaffected.  (Earlier releases excluded
-</span><span class="">  643: that combination from the matrix instead.)
-</span><span class="">  644: 
-</span><span class="">  645: Remove the setting once the upstream distribution is fixed and the
-</span><span class="">  646: C&lt;perl.exe&gt; and C&lt;libperl540.a&gt; in the 5.40.x zip are built from the same
-</span><span class="">  647: source tree.
-</span><span class="">  648: 
-</span><span class="">  649: See L&lt;https://github.com/shogo82148/actions-setup-perl/issues/2310&gt; for further information.
+</span><span class="">  604: sub _get_perl_versions($min, $max) {
+</span><span class="">  605: 	# All available Perl versions in descending order.
+</span><span class="">  606: 	# 5.44 is listed so projects can opt in via max_perl_version =&gt; &#39;5.44&#39;,
+</span><span class="">  607: 	# but it is not included in the default matrix (max defaults to 5.42).
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">608 → 615 → 622</span></span>  608: 	my @all_versions = qw(5.44 5.42 5.40 5.38 5.36 5.34 5.32 5.30 5.28 5.26 5.24 5.22);
+</span><span class="">  609: 
+</span><span class="">  610: 	# Normalize version strings for comparison
+</span><span class="">  611: 	my $min_normalized = _normalize_version($min);
+</span><span class="">  612: 	my $max_normalized = _normalize_version($max);
+</span><span class="">  613: 
+</span><span class="">  614: 	my @selected;
+</span><span class="">  615: 	for my $version (@all_versions) {
+</span><span class="">  616: 		my $v_normalized = _normalize_version($version);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  617: 		if ($v_normalized &gt;= $min_normalized &amp;&amp; $v_normalized &lt;= $max_normalized) {
+</span><p> <b> Mutants (Total: 7, Killed: 7, Survived: 0)</b><p><span class="">  618: 			push @selected, $version;
+</span><span class="">  619: 		}
+</span><span class="">  620: 	}
+</span><span class="">  621: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  622: 	return reverse @selected;	# Return in ascending order
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  623: }
+</span><span class="">  624: 
+</span><span class="">  625: sub _normalize_version($version) {
+</span><span class="">  626: 	# Convert &quot;5.036&quot; or &quot;5.36&quot; to comparable number
+</span><span class="">  627: 	$version =~ s/^v?//;
+</span><span class="">  628: 	my @parts = split /\./, $version;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  629: 	return sprintf(&#39;%d.%03d&#39;, $parts[0] // 5, $parts[1] // 0);
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  630: }
+</span><span class="">  631: 
+</span><span class="">  632: =head1 LIMITATIONS
+</span><span class="">  633: 
+</span><span class="">  634: =head2 Windows + Perl 5.40 uses Strawberry Perl
+</span><span class="">  635: 
+</span><span class="">  636: The shogo82148 C&lt;perl-5.40.4-thr-win32-x64.zip&gt; distribution ships a
+</span><span class="">  637: C&lt;perl.exe&gt; and a C&lt;libperl540.a&gt; from two different builds.  Any XS module
+</span><span class="">  638: compiled against that C&lt;libperl540.a&gt; receives handshake key
+</span><span class="">  639: C&lt;0x12c00080&gt;, but C&lt;perl.exe&gt; needs C&lt;0x12d00080&gt;, so XS modules fail to load
+</span><span class="">  640: with &quot;loadable library and perl binaries are mismatched&quot;.  Recompiling them
+</span><span class="">  641: does not help: the compilation itself links against the broken
+</span><span class="">  642: C&lt;libperl540.a&gt;.
+</span><span class="">  643: 
+</span><span class="">  644: The generated workflow therefore sets C&lt;distribution: strawberry&gt; in the
+</span><span class="">  645: C&lt;Setup Perl&gt; step for C&lt;{os: windows-latest, perl: &#39;5.40&#39;}&gt; only, and the
+</span><span class="">  646: default distribution everywhere else.  The setting is only emitted when both
+</span><span class="">  647: C&lt;windows-latest&gt; and C&lt;5.40&gt; are present in the matrix, so workflows that
+</span><span class="">  648: restrict their OS or Perl lists are unaffected.  (Earlier releases excluded
+</span><span class="">  649: that combination from the matrix instead.)
 </span><span class="">  650: 
-</span><span class="">  651: =head1 AUTHOR
-</span><span class="">  652: 
-</span><span class="">  653: Nigel Horne E&lt;lt&gt;njh@nigelhorne.comE&lt;gt&gt;
+</span><span class="">  651: Remove the setting once the upstream distribution is fixed and the
+</span><span class="">  652: C&lt;perl.exe&gt; and C&lt;libperl540.a&gt; in the 5.40.x zip are built from the same
+</span><span class="">  653: source tree.
 </span><span class="">  654: 
-</span><span class="">  655: L&lt;https://github.com/nigelhorne&gt;
+</span><span class="">  655: See L&lt;https://github.com/shogo82148/actions-setup-perl/issues/2310&gt; for further information.
 </span><span class="">  656: 
-</span><span class="">  657: =head1 LICENSE
+</span><span class="">  657: =head1 AUTHOR
 </span><span class="">  658: 
-</span><span class="">  659: Usage is subject to the GPL2 licence terms.
-</span><span class="">  660: If you use it,
-</span><span class="">  661: please let me know.
+</span><span class="">  659: Nigel Horne E&lt;lt&gt;njh@nigelhorne.comE&lt;gt&gt;
+</span><span class="">  660: 
+</span><span class="">  661: L&lt;https://github.com/nigelhorne&gt;
 </span><span class="">  662: 
-</span><span class="">  663: =cut
+</span><span class="">  663: =head1 LICENSE
 </span><span class="">  664: 
-</span><span class="">  665: 1;
+</span><span class="">  665: Usage is subject to the GPL2 licence terms.
+</span><span class="">  666: If you use it,
+</span><span class="">  667: please let me know.
+</span><span class="">  668: 
+</span><span class="">  669: =cut
+</span><span class="">  670: 
+</span><span class="">  671: 1;
 </span></pre>
 
 <script>
