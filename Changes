@@ -3,6 +3,14 @@ Revision history for App-GHGen
 0.15
 	[ Enhancements ]
 	- Updated to actions-setup-perl to 1.44.6
+	- Perl workflows: Windows with Perl 5.42 now uses Strawberry Perl too.
+	  The default 5.42.3 build crashes when it loads an XS module built in
+	  the job (DBI 1.656, exit code 0xC0000005), so cpanm reports "No MYMETA
+	  file is found after configure" for DBD::SQLite, DBD::CSV and others.
+	[ Bug Fixes ]
+	- The Windows "Show cpanm build log on failure" step now also prints
+	  ~\.cpanm\build.log, since the per-directory logs showed only the last
+	  distribution built.
 
 0.14	Tue Dec 15 08:32:12 PM EST 2026
 	[ Enhancements ]

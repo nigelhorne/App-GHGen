@@ -62,8 +62,9 @@ subtest '--os=linux gives a single-OS matrix' => sub {
 	unlike($yaml, qr/macos-latest|windows-latest/, 'no other runners');
 };
 
-subtest '--os=windows uses Strawberry for 5.40, and does not exclude it' => sub {
+subtest '--os=windows uses Strawberry for 5.40 and 5.42, and does not exclude them' => sub {
 	my ($yaml) = generate('--os=windows');
+	like($yaml, qr/matrix\.perl == '5\.40' \|\| matrix\.perl == '5\.42'/, 'both versions in the condition');
 	like($yaml, qr/-\s+\Q$C{windows}\E/, 'windows present');
 	like($yaml, qr/^\s+distribution: .*'strawberry' \|\| 'default'/m, 'Strawberry distribution set');
 	unlike($yaml, qr/\bexclude:/, 'no exclusion');
