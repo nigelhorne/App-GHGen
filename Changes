@@ -8,6 +8,16 @@ Revision history for App-GHGen
 	  the job (DBI 1.656, exit code 0xC0000005), so cpanm reports "No MYMETA
 	  file is found after configure" for DBD::SQLite, DBD::CSV and others.
 	[ Bug Fixes ]
+	- Tests no longer die on Windows with "Inappropriate I/O control
+	  operation" when a child process exits 255 (CPAN Testers, 0.14).
+	  t/pull_6.t was also giving ghgen invalid YAML, so it never reached the
+	  cost savings it is meant to check.
+	- ghgen analyze --estimate no longer crashes on a workflow file that is
+	  not valid YAML: it reports the file and analyzes the others.
+	- ghgen analyze also reports, rather than crashes on, a file that is valid
+	  YAML but not shaped like a workflow.
+	- ghgen analyze (without --fix) now exits 1 if any file is invalid, and
+	  the summary counts the invalid files.
 	- ghgen analyze --fix now exits 0 when it runs to completion.  It exited 1
 	  if any issue was found, even a fixed one, which made the GitHub Action
 	  fail without showing its report.
