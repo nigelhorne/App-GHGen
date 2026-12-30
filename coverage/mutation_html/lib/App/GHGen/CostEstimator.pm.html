@@ -354,7 +354,7 @@ Approximate LCSAJ segments: 79<br>
 </span><span class="">   13: 	estimate_workflow_cost
 </span><span class="">   14: );
 </span><span class="">   15: 
-</span><span class="">   16: our $VERSION = &#39;0.15&#39;;
+</span><span class="">   16: our $VERSION = &#39;0.16&#39;;
 </span><span class="">   17: 
 </span><span class="">   18: =encoding utf-8
 </span><span class="">   19: 
@@ -469,11 +469,11 @@ Approximate LCSAJ segments: 79<br>
 </span><span class="">  128: 	# GitHub pricing (approximate)
 </span><span class="">  129: 	# Free tier: 2,000 minutes/month for private repos
 </span><span class="">  130: 	# Additional: $0.008 per minute
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  131: 	my $cost_per_minute = 0.008;
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  132: 	my $free_tier = 2000;
+</span><span class="">  131: 	my $cost_per_minute = 0.008;
+</span><span class="">  132: 	my $free_tier = 2000;
 </span><span class="">  133: 
-</span><span class="">  134: 	my $billable_minutes = $total_minutes &gt; $free_tier ? ($total_minutes - $free_tier) : 0;
-</span><span class="">  135: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  134: 	my $billable_minutes = $total_minutes &gt; $free_tier ? ($total_minutes - $free_tier) : 0;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  135: 
 </span><span class="">  136: 	my $monthly_cost = $billable_minutes * $cost_per_minute;
 </span><span class="">  137: 
 </span><span class="">  138: 	return {
@@ -687,71 +687,71 @@ Approximate LCSAJ segments: 79<br>
 </span><span class="">  346: 	my $current_usage = @$workflows ? estimate_current_usage($workflows) : undef;
 </span><span class="">  347: 
 </span><span class="">  348: 	for my $issue (@$issues) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  349: 		my $saving = 0;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  350: 		my $description = &#39;&#39;;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  351: 
-</span><span class="">  352: 		if ($issue-&gt;{type} eq &#39;performance&#39;) {
-</span><span class="">  353: 			if ($issue-&gt;{message} =~ /caching/) {
-</span><span class="">  354: 				# Caching typically saves 30-60 seconds per run
+</span><span class="">  349: 		my $saving = 0;
+</span><span class="">  350: 		my $description = &#39;&#39;;
+</span><span class="">  351: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  352: 		if ($issue-&gt;{type} eq &#39;performance&#39;) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  353: 			if ($issue-&gt;{message} =~ /caching/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  354: 				# Caching typically saves 30-60 seconds per run
 </span><span class="">  355: 				# Estimate 100 runs/month affected
 </span><span class="">  356: 				$saving = 100 * 0.75;  # 75 minutes
 </span><span class="">  357: 				$description = &#39;Adding dependency caching&#39;;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  358: 			}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  359: 		}
+</span><span class="">  358: 			}
+</span><span class="">  359: 		}
 </span><span class="">  360: 		elsif ($issue-&gt;{type} eq &#39;cost&#39;) {
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  361: 			if ($issue-&gt;{message} =~ /concurrency/) {
 </span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  362: 				# Concurrency saves by canceling superseded runs
 </span><span class="">  363: 				# Estimate 10-20% of runs are canceled
-</span><span class="">  364: 				if ($current_usage) {
-</span><span class="">  365: 					$saving = $current_usage-&gt;{total_minutes} * 0.15;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  364: 				if ($current_usage) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  365: 					$saving = $current_usage-&gt;{total_minutes} * 0.15;
 </span><span class="">  366: 				} else {
 </span><span class="">  367: 					$saving = 50;  # Conservative estimate
 </span><span class="">  368: 				}
 </span><span class="">  369: 				$description = &#39;Adding concurrency controls&#39;;
 </span><span class="">  370: 			}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  371: 			elsif ($issue-&gt;{message} =~ /triggers/) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  372: 				# Trigger filters reduce unnecessary runs
+</span><span class="">  371: 			elsif ($issue-&gt;{message} =~ /triggers/) {
+</span><span class="">  372: 				# Trigger filters reduce unnecessary runs
 </span><span class="">  373: 				# Estimate 20-30% of runs avoided
-</span><span class="">  374: 				if ($current_usage) {
-</span><span class="">  375: 					$saving = $current_usage-&gt;{total_minutes} * 0.25;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  374: 				if ($current_usage) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  375: 					$saving = $current_usage-&gt;{total_minutes} * 0.25;
 </span><span class="">  376: 				} else {
 </span><span class="">  377: 					$saving = 100;  # Conservative estimate
 </span><span class="">  378: 				}
 </span><span class="">  379: 				$description = &#39;Optimizing workflow triggers&#39;;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  380: 			}
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  381: 		}
+</span><span class="">  380: 			}
+</span><span class="">  381: 		}
 </span><span class="">  382: 
-</span><span class="">  383: 		if ($saving &gt; 0) {
-</span><span class="">  384: 			$savings{minutes} += $saving;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  383: 		if ($saving &gt; 0) {
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  384: 			$savings{minutes} += $saving;
 </span><span class="">  385: 			push @{$savings{details}}, {
 </span><span class="">  386: 				description =&gt; $description,
 </span><span class="">  387: 				minutes =&gt; int($saving),
 </span><span class="">  388: 				issue_type =&gt; $issue-&gt;{type},
 </span><span class="">  389: 			};
 </span><span class="">  390: 		}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  391: 	}
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  392: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  393: 	# Calculate percentage and cost
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">394 → 394 → 400</span></span>  394: 	if ($current_usage &amp;&amp; $current_usage-&gt;{total_minutes} &gt; 0) {
-</span><span class="">  395: 		$savings{percentage} = int(($savings{minutes} / $current_usage-&gt;{total_minutes}) * 100);
-</span><span class="">  396: 	} elsif ($savings{minutes} &gt; 0) {
-</span><span class="">  397: 		$savings{percentage} = 30;  # Estimate 30% savings
+</span><span class="">  391: 	}
+</span><span class="">  392: 
+</span><span class="">  393: 	# Calculate percentage and cost
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">394 → 394 → 400</span></span>  394: 	if ($current_usage &amp;&amp; $current_usage-&gt;{total_minutes} &gt; 0) {
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  395: 		$savings{percentage} = int(($savings{minutes} / $current_usage-&gt;{total_minutes}) * 100);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  396: 	} elsif ($savings{minutes} &gt; 0) {
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  397: 		$savings{percentage} = 30;  # Estimate 30% savings
 </span><span class="">  398: 	}
 </span><span class="">  399: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  400: 	$savings{cost} = sprintf(&#39;%.2f&#39;, $savings{minutes} * 0.008);
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  401: 	$savings{minutes} = int($savings{minutes});
+</span><span class="">  400: 	$savings{cost} = sprintf(&#39;%.2f&#39;, $savings{minutes} * 0.008);
+</span><span class="">  401: 	$savings{minutes} = int($savings{minutes});
 </span><span class="">  402: 
-</span><span class="">  403: 	return \%savings;
-</span><span class="">  404: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  403: 	return \%savings;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  404: }
 </span><span class="">  405: 
 </span><span class="">  406: sub estimate_runs_per_month($workflow) {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">407 → 412 → 425</span></span>  407: 	my $on = $workflow-&gt;{on} or return 50;  # Default estimate
 </span><span class="">  408: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  409: 	my $runs = 0;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  410: 
+</span><span class="">  409: 	my $runs = 0;
+</span><span class="">  410: 
 </span><span class="">  411: 	# Parse different trigger formats
-</span><span class="">  412: 	if (ref $on eq &#39;ARRAY&#39;) {
-</span><span class="">  413: 		for my $trigger (@$on) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  412: 	if (ref $on eq &#39;ARRAY&#39;) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  413: 		for my $trigger (@$on) {
 </span><span class="">  414: 			$runs += estimate_trigger_frequency($trigger);
 </span><span class="">  415: 		}
 </span><span class="">  416: 	}
@@ -760,11 +760,11 @@ Approximate LCSAJ segments: 79<br>
 </span><span class="">  419: 			$runs += estimate_trigger_frequency($trigger, $on-&gt;{$trigger});
 </span><span class="">  420: 		}
 </span><span class="">  421: 	} else {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  422: 		$runs += estimate_trigger_frequency($on);
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  423: 	}
+</span><span class="">  422: 		$runs += estimate_trigger_frequency($on);
+</span><span class="">  423: 	}
 </span><span class="">  424: 
-</span><span class="">  425: 	return $runs || 50;  # Minimum estimate
-</span><span class="">  426: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  425: 	return $runs || 50;  # Minimum estimate
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  426: }
 </span><span class="">  427: 
 </span><span class="">  428: sub estimate_trigger_frequency($trigger, $config = undef) {
 </span><span class="">  429: 	# Estimates based on typical project activity
@@ -777,23 +777,23 @@ Approximate LCSAJ segments: 79<br>
 </span><span class="">  436: 		issues =&gt; 20,          # Issue activity
 </span><span class="">  437: 	);
 </span><span class="">  438: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  439: 	my $base = $frequencies{$trigger} // 20;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  440: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  441: 	# Adjust based on configuration
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  442: 	if ($config &amp;&amp; ref $config eq &#39;HASH&#39;) {
-</span><span class="">  443: 		# If it has branches filter, likely fewer runs
-</span><span class="">  444: 		if ($config-&gt;{branches}) {
-</span><span class="">  445: 			$base *= 0.6;  # 40% reduction
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  446: 		}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  447: 
+</span><span class="">  439: 	my $base = $frequencies{$trigger} // 20;
+</span><span class="">  440: 
+</span><span class="">  441: 	# Adjust based on configuration
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  442: 	if ($config &amp;&amp; ref $config eq &#39;HASH&#39;) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  443: 		# If it has branches filter, likely fewer runs
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  444: 		if ($config-&gt;{branches}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  445: 			$base *= 0.6;  # 40% reduction
+</span><span class="">  446: 		}
+</span><span class="">  447: 
 </span><span class="">  448: 		# If it has paths filter, significantly fewer runs
-</span><span class="">  449: 		if ($config-&gt;{paths}) {
-</span><span class="">  450: 			$base *= 0.3;  # 70% reduction
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  451: 		}
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  452: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  449: 		if ($config-&gt;{paths}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  450: 			$base *= 0.3;  # 70% reduction
+</span><span class="">  451: 		}
+</span><span class="">  452: 	}
 </span><span class="">  453: 
-</span><span class="">  454: 	return int($base);
-</span><span class="">  455: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  454: 	return int($base);
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  455: }
 </span><span class="">  456: 
 </span><span class="">  457: sub estimate_duration($workflow) {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">458 → 465 → 469</span></span>  458: 	my $jobs = $workflow-&gt;{jobs} or return 5;  # Default 5 minutes
@@ -807,39 +807,39 @@ Approximate LCSAJ segments: 79<br>
 </span><span class="">  466: 		$has_dependencies = 1 if $job-&gt;{needs};
 </span><span class="">  467: 	}
 </span><span class="">  468: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">469 → 469 → 481</span></span>  469: 	for my $job (values %$jobs) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  470: 		my $duration = estimate_job_duration($job);
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">469 → 469 → 481</span></span>  469: 	for my $job (values %$jobs) {
+</span><span class="">  470: 		my $duration = estimate_job_duration($job);
 </span><span class="">  471: 
-</span><span class="">  472: 		if ($has_dependencies) {
-</span><span class="">  473: 			# Sequential - add durations
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  474: 			$total_duration += $duration;
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  475: 		} else {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  472: 		if ($has_dependencies) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  473: 			# Sequential - add durations
+</span><span class="">  474: 			$total_duration += $duration;
+</span><span class="">  475: 		} else {
 </span><span class="">  476: 			# Parallel - track maximum
-</span><span class="">  477: 			$max_parallel_duration = $duration if $duration &gt; $max_parallel_duration;
-</span><span class="">  478: 		}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  477: 			$max_parallel_duration = $duration if $duration &gt; $max_parallel_duration;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  478: 		}
 </span><span class="">  479: 	}
 </span><span class="">  480: 
 </span><span class="">  481: 	my $estimated = $has_dependencies ? $total_duration : $max_parallel_duration;
 </span><span class="">  482: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  483: 	# Factor in matrix multiplier
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  484: 	my $matrix_factor = estimate_matrix_factor($workflow);
+</span><span class="">  483: 	# Factor in matrix multiplier
+</span><span class="">  484: 	my $matrix_factor = estimate_matrix_factor($workflow);
 </span><span class="">  485: 
-</span><span class="">  486: 	return int($estimated * $matrix_factor) || 5;
-</span><span class="">  487: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  486: 	return int($estimated * $matrix_factor) || 5;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  487: }
 </span><span class="">  488: 
 </span><span class="">  489: sub estimate_job_duration($job) {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">490 → 494 → 533</span></span>  490: 	my $steps = $job-&gt;{steps} or return 3;
 </span><span class="">  491: 
 </span><span class="">  492: 	my $duration = 0;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  493: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  494: 	for my $step (@$steps) {
+</span><span class="">  493: 
+</span><span class="">  494: 	for my $step (@$steps) {
 </span><span class="">  495: 		# Estimate based on step type
-</span><span class="">  496: 		if ($step-&gt;{uses}) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  497: 			my $uses = $step-&gt;{uses};
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  498: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  496: 		if ($step-&gt;{uses}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  497: 			my $uses = $step-&gt;{uses};
+</span><span class="">  498: 
 </span><span class="">  499: 			# Common actions and their typical durations
-</span><span class="">  500: 			if ($uses =~ /checkout/) {
-</span><span class="">  501: 				$duration += 0.5;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  500: 			if ($uses =~ /checkout/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  501: 				$duration += 0.5;
 </span><span class="">  502: 			}
 </span><span class="">  503: 			elsif ($uses =~ /setup-(?:node|python|go|ruby)/) {
 </span><span class="">  504: 				$duration += 1;
@@ -850,11 +850,11 @@ Approximate LCSAJ segments: 79<br>
 </span><span class="">  509: 			}
 </span><span class="">  510: 		}
 </span><span class="">  511: 		elsif ($step-&gt;{run}) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  512: 			my $run = $step-&gt;{run};
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  513: 
+</span><span class="">  512: 			my $run = $step-&gt;{run};
+</span><span class="">  513: 
 </span><span class="">  514: 			# Estimate based on command
-</span><span class="">  515: 			if ($run =~ /npm (?:install|ci)/) {
-</span><span class="">  516: 				$duration += 2;  # npm install takes time
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  515: 			if ($run =~ /npm (?:install|ci)/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  516: 				$duration += 2;  # npm install takes time
 </span><span class="">  517: 			}
 </span><span class="">  518: 			elsif ($run =~ /pip install/) {
 </span><span class="">  519: 				$duration += 1.5;
@@ -868,11 +868,11 @@ Approximate LCSAJ segments: 79<br>
 </span><span class="">  527: 			else {
 </span><span class="">  528: 				$duration += 0.5;  # Generic command
 </span><span class="">  529: 			}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  530: 		}
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  531: 	}
+</span><span class="">  530: 		}
+</span><span class="">  531: 	}
 </span><span class="">  532: 
-</span><span class="">  533: 	return $duration || 3;
-</span><span class="">  534: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  533: 	return $duration || 3;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  534: }
 </span><span class="">  535: 
 </span><span class="">  536: sub estimate_matrix_factor($workflow) {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">537 → 541 → 561</span></span>  537: 	my $jobs = $workflow-&gt;{jobs} or return 1;
@@ -887,20 +887,20 @@ Approximate LCSAJ segments: 79<br>
 </span><span class="">  546: 		next unless ref $matrix eq &#39;HASH&#39;;
 </span><span class="">  547: 		my $size = 1;
 </span><span class="">  548: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  549: 		# Calculate matrix size
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  550: 		for my $key (keys %$matrix) {
+</span><span class="">  549: 		# Calculate matrix size
+</span><span class="">  550: 		for my $key (keys %$matrix) {
 </span><span class="">  551: 			next if $key eq &#39;include&#39; || $key eq &#39;exclude&#39;;
 </span><span class="">  552: 			my $values = $matrix-&gt;{$key};
-</span><span class="">  553: 			if (ref $values eq &#39;ARRAY&#39;) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  554: 				$size *= scalar @$values;
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  555: 			}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  553: 			if (ref $values eq &#39;ARRAY&#39;) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  554: 				$size *= scalar @$values;
+</span><span class="">  555: 			}
 </span><span class="">  556: 		}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  557: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  558: 		$max_matrix_size = $size if $size &gt; $max_matrix_size;
-</span><span class="">  559: 	}
+</span><span class="">  557: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  558: 		$max_matrix_size = $size if $size &gt; $max_matrix_size;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  559: 	}
 </span><span class="">  560: 
-</span><span class="">  561: 	return $max_matrix_size;
-</span><span class="">  562: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  561: 	return $max_matrix_size;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  562: }
 </span><span class="">  563: 
 </span><span class="">  564: =head1 INTERNAL FUNCTIONS
 </span><span class="">  565: 

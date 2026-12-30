@@ -356,7 +356,7 @@ Approximate LCSAJ segments: 69<br>
 </span><span class="">   15: 	get_cache_suggestion
 </span><span class="">   16: );
 </span><span class="">   17: 
-</span><span class="">   18: our $VERSION = &#39;0.15&#39;;
+</span><span class="">   18: our $VERSION = &#39;0.16&#39;;
 </span><span class="">   19: 
 </span><span class="">   20: =encoding utf-8
 </span><span class="">   21: 
@@ -427,11 +427,11 @@ Approximate LCSAJ segments: 69<br>
 </span><span class="">   86: =cut
 </span><span class="">   87: 
 </span><span class="">   88: sub find_workflows() {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">   89: 	my $workflows_dir = path(&#39;.github/workflows&#39;);
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">   90: 
+</span><span class="">   89: 	my $workflows_dir = path(&#39;.github/workflows&#39;);
+</span><span class="">   90: 
 </span><span class="">   91: 	return () unless $workflows_dir-&gt;exists &amp;&amp; $workflows_dir-&gt;is_dir;
-</span><span class="">   92: 	return sort $workflows_dir-&gt;children(qr/\.ya?ml$/i);
-</span><span class="">   93: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">   92: 	return sort $workflows_dir-&gt;children(qr/\.ya?ml$/i);
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">   93: }
 </span><span class="">   94: 
 </span><span class="">   95: =head2 analyze_workflow($workflow, $filename)
 </span><span class="">   96: 
@@ -531,11 +531,11 @@ Approximate LCSAJ segments: 69<br>
 </span><span class="">  190: =cut
 </span><span class="">  191: 
 </span><span class="">  192: sub analyze_workflow($workflow, $filename) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">193 → 196 → 207</span></span>  193: 	my @issues;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  194: 
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">193 → 196 → 207</span></span>  193: 	my @issues;
+</span><span class="">  194: 
 </span><span class="">  195: 	# Check 1: Missing dependency caching
-</span><span class="">  196: 	unless (has_caching($workflow)) {
-</span><span class="">  197: 		my $cache_suggestion = get_cache_suggestion($workflow);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  196: 	unless (has_caching($workflow)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  197: 		my $cache_suggestion = get_cache_suggestion($workflow);
 </span><span class="">  198: 		push @issues, {
 </span><span class="">  199: 			type =&gt; &#39;performance&#39;,
 </span><span class="">  200: 			severity =&gt; &#39;medium&#39;,
@@ -543,11 +543,11 @@ Approximate LCSAJ segments: 69<br>
 </span><span class="">  202: 			fix =&gt; $cache_suggestion
 </span><span class="">  203: 		};
 </span><span class="">  204: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  205: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  206: 	# Check 2: Using unpinned action versions
+</span><span class="">  205: 
+</span><span class="">  206: 	# Check 2: Using unpinned action versions
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">207 → 208 → 219</span></span>  207: 	my @unpinned = find_unpinned_actions($workflow);
-</span><span class="">  208: 	if (@unpinned) {
-</span><span class="">  209: 		push @issues, {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  208: 	if (@unpinned) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  209: 		push @issues, {
 </span><span class="">  210: 			type =&gt; &#39;security&#39;,
 </span><span class="">  211: 			severity =&gt; &#39;high&#39;,
 </span><span class="">  212: 			message =&gt; &#39;Found &#39; . scalar(@unpinned) . &quot; action(s) using \@master or \@main&quot;,
@@ -555,22 +555,22 @@ Approximate LCSAJ segments: 69<br>
 </span><span class="">  214: 				   join(&quot;\n&quot;, map { &quot;       $_&quot; } map { s/\@(master|main)$/\@v5/r } @unpinned[0..min(2, $#unpinned)])
 </span><span class="">  215: 		};
 </span><span class="">  216: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  217: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  218: 	# Check for outdated action versions
+</span><span class="">  217: 
+</span><span class="">  218: 	# Check for outdated action versions
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">219 → 220 → 231</span></span>  219: 	my @outdated = find_outdated_actions($workflow);
-</span><span class="">  220: 	if (@outdated) {
-</span><span class="">  221: 		push @issues, {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  220: 	if (@outdated) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  221: 		push @issues, {
 </span><span class="">  222: 			type =&gt; &#39;maintenance&#39;,
 </span><span class="">  223: 			severity =&gt; &#39;medium&#39;,
 </span><span class="">  224: 			message =&gt; &quot;Found &quot; . scalar(@outdated) . &quot; outdated action(s)&quot;,
 </span><span class="">  225: 			fix =&gt; &quot;Update to latest versions:\n&quot; .
 </span><span class="">  226: 				   join(&quot;\n&quot;, map { &quot;       $_&quot; } @outdated[0..min(2, $#outdated)])
 </span><span class="">  227: 		};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  228: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  229: 
+</span><span class="">  228: 	}
+</span><span class="">  229: 
 </span><span class="">  230: 	# Check 3: Overly broad triggers
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">231 → 231 → 247</span></span>  231: 	if (has_broad_triggers($workflow)) {
-</span><span class="">  232: 		push @issues, {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">231 → 231 → 247</span></span>  231: 	if (has_broad_triggers($workflow)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  232: 		push @issues, {
 </span><span class="">  233: 			type =&gt; &#39;cost&#39;,
 </span><span class="">  234: 			severity =&gt; &#39;medium&#39;,
 </span><span class="">  235: 			message =&gt; &#39;Workflow triggers on all pushes - consider path/branch filters&#39;,
@@ -582,11 +582,11 @@ Approximate LCSAJ segments: 69<br>
 </span><span class="">  241: 				   &quot;           - &#39;src/**&#39;\n&quot; .
 </span><span class="">  242: 				   &quot;           - &#39;package.json&#39;&quot;
 </span><span class="">  243: 		};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  244: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  245: 
+</span><span class="">  244: 	}
+</span><span class="">  245: 
 </span><span class="">  246: 	# Check 4: Missing concurrency controls
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">247 → 247 → 260</span></span>  247: 	unless ($workflow-&gt;{concurrency}) {
-</span><span class="">  248: 		push @issues, {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">247 → 247 → 260</span></span>  247: 	unless ($workflow-&gt;{concurrency}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  248: 		push @issues, {
 </span><span class="">  249: 			type =&gt; &#39;cost&#39;,
 </span><span class="">  250: 			severity =&gt; &#39;low&#39;,
 </span><span class="">  251: 			message =&gt; &#39;No concurrency group - old runs continue when superseded&#39;,
@@ -595,11 +595,11 @@ Approximate LCSAJ segments: 69<br>
 </span><span class="">  254: 				   &quot;       group: \${{ github.workflow }}-\${{ github.ref }}\n&quot; .
 </span><span class="">  255: 				   &quot;       cancel-in-progress: true&quot;
 </span><span class="">  256: 		};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  257: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  258: 
+</span><span class="">  257: 	}
+</span><span class="">  258: 
 </span><span class="">  259: 	# Check 5: Outdated runner versions
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">260 → 260 → 270</span></span>  260: 	if (has_outdated_runners($workflow)) {
-</span><span class="">  261: 		push @issues, {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">260 → 260 → 270</span></span>  260: 	if (has_outdated_runners($workflow)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  261: 		push @issues, {
 </span><span class="">  262: 			type =&gt; &#39;maintenance&#39;,
 </span><span class="">  263: 			severity =&gt; &#39;low&#39;,
 </span><span class="">  264: 			message =&gt; &#39;Using older runner versions - consider updating&#39;,
@@ -609,21 +609,21 @@ Approximate LCSAJ segments: 69<br>
 </span><span class="">  268: 
 </span><span class="">  269: # Check 6: Missing timeout-minutes
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">270 → 271 → 284</span></span>  270: my $jobs = $workflow-&gt;{jobs} // {};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  271: for my $job_name (keys %$jobs) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  272: 	my $job = $jobs-&gt;{$job_name};
+</span><span class="">  271: for my $job_name (keys %$jobs) {
+</span><span class="">  272: 	my $job = $jobs-&gt;{$job_name};
 </span><span class="">  273: 
-</span><span class="">  274: 	unless (exists $job-&gt;{&#39;timeout-minutes&#39;}) {
-</span><span class="">  275: 		push @issues, {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  274: 	unless (exists $job-&gt;{&#39;timeout-minutes&#39;}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  275: 		push @issues, {
 </span><span class="">  276: 			type     =&gt; &#39;performance&#39;,
 </span><span class="">  277: 			severity =&gt; &#39;low&#39;,
 </span><span class="">  278: 			message  =&gt; &quot;Job &#39;$job_name&#39; is missing timeout-minutes&quot;,
 </span><span class="">  279: 			fix      =&gt; &quot;Add:\n     timeout-minutes: 30&quot;,
 </span><span class="">  280: 		};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  281: 	}
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  282: }
+</span><span class="">  281: 	}
+</span><span class="">  282: }
 </span><span class="">  283: 
-</span><span class="">  284: 	return @issues;
-</span><span class="">  285: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  284: 	return @issues;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  285: }
 </span><span class="">  286: 
 </span><span class="">  287: =head2 get_cache_suggestion($workflow)
 </span><span class="">  288: 
@@ -715,11 +715,11 @@ Approximate LCSAJ segments: 69<br>
 </span><span class="">  374: 				   &quot;         path: vendor/bundle\n&quot; .
 </span><span class="">  375: 				   &quot;         key: \${{ runner.os }}-gems-\${{ hashFiles(&#39;**/Gemfile.lock&#39;) }}\n&quot; .
 </span><span class="">  376: 				   &quot;         restore-keys: |\n&quot; .
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  377: 				   &quot;           \${{ runner.os }}-gems-&quot;,
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  378: 	);
+</span><span class="">  377: 				   &quot;           \${{ runner.os }}-gems-&quot;,
+</span><span class="">  378: 	);
 </span><span class="">  379: 
-</span><span class="">  380: 	return $cache_configs{$detected_type} //
-</span><span class="">  381: 		   &quot;Add caching based on your dependency manager:\n&quot; .
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  380: 	return $cache_configs{$detected_type} //
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  381: 		   &quot;Add caching based on your dependency manager:\n&quot; .
 </span><span class="">  382: 		   &quot;       See: https://docs.github.com/en/actions/using-workflows/caching-dependencies&quot;;
 </span><span class="">  383: }
 </span><span class="">  384: 
@@ -728,63 +728,66 @@ Approximate LCSAJ segments: 69<br>
 </span><span class="">  387: sub has_caching($workflow) {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">388 → 390 → 396</span></span>  388: 	my $jobs = $workflow-&gt;{jobs} or return 0;
 </span><span class="">  389: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  390: 	for my $job (values %$jobs) {
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  391: 		my $steps = $job-&gt;{steps} or next;
+</span><span class="">  390: 	for my $job (values %$jobs) {
+</span><span class="">  391: 		my $steps = $job-&gt;{steps} or next;
 </span><span class="">  392: 		for my $step (@$steps) {
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  393: 			return 1 if $step-&gt;{uses} &amp;&amp; $step-&gt;{uses} =~ /actions\/cache/;
 </span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  394: 		}
 </span><span class="">  395: 	}
-</span><span class="">  396: 	return 0;
-</span><span class="">  397: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  396: 	return 0;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  397: }
 </span><span class="">  398: 
 </span><span class="">  399: sub find_unpinned_actions($workflow) {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">400 → 403 → 412</span></span>  400: 	my @unpinned;
 </span><span class="">  401: 	my $jobs = $workflow-&gt;{jobs} or return @unpinned;
 </span><span class="">  402: 
 </span><span class="">  403: 	for my $job (values %$jobs) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  404: 		my $steps = $job-&gt;{steps} or next;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  405: 		for my $step (@$steps) {
+</span><span class="">  404: 		my $steps = $job-&gt;{steps} or next;
+</span><span class="">  405: 		for my $step (@$steps) {
 </span><span class="">  406: 			next unless $step-&gt;{uses};
-</span><span class="">  407: 			if ($step-&gt;{uses} =~ /\@(?:master|main)$/) {
-</span><span class="">  408: 				push @unpinned, $step-&gt;{uses};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  409: 			}
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  410: 		}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  407: 			if ($step-&gt;{uses} =~ /\@(?:master|main)$/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  408: 				push @unpinned, $step-&gt;{uses};
+</span><span class="">  409: 			}
+</span><span class="">  410: 		}
 </span><span class="">  411: 	}
-</span><span class="">  412: 	return @unpinned;
-</span><span class="">  413: }
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  414: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  415: sub has_broad_triggers($workflow) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  412: 	return @unpinned;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  413: }
+</span><span class="">  414: 
+</span><span class="">  415: sub has_broad_triggers($workflow) {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">416 → 420 → 426</span></span>  416: 	my $on = $workflow-&gt;{on};
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  417: 	return 0 unless $on;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  418: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  419: 	# Check if push trigger has no path or branch filters
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  420: 	if (ref $on eq &#39;HASH&#39; &amp;&amp; $on-&gt;{push}) {
-</span><span class="">  421: 		my $push = $on-&gt;{push};
-</span><span class="">  422: 		return 1 if ref $push eq &#39;&#39; || (!$push-&gt;{paths} &amp;&amp; !$push-&gt;{branches});
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  423: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  424: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  425: 	# Simple array of triggers including &#39;push&#39;
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">426 → 426 → 430</span></span>  426: 	if (ref $on eq &#39;ARRAY&#39; &amp;&amp; grep { $_ eq &#39;push&#39; } @$on) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  427: 		return 1;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  418: 
+</span><span class="">  419: 	# Check if push trigger has no path or branch filters
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  420: 	if (ref $on eq &#39;HASH&#39; &amp;&amp; $on-&gt;{push}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  421: 		my $push = $on-&gt;{push};
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  422: 		return 1 if ref $push eq &#39;&#39; || (!$push-&gt;{paths} &amp;&amp; !$push-&gt;{branches});
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  423: 	}
+</span><span class="">  424: 
+</span><span class="">  425: 	# Simple array of triggers including &#39;push&#39;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">426 → 426 → 430</span></span>  426: 	if (ref $on eq &#39;ARRAY&#39; &amp;&amp; grep { $_ eq &#39;push&#39; } @$on) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  427: 		return 1;
 </span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  428: 	}
 </span><span class="">  429: 
-</span><span class="">  430: 	return 0;
-</span><span class="">  431: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  430: 	return 0;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  431: }
 </span><span class="">  432: 
 </span><span class="">  433: sub has_outdated_runners($workflow) {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">434 → 436 → 440</span></span>  434: 	my $jobs = $workflow-&gt;{jobs} or return 0;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  435: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  436: 	for my $job (values %$jobs) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  437: 		my $runs_on = $job-&gt;{&#39;runs-on&#39;} or next;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  438: 		return 1 if $runs_on =~ /\A(?:ubuntu-(?:18|16)\.04|macos-10\.15)\z/;
-</span><span class="">  439: 	}
-</span><span class="">  440: 	return 0;
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values.">  441: }
+</span><span class="">  435: 
+</span><span class="">  436: 	for my $job (values %$jobs) {
+</span><span class="">  437: 		my $runs_on = $job-&gt;{&#39;runs-on&#39;} or next;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  438: 		return 1 if $runs_on =~ /\A(?:ubuntu-(?:18|16)\.04|macos-10\.15)\z/;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  439: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  440: 	return 0;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  441: }
+</span><span class="">  442: 
+</span><span class="">  443: sub detect_project_type($workflow) {
+</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">444 → 448 → 458</span></span>  444: 	return &#39;unknown&#39; unless ref $workflow eq &#39;HASH&#39;;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
 					<ul>
-				<li><b>BOOL_NEGATE_441_2: Negate boolean return expression</b><br>MEDIUM: Add tests asserting both true and false outcomes
+				<li><b>BOOL_NEGATE_444_2: Negate boolean return expression</b><br>MEDIUM: Add tests asserting both true and false outcomes
 
 								<div class="suggested-test">
 								<div class="suggest-label">🧪 Suggested Test</div>
@@ -792,7 +795,7 @@ Approximate LCSAJ segments: 69<br>
 ok( !func(INPUT), &#39;Verify boolean branch behaviour&#39; );
 </pre>
 								</div>
-							</li><li><b>RETURN_UNDEF_441_2: Replace return expression with undef</b><br>LOW: Mutation survived, but impact may be minor
+							</li><li><b>RETURN_UNDEF_444_2: Replace return expression with undef</b><br>LOW: Mutation survived, but impact may be minor
 
 								<div class="suggested-test">
 								<div class="suggest-label">🧪 Suggested Test</div>
@@ -801,25 +804,25 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="">  442: 
-</span><span class="">  443: sub detect_project_type($workflow) {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">444 → 448 → 458</span></span>  444: 	return &#39;unknown&#39; unless ref $workflow eq &#39;HASH&#39;;
-</span><span class="">  445: 
+<span class="">  445: 
 </span><span class="">  446: 	my $jobs = $workflow-&gt;{jobs} or return &#39;unknown&#39;;
 </span><span class="">  447: 
 </span><span class="">  448: 	for my $job (values %$jobs) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  449: 		my $steps = $job-&gt;{steps} or next;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  450: 		for my $step (@$steps) {
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  451: 			my $run = $step-&gt;{run} // &#39;&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  452: 			return &#39;npm&#39; if $run =~ /npm (?:install|ci)/;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  453: 			return &#39;pip&#39; if $run =~ /pip install/;
-</span><span class="">  454: 			return &#39;cargo&#39; if $run =~ /cargo (?:build|test)/;
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values.">  455: 			return &#39;bundler&#39; if $run =~ /bundle install/;
+</span><span class="">  449: 		my $steps = $job-&gt;{steps} or next;
+</span><span class="">  450: 		for my $step (@$steps) {
+</span><span class="">  451: 			my $run = $step-&gt;{run} // &#39;&#39;;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  452: 			return &#39;npm&#39; if $run =~ /npm (?:install|ci)/;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  453: 			return &#39;pip&#39; if $run =~ /pip install/;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  454: 			return &#39;cargo&#39; if $run =~ /cargo (?:build|test)/;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  455: 			return &#39;bundler&#39; if $run =~ /bundle install/;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  456: 		}
+</span><span class="">  457: 	}
+</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values.">  458: 	return &#39;unknown&#39;;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
 					<ul>
-				<li><b>BOOL_NEGATE_455_2: Negate boolean return expression</b><br>MEDIUM: Add tests asserting both true and false outcomes
+				<li><b>BOOL_NEGATE_458_2: Negate boolean return expression</b><br>MEDIUM: Add tests asserting both true and false outcomes
 
 								<div class="suggested-test">
 								<div class="suggest-label">🧪 Suggested Test</div>
@@ -827,7 +830,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 ok( !func(INPUT), &#39;Verify boolean branch behaviour&#39; );
 </pre>
 								</div>
-							</li><li><b>RETURN_UNDEF_455_2: Replace return expression with undef</b><br>LOW: Mutation survived, but impact may be minor
+							</li><li><b>RETURN_UNDEF_458_2: Replace return expression with undef</b><br>LOW: Mutation survived, but impact may be minor
 
 								<div class="suggested-test">
 								<div class="suggest-label">🧪 Suggested Test</div>
@@ -836,14 +839,11 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="">  456: 		}
-</span><span class="">  457: 	}
-</span><span class="">  458: 	return &#39;unknown&#39;;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  459: }
-</span><p> <b> Mutants (Total: 5, Killed: 5, Survived: 0)</b><p><span class="">  460: 
+<span class="">  459: }
+</span><span class="">  460: 
 </span><span class="">  461: sub min($a, $b) {
-</span><span class="">  462: 	return $a &lt; $b ? $a : $b;
-</span><span class="">  463: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  462: 	return $a &lt; $b ? $a : $b;
+</span><p> <b> Mutants (Total: 5, Killed: 5, Survived: 0)</b><p><span class="">  463: }
 </span><span class="">  464: 
 </span><span class="">  465: =head2 find_outdated_actions($workflow)
 </span><span class="">  466: 
@@ -896,18 +896,18 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </span><span class="">  513: 	for my $job (values %$jobs) {
 </span><span class="">  514: 		my $steps = $job-&gt;{steps} or next;
 </span><span class="">  515: 		for my $step (@$steps) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  516: 			next unless $step-&gt;{uses};
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  517: 			my $uses = $step-&gt;{uses};
+</span><span class="">  516: 			next unless $step-&gt;{uses};
+</span><span class="">  517: 			my $uses = $step-&gt;{uses};
 </span><span class="">  518: 			for my $old (keys %ACTION_UPDATES) {
-</span><span class="">  519: 				if ($uses =~ /^\Q$old\E/) {
-</span><span class="">  520: 					push @outdated, &quot;$old &acirc;&#134;&#146; $ACTION_UPDATES{$old}&quot;;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  519: 				if ($uses =~ /^\Q$old\E/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  520: 					push @outdated, &quot;$old &acirc;&#134;&#146; $ACTION_UPDATES{$old}&quot;;
 </span><span class="">  521: 				}
 </span><span class="">  522: 			}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  523: 		}
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  524: 	}
+</span><span class="">  523: 		}
+</span><span class="">  524: 	}
 </span><span class="">  525: 
-</span><span class="">  526: 	return @outdated;
-</span><span class="">  527: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  526: 	return @outdated;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  527: }
 </span><span class="">  528: 
 </span><span class="">  529: =head1 INTERNAL FUNCTIONS
 </span><span class="">  530: 

@@ -352,7 +352,7 @@ Approximate LCSAJ segments: 31<br>
 </span><span class="">   11: 	estimate_savings
 </span><span class="">   12: );
 </span><span class="">   13: 
-</span><span class="">   14: our $VERSION = &#39;0.15&#39;;
+</span><span class="">   14: our $VERSION = &#39;0.16&#39;;
 </span><span class="">   15: 
 </span><span class="">   16: =encoding utf-8
 </span><span class="">   17: 
@@ -441,11 +441,11 @@ Approximate LCSAJ segments: 31<br>
 </span><span class="">  100: 	my $total_fixes = scalar @$fixes;
 </span><span class="">  101: 
 </span><span class="">  102: 	$report .= &quot;## Summary\n\n&quot;;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  103: 	$report .= &quot;- &eth;&#159;&#147;&#138; **Issues found:** $total_issues\n&quot;;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  104: 	$report .= &quot;- &acirc;&#156;&#133; **Fixes applied:** $total_fixes\n\n&quot;;
+</span><span class="">  103: 	$report .= &quot;- &eth;&#159;&#147;&#138; **Issues found:** $total_issues\n&quot;;
+</span><span class="">  104: 	$report .= &quot;- &acirc;&#156;&#133; **Fixes applied:** $total_fixes\n\n&quot;;
 </span><span class="">  105: 
-</span><span class="">  106: 	if (@$issues) {
-</span><span class="">  107: 		# Group by type
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  106: 	if (@$issues) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  107: 		# Group by type
 </span><span class="">  108: 		my %by_type;
 </span><span class="">  109: 		push @{$by_type{$_-&gt;{type}}}, $_ for @$issues;
 </span><span class="">  110: 
@@ -457,11 +457,11 @@ Approximate LCSAJ segments: 31<br>
 </span><span class="">  116: 			$report .= &quot;### $emoji &quot; . ucfirst($type) . &quot; ($count)\n\n&quot;;
 </span><span class="">  117: 
 </span><span class="">  118: 			for my $issue (@{$by_type{$type}}) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  119: 				my $severity_badge = get_severity_badge($issue-&gt;{severity});
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  120: 				$report .= &quot;**$severity_badge $issue-&gt;{message}**\n\n&quot;;
+</span><span class="">  119: 				my $severity_badge = get_severity_badge($issue-&gt;{severity});
+</span><span class="">  120: 				$report .= &quot;**$severity_badge $issue-&gt;{message}**\n\n&quot;;
 </span><span class="">  121: 
-</span><span class="">  122: 				if ($issue-&gt;{fix}) {
-</span><span class="">  123: 					$report .= &quot;&lt;details&gt;\n&quot;;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  122: 				if ($issue-&gt;{fix}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  123: 					$report .= &quot;&lt;details&gt;\n&quot;;
 </span><span class="">  124: 					$report .= &quot;&lt;summary&gt;&eth;&#159;&#146;&iexcl; Suggested Fix&lt;/summary&gt;\n\n&quot;;
 </span><span class="">  125: 					$report .= &quot;```yaml\n&quot;;
 </span><span class="">  126: 					$report .= &quot;$issue-&gt;{fix}\n&quot;;
@@ -471,23 +471,23 @@ Approximate LCSAJ segments: 31<br>
 </span><span class="">  130: 			}
 </span><span class="">  131: 		}
 </span><span class="">  132: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  133: 
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  134: 	# Add savings estimate if available
+</span><span class="">  133: 
+</span><span class="">  134: 	# Add savings estimate if available
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">135 → 136 → 148</span></span>  135: 	my $savings = estimate_savings($issues);
-</span><span class="">  136: 	if ($savings-&gt;{minutes} &gt; 0) {
-</span><span class="">  137: 		$report .= &quot;## &eth;&#159;&#146;&deg; Estimated Savings\n\n&quot;;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  138: 		$report .= &quot;By fixing these issues, you could save:\n\n&quot;;
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  139: 		$report .= &quot;- &acirc;&#143;&plusmn;&iuml;&cedil;&#143; **~$savings-&gt;{minutes} CI minutes/month**\n&quot;;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  136: 	if ($savings-&gt;{minutes} &gt; 0) {
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  137: 		$report .= &quot;## &eth;&#159;&#146;&deg; Estimated Savings\n\n&quot;;
+</span><span class="">  138: 		$report .= &quot;By fixing these issues, you could save:\n\n&quot;;
+</span><span class="">  139: 		$report .= &quot;- &acirc;&#143;&plusmn;&iuml;&cedil;&#143; **~$savings-&gt;{minutes} CI minutes/month**\n&quot;;
 </span><span class="">  140: 
-</span><span class="">  141: 		if ($savings-&gt;{cost} &gt; 0) {
-</span><span class="">  142: 			$report .= &quot;- &eth;&#159;&#146;&micro; **~\$$savings-&gt;{cost}/month** (for private repos)\n&quot;;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  141: 		if ($savings-&gt;{cost} &gt; 0) {
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  142: 			$report .= &quot;- &eth;&#159;&#146;&micro; **~\$$savings-&gt;{cost}/month** (for private repos)\n&quot;;
 </span><span class="">  143: 		}
 </span><span class="">  144: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  145: 		$report .= &quot;\n&quot;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  146: 	}
+</span><span class="">  145: 		$report .= &quot;\n&quot;;
+</span><span class="">  146: 	}
 </span><span class="">  147: 
-</span><span class="">  148: 	return $report;
-</span><span class="">  149: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  148: 	return $report;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  149: }
 </span><span class="">  150: 
 </span><span class="">  151: =head2 generate_github_comment($issues, $fixes, $options)
 </span><span class="">  152: 
@@ -563,17 +563,17 @@ Approximate LCSAJ segments: 31<br>
 </span><span class="">  222: sub generate_github_comment($issues, $fixes = [], $options = {}) {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">223 → 228 → 232</span></span>  223: 	my $comment = &quot;## &eth;&#159;&#148;&#141; GHGen Workflow Analysis\n\n&quot;;
 </span><span class="">  224: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  225: 	my $total_issues = scalar @$issues;
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  226: 	my $total_fixes = scalar @$fixes;
+</span><span class="">  225: 	my $total_issues = scalar @$issues;
+</span><span class="">  226: 	my $total_fixes = scalar @$fixes;
 </span><span class="">  227: 
-</span><span class="">  228: 	if ($total_fixes &gt; 0) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  229: 		$comment .= &quot;&acirc;&#156;&#133; **Applied $total_fixes automatic fix(es)**\n\n&quot;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  230: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  231: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">232 → 232 → 238</span></span>  232: 	if ($total_issues == 0) {
-</span><span class="">  233: 		$comment .= &quot;&eth;&#159;&#142;&#137; **No issues found!** Your workflows look great.\n\n&quot;;
-</span><span class="">  234: 		return $comment;
-</span><span class="">  235: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  228: 	if ($total_fixes &gt; 0) {
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  229: 		$comment .= &quot;&acirc;&#156;&#133; **Applied $total_fixes automatic fix(es)**\n\n&quot;;
+</span><span class="">  230: 	}
+</span><span class="">  231: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">232 → 232 → 238</span></span>  232: 	if ($total_issues == 0) {
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  233: 		$comment .= &quot;&eth;&#159;&#142;&#137; **No issues found!** Your workflows look great.\n\n&quot;;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  234: 		return $comment;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  235: 	}
 </span><span class="">  236: 
 </span><span class="">  237: 	# Summary table
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">238 → 244 → 251</span></span>  238: 	$comment .= &quot;| Category | Count | Auto-fixable |\n&quot;;
@@ -599,22 +599,22 @@ Approximate LCSAJ segments: 31<br>
 </span><span class="">  258: 		$comment .= &quot;### &quot; . get_type_emoji($type) . &quot; &quot; . ucfirst($type) . &quot;\n\n&quot;;
 </span><span class="">  259: 
 </span><span class="">  260: 		for my $issue (@{$by_type{$type}}) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  261: 			my $badge = get_severity_badge($issue-&gt;{severity});
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  262: 			$comment .= &quot;- $badge **$issue-&gt;{message}**\n&quot;;
+</span><span class="">  261: 			my $badge = get_severity_badge($issue-&gt;{severity});
+</span><span class="">  262: 			$comment .= &quot;- $badge **$issue-&gt;{message}**\n&quot;;
 </span><span class="">  263: 
-</span><span class="">  264: 			if ($issue-&gt;{file}) {
-</span><span class="">  265: 				$comment .= &quot;  - File: `$issue-&gt;{file}`\n&quot;;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  264: 			if ($issue-&gt;{file}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  265: 				$comment .= &quot;  - File: `$issue-&gt;{file}`\n&quot;;
 </span><span class="">  266: 			}
 </span><span class="">  267: 		}
 </span><span class="">  268: 
 </span><span class="">  269: 		$comment .= &quot;\n&quot;;
 </span><span class="">  270: 	}
 </span><span class="">  271: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">272 → 275 → 295</span></span>  272: 	$comment .= &quot;&lt;/details&gt;\n\n&quot;;
-</span><p> <b> Mutants (Total: 5, Killed: 5, Survived: 0)</b><p><span class="">  273: 
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">272 → 275 → 295</span></span>  272: 	$comment .= &quot;&lt;/details&gt;\n\n&quot;;
+</span><span class="">  273: 
 </span><span class="">  274: 	# Add recommendations
-</span><span class="">  275: 	if ($total_fixes == 0 &amp;&amp; $total_issues &gt; 0) {
-</span><span class="">  276: 		$comment .= &quot;### &eth;&#159;&#146;&iexcl; How to Fix\n\n&quot;;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  275: 	if ($total_fixes == 0 &amp;&amp; $total_issues &gt; 0) {
+</span><p> <b> Mutants (Total: 5, Killed: 5, Survived: 0)</b><p><span class="">  276: 		$comment .= &quot;### &eth;&#159;&#146;&iexcl; How to Fix\n\n&quot;;
 </span><span class="">  277: 		$comment .= &quot;Run these commands locally:\n\n&quot;;
 </span><span class="">  278: 		$comment .= &quot;```bash\n&quot;;
 </span><span class="">  279: 		$comment .= &quot;# Install ghgen\n&quot;;
@@ -631,26 +631,26 @@ Approximate LCSAJ segments: 31<br>
 </span><span class="">  290: 		$comment .= &quot;    create-pr: true\n&quot;;
 </span><span class="">  291: 		$comment .= &quot;```\n\n&quot;;
 </span><span class="">  292: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  293: 
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  294: 	# Add savings estimate
+</span><span class="">  293: 
+</span><span class="">  294: 	# Add savings estimate
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">295 → 296 → 308</span></span>  295: 	my $savings = estimate_savings($issues);
-</span><span class="">  296: 	if ($savings-&gt;{minutes} &gt; 0) {
-</span><span class="">  297: 		$comment .= &quot;### &eth;&#159;&#146;&deg; Potential Savings\n\n&quot;;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  298: 		$comment .= &quot;By fixing these issues:\n&quot;;
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  299: 		$comment .= &quot;- &acirc;&#143;&plusmn;&iuml;&cedil;&#143; Save **~$savings-&gt;{minutes} CI minutes/month**\n&quot;;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  296: 	if ($savings-&gt;{minutes} &gt; 0) {
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  297: 		$comment .= &quot;### &eth;&#159;&#146;&deg; Potential Savings\n\n&quot;;
+</span><span class="">  298: 		$comment .= &quot;By fixing these issues:\n&quot;;
+</span><span class="">  299: 		$comment .= &quot;- &acirc;&#143;&plusmn;&iuml;&cedil;&#143; Save **~$savings-&gt;{minutes} CI minutes/month**\n&quot;;
 </span><span class="">  300: 
-</span><span class="">  301: 		if ($savings-&gt;{cost} &gt; 0) {
-</span><span class="">  302: 			$comment .= &quot;- &eth;&#159;&#146;&micro; Save **~\$$savings-&gt;{cost}/month** (private repos)\n&quot;;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  301: 		if ($savings-&gt;{cost} &gt; 0) {
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  302: 			$comment .= &quot;- &eth;&#159;&#146;&micro; Save **~\$$savings-&gt;{cost}/month** (private repos)\n&quot;;
 </span><span class="">  303: 		}
 </span><span class="">  304: 
 </span><span class="">  305: 		$comment .= &quot;\n&quot;;
 </span><span class="">  306: 	}
 </span><span class="">  307: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  308: 	$comment .= &quot;---\n&quot;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  309: 	$comment .= &quot;*Analysis by [GHGen](https://github.com/your-org/ghgen)*\n&quot;;
+</span><span class="">  308: 	$comment .= &quot;---\n&quot;;
+</span><span class="">  309: 	$comment .= &quot;*Analysis by [GHGen](https://github.com/your-org/ghgen)*\n&quot;;
 </span><span class="">  310: 
-</span><span class="">  311: 	return $comment;
-</span><span class="">  312: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  311: 	return $comment;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  312: }
 </span><span class="">  313: 
 </span><span class="">  314: =head2 estimate_savings($issues)
 </span><span class="">  315: 
@@ -727,51 +727,51 @@ Approximate LCSAJ segments: 31<br>
 </span><span class="">  386: 		minutes =&gt; 0,
 </span><span class="">  387: 		cost =&gt; 0,
 </span><span class="">  388: 	);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  389: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  390: 	for my $issue (@$issues) {
+</span><span class="">  389: 
+</span><span class="">  390: 	for my $issue (@$issues) {
 </span><span class="">  391: 	# Estimate savings by issue type
-</span><span class="">  392: 		if ($issue-&gt;{type} eq &#39;performance&#39;) {
-</span><span class="">  393: 			# Caching saves ~5 minutes per workflow run
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  394: 			# Assume 100 runs/month
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  395: 			$savings{minutes} += 500 if $issue-&gt;{message} =~ /caching/;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  392: 		if ($issue-&gt;{type} eq &#39;performance&#39;) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  393: 			# Caching saves ~5 minutes per workflow run
+</span><span class="">  394: 			# Assume 100 runs/month
+</span><span class="">  395: 			$savings{minutes} += 500 if $issue-&gt;{message} =~ /caching/;
 </span><span class="">  396: 		} elsif ($issue-&gt;{type} eq &#39;cost&#39;) {
-</span><span class="">  397: 			if ($issue-&gt;{message} =~ /concurrency/) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  398: 				# Concurrency saves ~50 minutes/month by canceling old runs
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  399: 				$savings{minutes} += 50;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  397: 			if ($issue-&gt;{message} =~ /concurrency/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  398: 				# Concurrency saves ~50 minutes/month by canceling old runs
+</span><span class="">  399: 				$savings{minutes} += 50;
 </span><span class="">  400: 			}
-</span><span class="">  401: 			if ($issue-&gt;{message} =~ /triggers/) {
-</span><span class="">  402: 				# Trigger filters save ~100 minutes/month
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  401: 			if ($issue-&gt;{message} =~ /triggers/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  402: 				# Trigger filters save ~100 minutes/month
 </span><span class="">  403: 				$savings{minutes} += 100;
 </span><span class="">  404: 			}
 </span><span class="">  405: 		}
 </span><span class="">  406: 	}
 </span><span class="">  407: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  408: 	# Private repo pricing: ~$0.008 per minute
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  409: 	$savings{cost} = int($savings{minutes} * 0.008);
+</span><span class="">  408: 	# Private repo pricing: ~$0.008 per minute
+</span><span class="">  409: 	$savings{cost} = int($savings{minutes} * 0.008);
 </span><span class="">  410: 
-</span><span class="">  411: 	return \%savings;
-</span><span class="">  412: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  411: 	return \%savings;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  412: }
 </span><span class="">  413: 
 </span><span class="">  414: sub get_type_emoji($type) {
 </span><span class="">  415: 	my %emojis = (
 </span><span class="">  416: 		performance =&gt; &#39;&acirc;&#154;&iexcl;&#39;,
 </span><span class="">  417: 		security =&gt; &#39;&eth;&#159;&#148;&#146;&#39;,
 </span><span class="">  418: 		cost =&gt; &#39;&eth;&#159;&#146;&deg;&#39;,
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  419: 		maintenance =&gt; &#39;&eth;&#159;&#148;&sect;&#39;,
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  420: 	);
+</span><span class="">  419: 		maintenance =&gt; &#39;&eth;&#159;&#148;&sect;&#39;,
+</span><span class="">  420: 	);
 </span><span class="">  421: 
-</span><span class="">  422: 	return $emojis{$type} // &#39;&eth;&#159;&#147;&#140;&#39;;
-</span><span class="">  423: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  422: 	return $emojis{$type} // &#39;&eth;&#159;&#147;&#140;&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  423: }
 </span><span class="">  424: 
 </span><span class="">  425: sub get_severity_badge($severity) {
 </span><span class="">  426: 	my %badges = (
 </span><span class="">  427: 		high   =&gt; &#39;&eth;&#159;&#148;&acute;&#39;,
 </span><span class="">  428: 		medium =&gt; &#39;&eth;&#159;&#159;&iexcl;&#39;,
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  429: 		low =&gt; &#39;&eth;&#159;&#159;&cent;&#39;,
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  430: 	);
+</span><span class="">  429: 		low =&gt; &#39;&eth;&#159;&#159;&cent;&#39;,
+</span><span class="">  430: 	);
 </span><span class="">  431: 
-</span><span class="">  432: 	return $badges{$severity} // &#39;&acirc;&#154;&ordf;&#39;;
-</span><span class="">  433: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  432: 	return $badges{$severity} // &#39;&acirc;&#154;&ordf;&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  433: }
 </span><span class="">  434: 
 </span><span class="">  435: =head1 INTERNAL FUNCTIONS
 </span><span class="">  436: 

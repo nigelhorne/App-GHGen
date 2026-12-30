@@ -353,7 +353,7 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">   12: 	get_project_indicators
 </span><span class="">   13: );
 </span><span class="">   14: 
-</span><span class="">   15: our $VERSION = &#39;0.15&#39;;
+</span><span class="">   15: our $VERSION = &#39;0.16&#39;;
 </span><span class="">   16: 
 </span><span class="">   17: =encoding utf-8
 </span><span class="">   18: 
@@ -436,18 +436,18 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">   95: 	# Check for each project type
 </span><span class="">   96: 	for my $type (qw(perl node python rust go ruby php java cpp docker)) {
 </span><span class="">   97: 		my $detector = &quot;_detect_$type&quot;;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">   98: 		my $score = __PACKAGE__-&gt;can($detector)-&gt;();
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">   99: 		push @detections, { type =&gt; $type, score =&gt; $score, indicators =&gt; [] } if $score &gt; 0;
-</span><span class="">  100: 	}
+</span><span class="">   98: 		my $score = __PACKAGE__-&gt;can($detector)-&gt;();
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">   99: 		push @detections, { type =&gt; $type, score =&gt; $score, indicators =&gt; [] } if $score &gt; 0;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  100: 	}
 </span><span class="">  101: 
 </span><span class="">  102: 	# Sort by score (highest first)
 </span><span class="">  103: 	@detections = sort { $b-&gt;{score} &lt;=&gt; $a-&gt;{score} } @detections;
 </span><span class="">  104: 
 </span><span class="">  105: 	# `return;` returns () in list context and undef in scalar context &acirc;&#128;&#148; correct for both.
 </span><span class="">  106: 	# `return undef` would return (undef) in list context, i.e. a one-element list.
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  107: 	return unless @detections;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  108: 	return wantarray ? @detections : $detections[0]-&gt;{type};
-</span><span class="">  109: }
+</span><span class="">  107: 	return unless @detections;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  108: 	return wantarray ? @detections : $detections[0]-&gt;{type};
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  109: }
 </span><span class="">  110: 
 </span><span class="">  111: =head2 get_project_indicators($type)
 </span><span class="">  112: 
@@ -561,9 +561,9 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  220: 			&#39;.dockerignore&#39;
 </span><span class="">  221: 		],
 </span><span class="">  222: 	);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  223: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  224: 	return $type ? $indicators{$type} : \%indicators;
-</span><span class="">  225: }
+</span><span class="">  223: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  224: 	return $type ? $indicators{$type} : \%indicators;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  225: }
 </span><span class="">  226: 
 </span><span class="">  227: # Detection functions - return a score (0 = not detected, higher = more confident)
 </span><span class="">  228: 
@@ -584,20 +584,20 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  243: 	$score += 3  if path(&#39;lib&#39;)-&gt;exists &amp;&amp; path(&#39;lib&#39;)-&gt;is_dir;
 </span><span class="">  244: 	$score += 2  if path(&#39;t&#39;)-&gt;exists &amp;&amp; path(&#39;t&#39;)-&gt;is_dir;
 </span><span class="">  245: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  246: 	# Check for .pm files in lib/
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  247: 	if (path(&#39;lib&#39;)-&gt;exists) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  248: 		my @pm_files = path(&#39;lib&#39;)-&gt;children(qr/\.pm$/);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  249: 		$score += 2 if @pm_files &gt; 0;
-</span><span class="">  250: 	}
+</span><span class="">  246: 	# Check for .pm files in lib/
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  247: 	if (path(&#39;lib&#39;)-&gt;exists) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  248: 		my @pm_files = path(&#39;lib&#39;)-&gt;children(qr/\.pm$/);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  249: 		$score += 2 if @pm_files &gt; 0;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  250: 	}
 </span><span class="">  251: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  252: 	# Check for .t files in t/
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">253 → 253 → 258</span></span>  253: 	if (path(&#39;t&#39;)-&gt;exists) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  254: 		my @t_files = path(&#39;t&#39;)-&gt;children(qr/\.t$/);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  255: 		$score += 1 if @t_files &gt; 0;
-</span><span class="">  256: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  257: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  258: 	return $score;
-</span><span class="">  259: }
+</span><span class="">  252: 	# Check for .t files in t/
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">253 → 253 → 258</span></span>  253: 	if (path(&#39;t&#39;)-&gt;exists) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  254: 		my @t_files = path(&#39;t&#39;)-&gt;children(qr/\.t$/);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  255: 		$score += 1 if @t_files &gt; 0;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  256: 	}
+</span><span class="">  257: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  258: 	return $score;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  259: }
 </span><span class="">  260: 
 </span><span class="">  261: sub _detect_node() {
 </span><span class="">  262: 	my $score = 0;
@@ -615,9 +615,9 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  274: 
 </span><span class="">  275: 	# Weak indicators
 </span><span class="">  276: 	$score += 2  if path(&#39;src&#39;)-&gt;exists &amp;&amp; path(&#39;src&#39;)-&gt;is_dir;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  277: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  278: 	return $score;
-</span><span class="">  279: }
+</span><span class="">  277: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  278: 	return $score;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  279: }
 </span><span class="">  280: 
 </span><span class="">  281: sub _detect_python() {
 </span><span class="">  282: 	my $score = 0;
@@ -638,11 +638,11 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  297: 	$score += 2  if path(&#39;venv&#39;)-&gt;exists || path(&#39;.venv&#39;)-&gt;exists;
 </span><span class="">  298: 
 </span><span class="">  299: 	# Check for .py files
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  300: 	my @py_files = path(&#39;.&#39;)-&gt;children(qr/\.py$/);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  301: 	$score += 2 if @py_files &gt; 0;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  302: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  303: 	return $score;
-</span><span class="">  304: }
+</span><span class="">  300: 	my @py_files = path(&#39;.&#39;)-&gt;children(qr/\.py$/);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  301: 	$score += 2 if @py_files &gt; 0;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  302: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  303: 	return $score;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  304: }
 </span><span class="">  305: 
 </span><span class="">  306: sub _detect_rust() {
 </span><span class="">  307: 	my $score = 0;
@@ -658,9 +658,9 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  317: 
 </span><span class="">  318: 	# Weak indicators
 </span><span class="">  319: 	$score += 2  if path(&#39;target&#39;)-&gt;exists &amp;&amp; path(&#39;target&#39;)-&gt;is_dir;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  320: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  321: 	return $score;
-</span><span class="">  322: }
+</span><span class="">  320: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  321: 	return $score;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  322: }
 </span><span class="">  323: 
 </span><span class="">  324: sub _detect_go() {
 </span><span class="">  325: 	my $score = 0;
@@ -673,12 +673,12 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  332: 	$score += 5  if path(&#39;main.go&#39;)-&gt;exists;
 </span><span class="">  333: 
 </span><span class="">  334: 	# Check for .go files
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  335: 	my @go_files = path(&#39;.&#39;)-&gt;children(qr/\.go$/);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  336: 	$score += 3 if @go_files &gt; 0;
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  337: 	$score += 1 if @go_files &gt; 3;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  338: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  339: 	return $score;
-</span><span class="">  340: }
+</span><span class="">  335: 	my @go_files = path(&#39;.&#39;)-&gt;children(qr/\.go$/);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  336: 	$score += 3 if @go_files &gt; 0;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  337: 	$score += 1 if @go_files &gt; 3;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  338: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  339: 	return $score;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  340: }
 </span><span class="">  341: 
 </span><span class="">  342: sub _detect_ruby() {
 </span><span class="">  343: 	my $score = 0;
@@ -693,11 +693,11 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  352: 	$score += 3  if path(&#39;config.ru&#39;)-&gt;exists;
 </span><span class="">  353: 
 </span><span class="">  354: 	# Check for .rb files
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  355: 	my @rb_files = path(&#39;.&#39;)-&gt;children(qr/\.rb$/);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  356: 	$score += 2 if @rb_files &gt; 0;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  357: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  358: 	return $score;
-</span><span class="">  359: }
+</span><span class="">  355: 	my @rb_files = path(&#39;.&#39;)-&gt;children(qr/\.rb$/);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  356: 	$score += 2 if @rb_files &gt; 0;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  357: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  358: 	return $score;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  359: }
 </span><span class="">  360: 
 </span><span class="">  361: sub _detect_docker() {
 </span><span class="">  362: 	my $score = 0;
@@ -709,9 +709,9 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  368: 
 </span><span class="">  369: 	# Medium indicators
 </span><span class="">  370: 	$score += 3  if path(&#39;.dockerignore&#39;)-&gt;exists;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  371: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  372: 	return $score;
-</span><span class="">  373: }
+</span><span class="">  371: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  372: 	return $score;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  373: }
 </span><span class="">  374: 
 </span><span class="">  375: sub _detect_php() {
 </span><span class="">  376: 	my $score = 0;
@@ -730,11 +730,11 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  389: 	$score += 2  if path(&#39;tests&#39;)-&gt;exists &amp;&amp; path(&#39;tests&#39;)-&gt;is_dir;
 </span><span class="">  390: 
 </span><span class="">  391: 	# Check for .php files
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  392: 	my @php_files = path(&#39;.&#39;)-&gt;children(qr/\.php$/);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  393: 	$score += 2 if @php_files &gt; 0;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  394: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  395: 	return $score;
-</span><span class="">  396: }
+</span><span class="">  392: 	my @php_files = path(&#39;.&#39;)-&gt;children(qr/\.php$/);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  393: 	$score += 2 if @php_files &gt; 0;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  394: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  395: 	return $score;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  396: }
 </span><span class="">  397: 
 </span><span class="">  398: sub _detect_java() {
 </span><span class="">  399: 	my $score = 0;
@@ -755,11 +755,11 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  414: 	$score += 2  if path(&#39;src/test/java&#39;)-&gt;exists;
 </span><span class="">  415: 
 </span><span class="">  416: 	# Check for .java files
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  417: 	my @java_files = path(&#39;.&#39;)-&gt;children(qr/\.java$/);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  418: 	$score += 2 if @java_files &gt; 0;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  419: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  420: 	return $score;
-</span><span class="">  421: }
+</span><span class="">  417: 	my @java_files = path(&#39;.&#39;)-&gt;children(qr/\.java$/);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  418: 	$score += 2 if @java_files &gt; 0;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  419: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  420: 	return $score;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  421: }
 </span><span class="">  422: 
 </span><span class="">  423: sub _detect_cpp() {
 </span><span class="">  424: 	my $score = 0;
@@ -775,15 +775,15 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  434: 	$score += 3  if path(&#39;.clang-format&#39;)-&gt;exists;
 </span><span class="">  435: 
 </span><span class="">  436: 	# Check for C++ files
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  437: 	my @cpp_files = path(&#39;.&#39;)-&gt;children(qr/\.(?:cpp|cc|cxx|hpp|hxx|h)$/);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  438: 	$score += 3 if @cpp_files &gt; 0;
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  439: 	$score += 2 if @cpp_files &gt; 5;
-</span><span class="">  440: 
+</span><span class="">  437: 	my @cpp_files = path(&#39;.&#39;)-&gt;children(qr/\.(?:cpp|cc|cxx|hpp|hxx|h)$/);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  438: 	$score += 3 if @cpp_files &gt; 0;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  439: 	$score += 2 if @cpp_files &gt; 5;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  440: 
 </span><span class="">  441: 	# Check for include directory
 </span><span class="">  442: 	$score += 2 if path(&#39;include&#39;)-&gt;exists &amp;&amp; path(&#39;include&#39;)-&gt;is_dir;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  443: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  444: 	return $score;
-</span><span class="">  445: }
+</span><span class="">  443: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  444: 	return $score;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  445: }
 </span><span class="">  446: 
 </span><span class="">  447: =head1 AUTHOR
 </span><span class="">  448: 
