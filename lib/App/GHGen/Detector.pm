@@ -221,7 +221,7 @@ sub get_project_indicators($type = undef) {
 		],
 	);
 
-	return $type ? $indicators{$type} : \%indicators;
+	return defined $type ? $indicators{$type} : \%indicators;
 }
 
 # Detection functions - return a score (0 = not detected, higher = more confident)
@@ -244,13 +244,13 @@ sub _detect_perl() {
 	$score += 2  if path('t')->exists && path('t')->is_dir;
 
 	# Check for .pm files in lib/
-	if (path('lib')->exists) {
+	if (path('lib')->is_dir) {
 		my @pm_files = path('lib')->children(qr/\.pm$/);
 		$score += 2 if @pm_files > 0;
 	}
 
 	# Check for .t files in t/
-	if (path('t')->exists) {
+	if (path('t')->is_dir) {
 		my @t_files = path('t')->children(qr/\.t$/);
 		$score += 1 if @t_files > 0;
 	}

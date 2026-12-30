@@ -277,8 +277,8 @@ Workflow files used to compute current usage for percentage calculations.
 A hash reference:
 
     {
-        minutes    => Int,    # total minutes saved per month
-        percentage => Int,    # 0-100; 0 when no current usage available
+        minutes    => Int,    # saved per month; never more than current usage
+        percentage => Int,    # 0-100; assumed to be 30 without current usage
         cost       => Str,    # formatted as "NN.NN" (USD)
         details    => ArrayRef[{ description => Str, minutes => Int, issue_type => Str }],
     }
@@ -388,6 +388,13 @@ sub estimate_savings($issues, $workflows = []) {
 				issue_type => $issue->{type},
 			};
 		}
+	}
+
+	# Each issue is estimated on its own, so together they can exceed what
+	# the workflows use
+	if ($current_usage && $current_usage->{total_minutes} > 0
+			&& $savings{minutes} > $current_usage->{total_minutes}) {
+		$savings{minutes} = $current_usage->{total_minutes};
 	}
 
 	# Calculate percentage and cost

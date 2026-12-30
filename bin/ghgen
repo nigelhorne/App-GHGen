@@ -115,29 +115,32 @@ sub cmd_generate() {
 
 	# Generate workflow with optional customization
 	my $yaml;
-	if ($config && $type eq 'perl') {
-		# Use customized Perl workflow
-		my @perl_versions = @{$config->{perl_versions} // ['5.40', '5.38', '5.36']};
-		$yaml = generate_custom_perl_workflow({
-			min_perl_version => $perl_versions[0],
-			max_perl_version => $perl_versions[-1],
-			perl_versions => $version_list // \@perl_versions,
-			os => $os_list // $config->{os} // ['ubuntu-latest', 'macos-latest', 'windows-latest'],
-			enable_linter => $config->{enable_linter} // 1,
-			enable_linter_unused => $config->{enable_linter_unused} // 1,
-			enable_critic => $config->{enable_critic} // 1,
-			enable_coverage => $config->{enable_coverage} // 1,
-			timeout => $opts{timeout},
-		});
-	} elsif ($type eq 'perl') {
-		$yaml = generate_custom_perl_workflow({
-			timeout => $opts{timeout},
-			($os_list ? (os => $os_list) : ()),
-			($version_list ? (perl_versions => $version_list) : ()),
-		});
-	} else {
-		$yaml = generate_workflow($type, { versions => $version_list });
-	}
+	eval {
+		if ($config && $type eq 'perl') {
+			# Use customized Perl workflow
+			my @perl_versions = @{$config->{perl_versions} // ['5.40', '5.38', '5.36']};
+			$yaml = generate_custom_perl_workflow({
+				min_perl_version => $perl_versions[0],
+				max_perl_version => $perl_versions[-1],
+				perl_versions => $version_list // \@perl_versions,
+				os => $os_list // $config->{os} // ['ubuntu-latest', 'macos-latest', 'windows-latest'],
+				enable_linter => $config->{enable_linter} // 1,
+				enable_linter_unused => $config->{enable_linter_unused} // 1,
+				enable_critic => $config->{enable_critic} // 1,
+				enable_coverage => $config->{enable_coverage} // 1,
+				timeout => $opts{timeout},
+			});
+		} elsif ($type eq 'perl') {
+			$yaml = generate_custom_perl_workflow({
+				timeout => $opts{timeout},
+				($os_list ? (os => $os_list) : ()),
+				($version_list ? (perl_versions => $version_list) : ()),
+			});
+		} else {
+			$yaml = generate_workflow($type, { versions => $version_list });
+		}
+		1;
+	} or fail($@);
 
 	# Record --os / --versions as a comment under the "Created by" line
 	if ($type eq 'perl') {

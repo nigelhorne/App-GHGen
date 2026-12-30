@@ -3,6 +3,7 @@ package App::GHGen::Interactive;
 use v5.36;
 use strict;
 use warnings;
+use List::Util qw(uniq);
 use Term::ANSIColor qw(colored);
 
 use Exporter 'import';
@@ -100,7 +101,7 @@ Reads one line from STDIN; prints to STDOUT.
 sub prompt_yes_no($question, $default = 'y') {
 	my $prompt = $default eq 'y' ? '[Y/n]' : '[y/N]';
 	print "$question $prompt: ";
-	chomp(my $answer = <STDIN>);
+	my $answer = _read_line();
 
 	return 1 if $answer =~ /^y(?:es)?$/i;
 	return 0 if $answer =~ /^n(?:o)?$/i;
@@ -182,7 +183,7 @@ sub prompt_choice($question, $choices, $default = 0) {
 	}
 
 	print "\nEnter number [" . ($default + 1) . "]: ";
-	chomp(my $answer = <STDIN>);
+	my $answer = _read_line();
 
 	return $default if $answer eq '';
 	return $answer - 1 if $answer =~ /^\d+$/ && $answer >= 1 && $answer <= @$choices;
@@ -284,7 +285,7 @@ sub prompt_multiselect($question, $options, $defaults = []) {
 	}
 
 	print "\nEnter choices [" . join(',', map { $_+1 } 0..$#$defaults) . "]: ";
-	chomp(my $answer = <STDIN>);
+	my $answer = _read_line();
 
 	return $defaults if $answer eq '';
 
@@ -299,7 +300,7 @@ sub prompt_multiselect($question, $options, $defaults = []) {
 		}
 	}
 
-	return @selected ? \@selected : $defaults;
+	return @selected ? [ uniq @selected ] : $defaults;
 }
 
 =head2 prompt_text($question, $default)
@@ -360,9 +361,9 @@ Reads one line from STDIN; prints to STDOUT.
 =cut
 
 sub prompt_text($question, $default = '') {
-	my $prompt = $default ? "[$default]" : '';
+	my $prompt = length($default) ? "[$default]" : '';
 	print "$question $prompt: ";
-	chomp(my $answer = <STDIN>);
+	my $answer = _read_line();
 
 	return $answer eq '' ? $default : $answer;
 }
@@ -425,7 +426,7 @@ Reads multiple lines from STDIN; prints to STDOUT.
 
 sub customize_workflow($type) {
 	say '';
-	say colored(['bold cyan'], "=== Workflow Customization: " . uc($type) . " ===");
+	say colored(['bold cyan'], "=== Workflow Customization: " . uc($type // '') . " ===");
 	say '';
 
 	my %dispatch = (
@@ -439,7 +440,7 @@ sub customize_workflow($type) {
 		static => \&_customize_static,
 	);
 
-	if (exists $dispatch{$type}) {
+	if (exists $dispatch{$type // ''}) {
 		return $dispatch{$type}->();
 	}
 
@@ -748,6 +749,22 @@ sub _customize_static() {
 	say '';
 
 	return \%config;
+}
+
+=head1 INTERNAL FUNCTIONS
+
+Not exported; described for maintainers.
+
+=head2 _read_line
+
+A line from STDIN without surrounding white space; empty at end of file.
+
+=cut
+
+sub _read_line() {
+	my $line = <STDIN> // '';
+	$line =~ s/\A\s+|\s+\z//g;
+	return $line;
 }
 
 =head1 AUTHOR

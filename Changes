@@ -4,6 +4,20 @@ Revision history for App-GHGen
 	[ Bug Fixes ]
 	- t/fix_roundtrip.t failed on Windows, where the rewritten workflow has
 	  CRLF line endings, so 0.15 did not pass its tests there.
+	- ghgen analyze --fix no longer downgrades versions such as
+	  actions/checkout@v30 because their name starts like an outdated one.
+	- fix_workflow no longer overwrites an empty or comment-only file.
+	- ghgen analyze --estimate no longer reports savings above 100%.
+	- ghgen analyze ignores directories whose names end in .yml.
+	- Project detection no longer dies when lib or t is a file.
+	- The minimum Perl version is now also found when written with "=>", in
+	  Build.PL and in dist.ini.
+	- generate_custom_perl_workflow and ghgen generate refuse versions, OS
+	  names and timeouts that would give a broken workflow.
+	- --versions refuses non-ASCII letters and digits.
+	- The --customize prompts trim answers, do not repeat selections and cope
+	  with end of file.
+	- get_project_indicators returns undef for an unknown type such as "".
 
 0.15	Wed Dec 30 01:09:10 PM EST 2026
 	[ Enhancements ]

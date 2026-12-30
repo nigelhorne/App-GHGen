@@ -68,16 +68,16 @@ sub in_tempdir($code) {
 ########################################################################
 
 subtest 'NUM_BOUNDARY_389_59_< — proportional percentage when total_minutes=1 (kills < mutant)' => sub {
-	# Strategy: total_minutes=1, savings=75 min → real percentage = int(75/1*100) = 7500.
+	# Strategy: total_minutes=1, savings=75 min, capped at the 1 used → percentage = 100.
 	# With > → <: 1 < 0 → false → falls to elsif → percentage = 30.
-	# Asserting percentage = 7500 (not 30) kills the < and <= mutations.
+	# Asserting percentage = 100 (not 30) kills the < and <= mutations.
 	mock 'App::GHGen::CostEstimator::estimate_current_usage'
 		=> sub { return { total_minutes => 1 } };
 	my $result = estimate_savings([$CACHING_ISSUE], ['dummy']);
 	unmock 'App::GHGen::CostEstimator::estimate_current_usage';
 
-	is($result->{percentage}, 7500,
-		'percentage = int(75/1*100) = 7500, NOT the 30-fallback');
+	is($result->{percentage}, 100,
+		'percentage is capped at 100, NOT the 30-fallback');
 	diag("percentage=$result->{percentage}") if $ENV{TEST_VERBOSE};
 };
 

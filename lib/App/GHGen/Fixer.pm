@@ -130,7 +130,7 @@ sub can_auto_fix($issue) {
 		'maintenance' => 1,  # Can update runners
 	);
 
-	return $fixable{$issue->{type}} // 0;
+	return $fixable{$issue->{type} // ''} // 0;
 }
 
 =head2 apply_fixes($workflow, $issues)
@@ -221,7 +221,7 @@ sub apply_fixes($workflow, $issues) {
 
 		for my $rule (@_APPLY_RULES) {
 			my ($type, $pattern, $handler) = @$rule;
-			if ($issue->{type} eq $type && $issue->{message} =~ $pattern) {
+			if ($issue->{type} eq $type && ($issue->{message} // '') =~ $pattern) {
 				$modified += $handler->($workflow);
 				last;	# first-match-wins; one issue maps to exactly one fix
 			}
@@ -258,7 +258,8 @@ Issues to fix, each with C<type> and C<message> keys.
 =head3 Returns
 
 The number of fixes applied (an integer >= 0).  The file is only rewritten
-when the count is greater than zero.
+when the count is greater than zero.  A file that does not hold a mapping,
+such as an empty one, is left alone and 0 is returned.
 
 =head3 Side Effects
 
@@ -296,6 +297,11 @@ Reads C<$file> from disk; rewrites C<$file> in place when fixes are applied.
 
 sub fix_workflow($file, $issues) {
 	my $workflow = LoadFile($file);
+
+	# An empty, comment-only, scalar or list file has nothing to fix, and
+	# must not be overwritten
+	return 0 unless ref $workflow eq 'HASH';
+
 	my $fixes = apply_fixes($workflow, $issues);
 
 	if ($fixes > 0) {
@@ -438,7 +444,8 @@ sub update_actions($workflow) {
 		for my $step (@$steps) {
 			next unless $step->{uses};
 			for my $old (keys %ACTION_UPDATES) {
-				if ($step->{uses} =~ /^\Q$old\E/) {
+				# Not "@v3" inside "@v30", which would be a downgrade
+				if ($step->{uses} =~ /^\Q$old\E(?![0-9])/) {
 					$step->{uses} = $ACTION_UPDATES{$old};
 					$modified++;
 				}

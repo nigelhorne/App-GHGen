@@ -5,6 +5,7 @@ use strict;
 use warnings;
 use autodie;
 
+use Carp qw(croak);
 use Path::Tiny;
 use Readonly;
 
@@ -17,6 +18,12 @@ our @EXPORT_OK = qw(
 our $VERSION = '0.16';
 
 Readonly my $DEFAULT_TIMEOUT_MINUTES => 60;
+
+# Values are written into the YAML, so must not be able to break out of it
+Readonly my $VERSION_TOKEN   => qr/\A[\w.+*-]+\z/a;
+Readonly my $PERL_VERSION    => qr/\Av?5(?:\.\d+){0,2}\z/a;
+Readonly my $OS_LABEL        => qr/\A[\w.-]+\z/a;
+Readonly my $TIMEOUT_MINUTES => qr/\A[1-9]\d*\z/a;
 
 =encoding utf-8
 
@@ -117,23 +124,26 @@ sub detect_perl_requirements() {
 	);
 
 	# Check for dependency files
-	$reqs{has_cpanfile} = path('cpanfile')->exists;
-	$reqs{has_makefile_pl} = path('Makefile.PL')->exists;
-	$reqs{has_dist_ini} = path('dist.ini')->exists;
-	$reqs{has_build_pl} = path('Build.PL')->exists;
+	$reqs{has_cpanfile} = -f 'cpanfile';
+	$reqs{has_makefile_pl} = -f 'Makefile.PL';
+	$reqs{has_dist_ini} = -f 'dist.ini';
+	$reqs{has_build_pl} = -f 'Build.PL';
 
-	# Try to detect minimum Perl version
-	if ($reqs{has_cpanfile}) {
-		my $content = path('cpanfile')->slurp_utf8;
-		if ($content =~ /requires\s+['"]perl['"],?\s+['"]([0-9.]+)['"]/) {
-			$reqs{min_version} = $1;
-		}
-	}
+	# Try to detect minimum Perl version, from the first file that names one.
+	# slurp_raw: only ASCII matters, and a bad byte elsewhere must not be fatal
+	my @sources = (
+		[ 'cpanfile', qr/requires\s+['"]perl['"](?:\s*(?:,|=>))?\s*['"]?v?(5[0-9.]*)/ ],
+		[ 'Makefile.PL', qr/MIN_PERL_VERSION['"]?\s*=>\s*['"]?v?(5[0-9.]*)/ ],
+		[ 'Build.PL', qr/\bperl['"]?\s*=>\s*['"]?v?(5\.[0-9.]+)/ ],
+		[ 'dist.ini', qr/^[ \t]*perl[ \t]*=[ \t]*v?(5\.[0-9.]+)/m ],
+	);
 
-	if (!$reqs{min_version} && $reqs{has_makefile_pl}) {
-		my $content = path('Makefile.PL')->slurp_utf8;
-		if ($content =~ /MIN_PERL_VERSION\s*=>\s*['"]([0-9.]+)['"]/) {
+	for my $source (@sources) {
+		my ($file, $pattern) = @$source;
+		next unless -f $file;	# not a directory or a device
+		if (path($file)->slurp_raw =~ $pattern) {
 			$reqs{min_version} = $1;
+			last;
 		}
 	}
 
@@ -242,6 +252,11 @@ advisory; they should not block a CI run in established codebases.
 
 =back
 
+B<Errors:> it croaks with C<Invalid Perl version '%s'>,
+C<Invalid OS label '%s'>, C<Invalid timeout '%s'> (it must be a positive
+integer) or C<No Perl versions between %s and %s>.  An empty C<os> or
+C<perl_versions> list means the default.
+
 B<Generated step order:>
 
 =over 4
@@ -325,7 +340,8 @@ sub generate_custom_perl_workflow($opts = {}) {
 	my $timeout = $opts->{timeout} // $DEFAULT_TIMEOUT_MINUTES;
 	my $install_db_file = $opts->{install_db_file} // 1;
 	my $cpanm_verbose = $opts->{cpanm_verbose} // 1;
-	my @os = @{$opts->{os} // ['ubuntu-latest', 'macos-latest', 'windows-latest']};
+	my @os = @{$opts->{os} // []};
+	@os = ('ubuntu-latest', 'macos-latest', 'windows-latest') unless @os;
 	my $enable_linter = $opts->{enable_linter} // 1;
 	my $enable_linter_unused = $opts->{enable_linter_unused} // 1;
 	my $enable_critic = $opts->{enable_critic} // 1;
@@ -336,9 +352,22 @@ sub generate_custom_perl_workflow($opts = {}) {
 	my @perl_versions;
 	if ($opts->{perl_versions} && @{$opts->{perl_versions}}) {
 		@perl_versions = @{$opts->{perl_versions}};
-	} else {
+	} elsif ($min_version =~ $PERL_VERSION && $max_version =~ $PERL_VERSION) {
 		@perl_versions = _get_perl_versions($min_version, $max_version);
 	}
+
+	for my $bound ($min_version, $max_version) {
+		croak "Invalid Perl version '$bound'" unless $bound =~ $PERL_VERSION;
+	}
+	croak "No Perl versions between $min_version and $max_version" unless @perl_versions;
+	for my $version (@perl_versions) {
+		croak "Invalid Perl version '", $version // 'undef', "'"
+			unless defined $version && $version =~ $VERSION_TOKEN;
+	}
+	for my $os (@os) {
+		croak "Invalid OS label '", $os // 'undef', "'" unless defined $os && $os =~ $OS_LABEL;
+	}
+	croak "Invalid timeout '$timeout'" unless $timeout =~ $TIMEOUT_MINUTES;
 
 	my $yaml = "---\n";
 	$yaml .= '# Created by ' . __PACKAGE__ . "\n";

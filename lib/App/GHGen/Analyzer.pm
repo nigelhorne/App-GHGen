@@ -89,7 +89,7 @@ sub find_workflows() {
 	my $workflows_dir = path('.github/workflows');
 
 	return () unless $workflows_dir->exists && $workflows_dir->is_dir;
-	return sort $workflows_dir->children(qr/\.ya?ml$/i);
+	return sort grep { -f } $workflows_dir->children(qr/\.ya?ml$/i);
 }
 
 =head2 analyze_workflow($workflow, $filename)
@@ -499,7 +499,7 @@ None.  Pure function.
     find_outdated_actions : Workflow → seq ℤ*
 
     outdated ≔ { "$old → $new" ∣ job ∈ w.jobs, step ∈ job.steps,
-                  old ∈ dom(%ACTION_UPDATES), step.uses =~ /^\Qold\E/ }
+                  old ∈ dom(%ACTION_UPDATES), step.uses =~ /^\Qold\E(?![0-9])/ }
     result ≔ seq(outdated)
 
 =cut
@@ -516,7 +516,8 @@ sub find_outdated_actions($workflow) {
 			next unless $step->{uses};
 			my $uses = $step->{uses};
 			for my $old (keys %ACTION_UPDATES) {
-				if ($uses =~ /^\Q$old\E/) {
+				# Not "@v3" inside "@v30"
+				if ($uses =~ /^\Q$old\E(?![0-9])/) {
 					push @outdated, "$old → $ACTION_UPDATES{$old}";
 				}
 			}

@@ -22,7 +22,7 @@ our @EXPORT_OK = qw(
 # A version is a single token: letters, digits and . + * - _ only.  Anything
 # else (newlines, quotes, colons) could break out of the YAML scalar the
 # version is written into.
-Readonly my $VERSION_PATTERN => qr/\A[\w.+*-]+\z/;
+Readonly my $VERSION_PATTERN => qr/\A[\w.+*-]+\z/a;
 
 # Short OS names accepted by --os, mapped to GitHub runner labels.
 Readonly my %RUNNER_LABEL_FOR => (
@@ -33,7 +33,7 @@ Readonly my %RUNNER_LABEL_FOR => (
 );
 
 # A literal runner label such as ubuntu-22.04 is passed through unchanged.
-Readonly my $RUNNER_LABEL_PATTERN => qr/\A(?:ubuntu|macos|windows)-[\w.]+\z/;
+Readonly my $RUNNER_LABEL_PATTERN => qr/\A(?:ubuntu|macos|windows)-[\w.]+\z/a;
 
 # Generator types that expose a "<key>:" list of versions in their matrix.
 Readonly my %MATRIX_KEY_FOR => (
@@ -222,7 +222,7 @@ sub generate_workflow($type, $opts = {}) {
 		static => \&_generate_static_workflow,
 	);
 
-	my $generator = $generators{$type};
+	my $generator = $generators{$type // ''};
 	my $versions = $opts->{versions};
 	my $yaml;
 
@@ -320,7 +320,7 @@ An entry contains characters outside C<[A-Za-z0-9_.+*-]>.
 =cut
 
 sub parse_version_list($text) {
-	my $versions = _split_unique($text);
+	my $versions = _split_unique($text // '');
 
 	# An empty list would silently fall back to the default matrix
 	croak _message('no_versions') unless @{$versions};
@@ -406,7 +406,7 @@ C<$text> contained no entries.
 
 sub parse_os_list($text) {
 	# Lower-case first so "Linux" and "LINUX" are accepted
-	my @labels = uniq map { _runner_label($_) } @{ _split_unique(lc($text)) };
+	my @labels = uniq map { _runner_label($_) } @{ _split_unique(lc($text // '')) };
 
 	croak _message('no_os') unless @labels;
 
@@ -585,7 +585,9 @@ sub _generate_perl_workflow() {
 	# Generate custom workflow with detected settings
 	return generate_custom_perl_workflow({
 		min_perl_version => $min_version,
-		max_perl_version => '5.40',
+		# A project may require more than the usual newest version
+		max_perl_version => App::GHGen::PerlCustomizer::_normalize_version($min_version) > 5.040
+			? $min_version : '5.40',
 		os => ['macos-latest', 'ubuntu-latest', 'windows-latest'],
 		enable_critic => 1,
 		enable_coverage => 1,
