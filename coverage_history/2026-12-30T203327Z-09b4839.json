@@ -1,0 +1,1831 @@
+{
+   "runs" : [
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662938.55083,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662889.56296,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662889.67126,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662889.67117,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662889.86835,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/30-basics.t",
+         "start" : 1798662889.84594,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662890.19093,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/customizer_options.t",
+         "start" : 1798662890.16955,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662892.24032,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/deps.t",
+         "start" : 1798662890.4849,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662890.65403,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662890.65399,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662890.79382,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662890.79379,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662890.9899,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662890.98986,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662891.16829,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662891.16825,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662891.35288,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662891.35284,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662891.51827,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662891.51824,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662891.67295,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662891.6729,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662891.84479,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662891.84476,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662892.01182,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662892.01179,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662892.48481,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/detector.t",
+         "start" : 1798662892.47163,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662892.70373,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/eof.t",
+         "start" : 1798662892.70353,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662892.87679,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/eol.t",
+         "start" : 1798662892.87659,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662893.92336,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/exit_status.t",
+         "start" : 1798662893.08607,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/hbYKIbrr1n",
+         "finish" : 1798662893.22678,
+         "name" : "/tmp/hbYKIbrr1n",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662893.22562,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/C8HjDo0ZZe",
+         "finish" : 1798662893.64373,
+         "name" : "/tmp/C8HjDo0ZZe",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662893.64209,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662894.311,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/extended_tests.t",
+         "start" : 1798662894.18005,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662895.7516,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/fix_roundtrip.t",
+         "start" : 1798662894.91101,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/MXB6xev0sf",
+         "finish" : 1798662895.05129,
+         "name" : "/tmp/MXB6xev0sf",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662895.04953,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/MXB6xev0sf",
+         "finish" : 1798662895.47213,
+         "name" : "/tmp/MXB6xev0sf",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662895.47052,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662896.11852,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/function.t",
+         "start" : 1798662896.00409,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662897.01331,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/integration.t",
+         "start" : 1798662896.69762,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662896.84747,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662896.84049,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662896.98259,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662896.98132,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662907.97307,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/invalid_workflow.t",
+         "start" : 1798662897.46117,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/IfZgalAqUr",
+         "finish" : 1798662897.60178,
+         "name" : "/tmp/IfZgalAqUr",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662897.60053,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/VUcYRAha_r",
+         "finish" : 1798662898.02364,
+         "name" : "/tmp/VUcYRAha_r",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662898.02176,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/mhHBCI8l3z",
+         "finish" : 1798662898.44633,
+         "name" : "/tmp/mhHBCI8l3z",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662898.44459,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/OUk1xQmqIn",
+         "finish" : 1798662898.86841,
+         "name" : "/tmp/OUk1xQmqIn",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662898.86715,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/6Dw1_OAiYn",
+         "finish" : 1798662899.28904,
+         "name" : "/tmp/6Dw1_OAiYn",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662899.28746,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/3cDqmzfWZa",
+         "finish" : 1798662899.71416,
+         "name" : "/tmp/3cDqmzfWZa",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662899.71239,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/YknxT4PF2_",
+         "finish" : 1798662900.13762,
+         "name" : "/tmp/YknxT4PF2_",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662900.13637,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/2QFqMQqfPX",
+         "finish" : 1798662900.55776,
+         "name" : "/tmp/2QFqMQqfPX",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662900.55614,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/kYALtLOB9U",
+         "finish" : 1798662900.97994,
+         "name" : "/tmp/kYALtLOB9U",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662900.97827,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/mhtnElZ3lk",
+         "finish" : 1798662901.40064,
+         "name" : "/tmp/mhtnElZ3lk",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662901.39935,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/tj0VtAaEJD",
+         "finish" : 1798662901.81865,
+         "name" : "/tmp/tj0VtAaEJD",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662901.81697,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/UeJwiEyxok",
+         "finish" : 1798662902.23585,
+         "name" : "/tmp/UeJwiEyxok",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662902.23416,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/UTXF691lwl",
+         "finish" : 1798662902.65545,
+         "name" : "/tmp/UTXF691lwl",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662902.65415,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/QMCdnQAApX",
+         "finish" : 1798662903.07599,
+         "name" : "/tmp/QMCdnQAApX",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662903.07433,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/DgXnkp82yT",
+         "finish" : 1798662903.49529,
+         "name" : "/tmp/DgXnkp82yT",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662903.49365,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/PTSQSVzFLl",
+         "finish" : 1798662903.91316,
+         "name" : "/tmp/PTSQSVzFLl",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662903.91188,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/yiXnaCzSd9",
+         "finish" : 1798662904.33459,
+         "name" : "/tmp/yiXnaCzSd9",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662904.33296,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/X48C1tXvZ_",
+         "finish" : 1798662904.75096,
+         "name" : "/tmp/X48C1tXvZ_",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662904.7493,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/IQOiyIcHWP",
+         "finish" : 1798662905.16958,
+         "name" : "/tmp/IQOiyIcHWP",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662905.16835,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/Dubfs0Pr3H",
+         "finish" : 1798662905.58777,
+         "name" : "/tmp/Dubfs0Pr3H",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662905.58613,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/2a_R7CeQpj",
+         "finish" : 1798662906.00294,
+         "name" : "/tmp/2a_R7CeQpj",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662906.00119,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/Pq54TKqiUU",
+         "finish" : 1798662906.42357,
+         "name" : "/tmp/Pq54TKqiUU",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662906.42226,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/5I75gCHXrP",
+         "finish" : 1798662906.85039,
+         "name" : "/tmp/5I75gCHXrP",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662906.84879,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/4SEASsCJ18",
+         "finish" : 1798662907.27256,
+         "name" : "/tmp/4SEASsCJ18",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662907.27084,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/gu28hILRtw",
+         "finish" : 1798662907.69362,
+         "name" : "/tmp/gu28hILRtw",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662907.69263,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662908.16469,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/kwalitee.t",
+         "start" : 1798662908.16449,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662908.38528,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/linter.t",
+         "start" : 1798662908.35269,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662912.26423,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/locales.t",
+         "start" : 1798662908.63641,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662908.74044,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662908.74035,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662908.86603,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662908.86594,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662908.99293,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662908.99283,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662909.11934,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662909.11924,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662909.30286,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662909.30128,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662909.67854,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662909.67846,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662909.86334,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662909.8617,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662910.24375,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662910.24366,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662910.42749,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662910.42597,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662910.86285,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662910.86206,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662911.29854,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662911.29781,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662911.73017,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662911.72943,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662912.10869,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662912.1086,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662912.23714,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1798662912.23705,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662912.49559,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/meta.t",
+         "start" : 1798662912.48033,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662912.75869,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/mutant_killers.t",
+         "start" : 1798662912.72272,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662913.15942,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/options.t",
+         "start" : 1798662913.12999,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662918.2741,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/os_option.t",
+         "start" : 1798662913.42996,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662913.59458,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662913.59126,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662914.03962,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662914.03638,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662914.47861,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662914.47523,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662914.92073,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662914.91749,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662915.36335,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662915.36004,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662915.80151,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662915.7982,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662916.24373,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662916.24027,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662916.68281,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662916.67953,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662917.12098,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662917.11765,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662917.55579,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662917.55504,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662917.99398,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662917.99322,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662918.78893,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/path.t",
+         "start" : 1798662918.51204,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662919.12472,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/pod-cm.t",
+         "start" : 1798662919.12452,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662919.29818,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/pod-coverage.t",
+         "start" : 1798662919.29798,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662919.47106,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/pod-synopsis.t",
+         "start" : 1798662919.47086,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662920.10256,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/pull_6.t",
+         "start" : 1798662919.67548,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : null,
+         "dir" : "/tmp/oAxOnBpyMb",
+         "finish" : 1798662919.81797,
+         "name" : "/tmp/oAxOnBpyMb",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662919.81637,
+         "version" : "unknown"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662920.35551,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/timeout.t",
+         "start" : 1798662920.34675,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662920.7346,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/unit.t",
+         "start" : 1798662920.68019,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662921.21106,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/version.t",
+         "start" : 1798662921.21085,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662938.43033,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "t/versions_option.t",
+         "start" : 1798662921.41533,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662921.59007,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662921.58674,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662922.03364,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662922.03026,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662922.48695,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662922.48358,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662922.93063,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662922.92728,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662923.36862,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662923.36546,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662923.96495,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662923.96204,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662924.40396,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662924.40082,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662924.84716,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662924.84394,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662925.29489,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662925.29175,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662925.73232,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662925.72924,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662926.17756,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662926.17451,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662926.61568,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662926.6128,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662927.05267,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662927.04948,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662927.49833,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662927.49538,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662927.93608,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662927.93285,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662928.38093,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662928.37798,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662928.82389,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662928.82077,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662929.26982,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662929.26684,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662929.71181,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662929.70856,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662930.1512,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662930.14828,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662930.59621,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662930.59308,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662931.03598,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662931.03306,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662931.47507,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662931.47191,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662931.92415,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662931.92089,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662932.38529,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662932.38447,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662932.82143,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662932.82066,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662933.26247,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662933.26167,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662933.70362,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662933.70028,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662934.1472,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662934.14404,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662934.588,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662934.5847,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662935.03063,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662935.02735,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662935.47524,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662935.47212,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662935.92284,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662935.9196,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662936.36522,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662936.36207,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662936.80913,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662936.80589,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662937.25555,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662937.25232,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662937.69677,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662937.69356,
+         "version" : "0.16"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "GitHub Actions workflow generator, analyzer, and optimizer",
+         "dir" : "/home/runner/work/App-GHGen/App-GHGen",
+         "finish" : 1798662938.13874,
+         "name" : "App-GHGen",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/App-GHGen/App-GHGen/bin/ghgen",
+         "start" : 1798662938.13542,
+         "version" : "0.16"
+      }
+   ],
+   "summary" : {
+      "Total" : {
+         "branch" : {
+            "covered" : 499,
+            "error" : 113,
+            "percentage" : 81.5359477124183,
+            "total" : 612,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 169,
+            "error" : 82,
+            "percentage" : 67.3306772908367,
+            "total" : 251,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 1571,
+            "error" : 98,
+            "percentage" : 94.1282204913122,
+            "total" : 1669
+         },
+         "subroutine" : {
+            "covered" : 164,
+            "error" : 4,
+            "percentage" : 97.6190476190476,
+            "total" : 168
+         },
+         "total" : {
+            "covered" : 2403,
+            "error" : 297,
+            "percentage" : 89,
+            "total" : 2700,
+            "uncoverable" : 0
+         }
+      },
+      "bin/ghgen" : {
+         "branch" : {
+            "covered" : 78,
+            "error" : 44,
+            "percentage" : 63.9344262295082,
+            "total" : 122,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 22,
+            "error" : 43,
+            "percentage" : 33.8461538461538,
+            "total" : 65,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 231,
+            "error" : 98,
+            "percentage" : 70.2127659574468,
+            "total" : 329
+         },
+         "subroutine" : {
+            "covered" : 24,
+            "error" : 4,
+            "percentage" : 85.7142857142857,
+            "total" : 28
+         },
+         "total" : {
+            "covered" : 355,
+            "error" : 189,
+            "percentage" : 65.2573529411765,
+            "total" : 544,
+            "uncoverable" : 0
+         }
+      },
+      "blib/lib/App/GHGen.pm" : {
+         "statement" : {
+            "covered" : 8,
+            "percentage" : 100,
+            "total" : 8
+         },
+         "subroutine" : {
+            "covered" : 3,
+            "percentage" : 100,
+            "total" : 3
+         },
+         "total" : {
+            "covered" : 11,
+            "percentage" : 100,
+            "total" : 11
+         }
+      },
+      "blib/lib/App/GHGen/Analyzer.pm" : {
+         "branch" : {
+            "covered" : 60,
+            "error" : 8,
+            "percentage" : 88.2352941176471,
+            "total" : 68,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 22,
+            "error" : 2,
+            "percentage" : 91.6666666666667,
+            "total" : 24,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 134,
+            "percentage" : 100,
+            "total" : 134
+         },
+         "subroutine" : {
+            "covered" : 17,
+            "percentage" : 100,
+            "total" : 17
+         },
+         "total" : {
+            "covered" : 233,
+            "error" : 10,
+            "percentage" : 95.8847736625514,
+            "total" : 243,
+            "uncoverable" : 0
+         }
+      },
+      "blib/lib/App/GHGen/CostEstimator.pm" : {
+         "branch" : {
+            "covered" : 75,
+            "error" : 3,
+            "percentage" : 96.1538461538462,
+            "total" : 78,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 18,
+            "error" : 2,
+            "percentage" : 90,
+            "total" : 20,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 151,
+            "percentage" : 100,
+            "total" : 151
+         },
+         "subroutine" : {
+            "covered" : 14,
+            "percentage" : 100,
+            "total" : 14
+         },
+         "total" : {
+            "covered" : 258,
+            "error" : 5,
+            "percentage" : 98.0988593155894,
+            "total" : 263,
+            "uncoverable" : 0
+         }
+      },
+      "blib/lib/App/GHGen/Detector.pm" : {
+         "branch" : {
+            "covered" : 118,
+            "error" : 46,
+            "percentage" : 71.9512195121951,
+            "total" : 164,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 12,
+            "error" : 18,
+            "percentage" : 40,
+            "total" : 30,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 156,
+            "percentage" : 100,
+            "total" : 156
+         },
+         "subroutine" : {
+            "covered" : 17,
+            "percentage" : 100,
+            "total" : 17
+         },
+         "total" : {
+            "covered" : 303,
+            "error" : 64,
+            "percentage" : 82.5613079019074,
+            "total" : 367,
+            "uncoverable" : 0
+         }
+      },
+      "blib/lib/App/GHGen/Fixer.pm" : {
+         "branch" : {
+            "covered" : 53,
+            "error" : 9,
+            "percentage" : 85.4838709677419,
+            "total" : 62,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 36,
+            "error" : 3,
+            "percentage" : 92.3076923076923,
+            "total" : 39,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 162,
+            "percentage" : 100,
+            "total" : 162
+         },
+         "subroutine" : {
+            "covered" : 20,
+            "percentage" : 100,
+            "total" : 20
+         },
+         "total" : {
+            "covered" : 271,
+            "error" : 12,
+            "percentage" : 95.7597173144876,
+            "total" : 283,
+            "uncoverable" : 0
+         }
+      },
+      "blib/lib/App/GHGen/Generator.pm" : {
+         "branch" : {
+            "covered" : 26,
+            "error" : 0,
+            "percentage" : 100,
+            "total" : 26,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 10,
+            "error" : 3,
+            "percentage" : 76.9230769230769,
+            "total" : 13,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 149,
+            "percentage" : 100,
+            "total" : 149
+         },
+         "subroutine" : {
+            "covered" : 31,
+            "percentage" : 100,
+            "total" : 31
+         },
+         "total" : {
+            "covered" : 216,
+            "error" : 3,
+            "percentage" : 98.6301369863014,
+            "total" : 219,
+            "uncoverable" : 0
+         }
+      },
+      "blib/lib/App/GHGen/Interactive.pm" : {
+         "branch" : {
+            "covered" : 29,
+            "error" : 1,
+            "percentage" : 96.6666666666667,
+            "total" : 30,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 8,
+            "error" : 4,
+            "percentage" : 66.6666666666667,
+            "total" : 12,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 212,
+            "percentage" : 100,
+            "total" : 212
+         },
+         "subroutine" : {
+            "covered" : 18,
+            "percentage" : 100,
+            "total" : 18
+         },
+         "total" : {
+            "covered" : 267,
+            "error" : 5,
+            "percentage" : 98.1617647058823,
+            "total" : 272,
+            "uncoverable" : 0
+         }
+      },
+      "blib/lib/App/GHGen/PerlCustomizer.pm" : {
+         "branch" : {
+            "covered" : 30,
+            "error" : 2,
+            "percentage" : 93.75,
+            "total" : 32,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 34,
+            "error" : 5,
+            "percentage" : 87.1794871794872,
+            "total" : 39,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 228,
+            "percentage" : 100,
+            "total" : 228
+         },
+         "subroutine" : {
+            "covered" : 11,
+            "percentage" : 100,
+            "total" : 11
+         },
+         "total" : {
+            "covered" : 303,
+            "error" : 7,
+            "percentage" : 97.741935483871,
+            "total" : 310,
+            "uncoverable" : 0
+         }
+      },
+      "blib/lib/App/GHGen/Reporter.pm" : {
+         "branch" : {
+            "covered" : 30,
+            "error" : 0,
+            "percentage" : 100,
+            "total" : 30,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 7,
+            "error" : 2,
+            "percentage" : 77.7777777777778,
+            "total" : 9,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 140,
+            "percentage" : 100,
+            "total" : 140
+         },
+         "subroutine" : {
+            "covered" : 9,
+            "percentage" : 100,
+            "total" : 9
+         },
+         "total" : {
+            "covered" : 186,
+            "error" : 2,
+            "percentage" : 98.936170212766,
+            "total" : 188,
+            "uncoverable" : 0
+         }
+      }
+   }
+}
