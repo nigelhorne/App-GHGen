@@ -20,7 +20,7 @@ https://pjcj.net
 <h1>Branch Coverage</h1>
 <table>
 <tr><td class="h" align="right">File:</td><td align="left">bin/ghgen</td></tr>
-<tr><td class="h" align="right">Coverage:</td><td align="left" class="c0">51.9%</td></tr>
+<tr><td class="h" align="right">Coverage:</td><td align="left" class="c0">56.7%</td></tr>
 </table>
 <div><br/></div>
 <table>
@@ -57,33 +57,45 @@ $version_list = parse_version_list($opts{&#39;versions&#39;}) if defined $opts{&
 <tr><td class="h"><a id="L176">176</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless (@workflow_files)</td></tr>
 <tr><td class="h"><a id="L183">183</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opts{&#39;fix&#39;})</td></tr>
 <tr><td class="h"><a id="L186">186</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opts{&#39;estimate&#39;})</td></tr>
-<tr><td class="h"><a id="L194">194</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opts{&#39;estimate&#39;})</td></tr>
-<tr><td class="h"><a id="L206">206</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (@{$current_usage-&gt;{&#39;workflows&#39;};} &gt; 1)</td></tr>
-<tr><td class="h"><a id="L231">231</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if ($@)</td></tr>
-<tr><td class="h"><a id="L238">238</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if (@issues) { }</td></tr>
-<tr><td class="h"><a id="L240">240</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$opts{&#39;fix&#39;} ? :</td></tr>
-<tr><td class="h"><a id="L242">242</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opts{&#39;fix&#39;} and @fixable) { }</td></tr>
-<tr><td class="h"><a id="L248">248</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ($fixes &gt; 0) { }</td></tr>
-<tr><td class="h"><a id="L256">256</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">can_auto_fix($issue) ? :</td></tr>
-<tr><td class="h"><a id="L258">258</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ($issue-&gt;{&#39;fix&#39;} and not $opts{&#39;fix&#39;} and not $opts{&#39;estimate&#39;})</td></tr>
-<tr><td class="h"><a id="L280">280</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opts{&#39;fix&#39;})</td></tr>
-<tr><td class="h"><a id="L285">285</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if ($opts{&#39;estimate&#39;} and @all_issues)</td></tr>
-<tr><td class="h"><a id="L289">289</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($savings-&gt;{&#39;minutes&#39;} &gt; 0)</td></tr>
-<tr><td class="h"><a id="L298">298</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (@{$savings-&gt;{&#39;details&#39;};})</td></tr>
-<tr><td class="h"><a id="L308">308</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (@all_issues and not $opts{&#39;fix&#39;})</td></tr>
-<tr><td class="h"><a id="L317">317</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">$fixable &gt; 0 ? :</td></tr>
-<tr><td class="h"><a id="L325">325</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">unless ($opts{&#39;estimate&#39;})</td></tr>
-<tr><td class="h"><a id="L333">333</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">@all_issues &amp;&amp; !$opts{&#39;fix&#39;} ? :</td></tr>
-<tr><td class="h"><a id="L381">381</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($choice =~ /^\d+$/u and $choice &gt;= 1 and $choice &lt;= @types)</td></tr>
-<tr><td class="h"><a id="L394">394</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless (@detections)</td></tr>
-<tr><td class="h"><a id="L406">406</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless (defined $top-&gt;{&#39;type&#39;})</td></tr>
-<tr><td class="h"><a id="L417">417</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (not $indicator =~ /[\*\?]/u and path($indicator)-&gt;exists)</td></tr>
-<tr><td class="h"><a id="L419">419</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if @found_indicators &gt;= 3</td></tr>
-<tr><td class="h"><a id="L423">423</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (@found_indicators)</td></tr>
-<tr><td class="h"><a id="L429">429</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (@detections &gt; 1)</td></tr>
-<tr><td class="h"><a id="L441">441</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($response =~ /^(?:y(?:es)?)?$/iu) { }</td></tr>
+<tr><td class="h"><a id="L202">202</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opts{&#39;estimate&#39;})</td></tr>
+<tr><td class="h"><a id="L214">214</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (@{$current_usage-&gt;{&#39;workflows&#39;};} &gt; 1)</td></tr>
+<tr><td class="h"><a id="L237">237</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (defined $invalid{$file})</td></tr>
+<tr><td class="h"><a id="L245">245</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if (@issues) { }</td></tr>
+<tr><td class="h"><a id="L247">247</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$opts{&#39;fix&#39;} ? :</td></tr>
+<tr><td class="h"><a id="L249">249</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opts{&#39;fix&#39;} and @fixable) { }</td></tr>
+<tr><td class="h"><a id="L255">255</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ($fixes &gt; 0) { }</td></tr>
+<tr><td class="h"><a id="L263">263</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">can_auto_fix($issue) ? :</td></tr>
+<tr><td class="h"><a id="L265">265</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($issue-&gt;{&#39;fix&#39;} and not $opts{&#39;fix&#39;} and not $opts{&#39;estimate&#39;})</td></tr>
+<tr><td class="h"><a id="L287">287</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if ($invalid_files)</td></tr>
+<tr><td class="h"><a id="L291">291</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opts{&#39;fix&#39;})</td></tr>
+<tr><td class="h"><a id="L296">296</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opts{&#39;estimate&#39;} and @all_issues)</td></tr>
+<tr><td class="h"><a id="L300">300</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ($savings-&gt;{&#39;minutes&#39;} &gt; 0)</td></tr>
+<tr><td class="h"><a id="L309">309</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if (@{$savings-&gt;{&#39;details&#39;};})</td></tr>
+<tr><td class="h"><a id="L319">319</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (@all_issues and not $opts{&#39;fix&#39;})</td></tr>
+<tr><td class="h"><a id="L328">328</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">$fixable &gt; 0 ? :</td></tr>
+<tr><td class="h"><a id="L336">336</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($opts{&#39;estimate&#39;})</td></tr>
+<tr><td class="h"><a id="L344">344</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">(@all_issues || $invalid_files) &amp;&amp; !$opts{&#39;fix&#39;} ? :</td></tr>
+<tr><td class="h"><a id="L351">351</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless eval {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$workflow = LoadFile($file);
+1
+}
+}</td></tr>
+<tr><td class="h"><a id="L354">354</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">defined $problem ? :</td></tr>
+<tr><td class="h"><a id="L359">359</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless ref $workflow eq &quot;HASH&quot;</td></tr>
+<tr><td class="h"><a id="L362">362</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless ref $jobs eq &quot;HASH&quot;</td></tr>
+<tr><td class="h"><a id="L366">366</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless ref $job eq &quot;HASH&quot;</td></tr>
+<tr><td class="h"><a id="L370">370</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless ref $steps eq &quot;ARRAY&quot; and not grep({ref $_ ne &quot;HASH&quot;;} @$steps)</td></tr>
+<tr><td class="h"><a id="L420">420</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($choice =~ /^\d+$/u and $choice &gt;= 1 and $choice &lt;= @types)</td></tr>
+<tr><td class="h"><a id="L433">433</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless (@detections)</td></tr>
+<tr><td class="h"><a id="L445">445</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless (defined $top-&gt;{&#39;type&#39;})</td></tr>
+<tr><td class="h"><a id="L456">456</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (not $indicator =~ /[\*\?]/u and path($indicator)-&gt;exists)</td></tr>
+<tr><td class="h"><a id="L458">458</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if @found_indicators &gt;= 3</td></tr>
+<tr><td class="h"><a id="L462">462</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (@found_indicators)</td></tr>
+<tr><td class="h"><a id="L468">468</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (@detections &gt; 1)</td></tr>
+<tr><td class="h"><a id="L480">480</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($response =~ /^(?:y(?:es)?)?$/iu) { }</td></tr>
 <tr><td class="h"></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">elsif ($response =~ /^n(?:o)?$/iu) { }</td></tr>
-<tr><td class="h"><a id="L454">454</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">$a &lt; $b ? :</td></tr>
+<tr><td class="h"><a id="L493">493</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">$a &lt; $b ? :</td></tr>
 </table>
 </body>
 </html>
