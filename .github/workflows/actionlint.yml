@@ -1,0 +1,52 @@
+---
+# Check that "ghgen analyze --fix" still writes workflows GitHub will accept
+name: Lint fixed workflows
+
+"on":
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  actionlint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: shogo82148/actions-setup-perl@v1.44.6
+        with:
+          perl-version: '5.42'
+
+      - name: Install dependencies
+        run: cpanm --notest --installdeps .
+
+      - name: Fix a sample workflow
+        run: |
+          mkdir -p "$RUNNER_TEMP/sample/.github/workflows"
+          cd "$RUNNER_TEMP/sample"
+          cat > .github/workflows/sample.yml <<'EOF'
+          name: Sample
+          on:
+            push:
+          jobs:
+            test:
+              runs-on: ubuntu-latest
+              strategy:
+                fail-fast: false
+              steps:
+              - uses: actions/checkout@v4
+              - run: npm ci
+              - run: npm test
+                continue-on-error: true
+          EOF
+          perl -I"$GITHUB_WORKSPACE/lib" "$GITHUB_WORKSPACE/bin/ghgen" analyze --fix
+
+      - name: Lint the result
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          "$(go env GOPATH)/bin/actionlint" "$RUNNER_TEMP/sample/.github/workflows/sample.yml"
