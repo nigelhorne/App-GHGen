@@ -8,6 +8,12 @@ Revision history for App-GHGen
 	  the job (DBI 1.656, exit code 0xC0000005), so cpanm reports "No MYMETA
 	  file is found after configure" for DBD::SQLite, DBD::CSV and others.
 	[ Bug Fixes ]
+	- ghgen analyze --fix now exits 0 when it runs to completion.  It exited 1
+	  if any issue was found, even a fixed one, which made the GitHub Action
+	  fail without showing its report.
+	- The GitHub Action no longer stops silently when ghgen analyze exits
+	  non-zero: it shows the output, and fails only if the analysis did not
+	  complete.
 	- The Windows "Show cpanm build log on failure" step now also prints
 	  ~\.cpanm\build.log, since the per-directory logs showed only the last
 	  distribution built.

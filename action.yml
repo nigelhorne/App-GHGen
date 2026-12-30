@@ -75,20 +75,27 @@ runs:
       run: |
         echo "Running GHGen analysis..."
         
-        # Run analysis and capture output
+        # Run analysis and capture output.  "shell: bash" implies -e, so catch a
+        # non-zero exit here, or the step dies before showing the output
+        exit_code=0
         if [ "$AUTO_FIX" = "true" ]; then
-          output=$(ghgen analyze --fix 2>&1)
-          exit_code=$?
+          output=$(ghgen analyze --fix 2>&1) || exit_code=$?
         else
-          output=$(ghgen analyze 2>&1)
-          exit_code=$?
+          output=$(ghgen analyze 2>&1) || exit_code=$?
         fi
         
         echo "$output"
         
+        # Finding issues is not a failure, but not reaching the summary is
+        if ! grep -q "Total issues found:" <<< "$output"; then
+          echo "::error::ghgen analyze failed (exit status $exit_code)"
+          exit 1
+        fi
+        
         # Extract metrics
         issues=$(echo "$output" | grep "Total issues found:" | awk '{print $NF}')
-        fixes=$(echo "$output" | grep "Fixes applied:" | awk '{print $NF}')
+        # There is no "Fixes applied:" line without --fix
+        fixes=$(echo "$output" | grep "Fixes applied:" | awk '{print $NF}' || true)
         
         echo "issues=${issues:-0}" >> $GITHUB_OUTPUT
         echo "fixes=${fixes:-0}" >> $GITHUB_OUTPUT

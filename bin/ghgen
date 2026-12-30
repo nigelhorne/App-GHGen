@@ -328,7 +328,9 @@ sub cmd_analyze() {
 		}
 	}
 
-	exit(@all_issues ? 1 : 0);
+	# With --fix, findings are not a failure: a caller running under "sh -e",
+	# such as action.yml, would abort before it could show the report
+	exit((@all_issues && !$opts{fix}) ? 1 : 0);
 }
 
 sub list_types() {
@@ -547,6 +549,10 @@ Checks for:
 - Missing concurrency controls
 - Outdated runner versions
 - Missing or excessive job timeouts (use --timeout to control Perl workflows)
+
+Exit status: C<ghgen analyze> exits 1 if it finds any issue, so that it can
+be used as a check.  C<ghgen analyze --fix> exits 0 when it runs to completion,
+even if some issues could not be fixed.
 
 =head1 OPTIONS
 
