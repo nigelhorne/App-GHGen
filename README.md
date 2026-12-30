@@ -4,7 +4,7 @@ App::GHGen - GitHub Actions workflow generator, analyzer, and optimizer
 
 ## Version
 
-Version 0.15
+Version 0.16
 
 ## Synopsis
 
@@ -462,7 +462,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: nigelhorne/App-GHGen@v15
+      - uses: nigelhorne/App-GHGen@v16
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           mode: comment
@@ -508,7 +508,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: nigelhorne/App-GHGen@v15
+      - uses: nigelhorne/App-GHGen@v16
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           auto-fix: true
@@ -538,7 +538,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: nigelhorne/App-GHGen@v15
+      - uses: nigelhorne/App-GHGen@v16
         id: check
       - name: Fail if issues found
         if: steps.check.outputs.issues-found > 0
@@ -1203,7 +1203,7 @@ interface lives in the submodules, each documented in its own POD:
 #### Formal Specification
 
 ```
-VERSION : seq CHAR           (the release version, e.g. "0.15")
+VERSION : seq CHAR           (the release version, e.g. "0.16")
 
 ∀ m ∈ { App::GHGen::* } • m.VERSION = App::GHGen.VERSION
 ```

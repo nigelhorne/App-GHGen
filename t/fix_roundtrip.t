@@ -47,7 +47,8 @@ chdir $orig;
 is($status >> 8, 0, 'exit 0');
 like($out, qr/comments were removed/, 'the loss of comments is reported');
 
-my $fixed = $file->slurp_utf8;
+# Windows writes the file with CRLF line endings, which "$" does not match
+(my $fixed = $file->slurp_utf8) =~ s/\r\n/\n/g;
 unlike($fixed, qr/#/, 'comments are indeed lost');
 like($fixed, qr/^on:$/m, 'the "on" key is not turned into a boolean');
 like($fixed, qr/fail-fast: false$/m, 'false stays a boolean');

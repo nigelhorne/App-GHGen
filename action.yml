@@ -141,7 +141,7 @@ runs:
         Run `ghgen analyze --fix` locally to automatically apply these fixes, or enable auto-fix mode in this action:
         
         ```yaml
-        - uses: nigelhorne/App-GHGen@v15
+        - uses: nigelhorne/App-GHGen@v16
           with:
             auto-fix: true
         ```

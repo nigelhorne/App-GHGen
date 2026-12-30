@@ -1,5 +1,10 @@
 Revision history for App-GHGen
 
+0.16	
+	[ Bug Fixes ]
+	- t/fix_roundtrip.t failed on Windows, where the rewritten workflow has
+	  CRLF line endings, so 0.15 did not pass its tests there.
+
 0.15	Wed Dec 30 01:09:10 PM EST 2026
 	[ Enhancements ]
 	- Updated actions-setup-perl to 1.44.6

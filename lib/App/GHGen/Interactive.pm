@@ -14,7 +14,7 @@ our @EXPORT_OK = qw(
 	customize_workflow
 );
 
-our $VERSION = '0.15';
+our $VERSION = '0.16';
 
 =encoding utf-8
 

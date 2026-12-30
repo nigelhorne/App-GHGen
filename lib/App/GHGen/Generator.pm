@@ -63,7 +63,7 @@ our %MESSAGES = (
 	unknown_message  => "Internal error: unknown message key '%s'",
 );
 
-our $VERSION = '0.15';
+our $VERSION = '0.16';
 
 =encoding utf-8
 

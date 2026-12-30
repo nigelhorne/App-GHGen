@@ -22,11 +22,11 @@ App::GHGen - GitHub Actions workflow generator, analyzer, and optimizer
 
 =head1 VERSION
 
-Version 0.15
+Version 0.16
 
 =cut
 
-our $VERSION = '0.15';
+our $VERSION = '0.16';
 
 =head1 SYNOPSIS
 
@@ -553,7 +553,7 @@ Automatically comment on PRs that modify workflows:
         runs-on: ubuntu-latest
         steps:
           - uses: actions/checkout@v6
-          - uses: nigelhorne/App-GHGen@v15
+          - uses: nigelhorne/App-GHGen@v16
             with:
               github-token: ${{ secrets.GITHUB_TOKEN }}
               mode: comment
@@ -595,7 +595,7 @@ Automatically create PRs with fixes on a schedule:
         runs-on: ubuntu-latest
         steps:
           - uses: actions/checkout@v6
-          - uses: nigelhorne/App-GHGen@v15
+          - uses: nigelhorne/App-GHGen@v16
             with:
               github-token: ${{ secrets.GITHUB_TOKEN }}
               auto-fix: true
@@ -623,7 +623,7 @@ Fail builds if workflow issues are found:
         runs-on: ubuntu-latest
         steps:
           - uses: actions/checkout@v6
-          - uses: nigelhorne/App-GHGen@v15
+          - uses: nigelhorne/App-GHGen@v16
             id: check
           - name: Fail if issues found
             if: steps.check.outputs.issues-found > 0
@@ -1468,7 +1468,7 @@ interface lives in the submodules, each documented in its own POD:
 
 =head3 FORMAL SPECIFICATION
 
-    VERSION : seq CHAR           (the release version, e.g. "0.15")
+    VERSION : seq CHAR           (the release version, e.g. "0.16")
 
     ∀ m ∈ { App::GHGen::* } • m.VERSION = App::GHGen.VERSION
 

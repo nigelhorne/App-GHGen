@@ -12,7 +12,7 @@ our @EXPORT_OK = qw(
 	get_project_indicators
 );
 
-our $VERSION = '0.15';
+our $VERSION = '0.16';
 
 =encoding utf-8
 

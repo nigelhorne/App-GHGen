@@ -13,7 +13,7 @@ our @EXPORT_OK = qw(
 	estimate_workflow_cost
 );
 
-our $VERSION = '0.15';
+our $VERSION = '0.16';
 
 =encoding utf-8
 
