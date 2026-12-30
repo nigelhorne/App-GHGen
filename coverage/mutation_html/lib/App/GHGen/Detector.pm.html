@@ -562,7 +562,7 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  221: 		],
 </span><span class="">  222: 	);
 </span><span class="">  223: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  224: 	return $type ? $indicators{$type} : \%indicators;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  224: 	return defined $type ? $indicators{$type} : \%indicators;
 </span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  225: }
 </span><span class="">  226: 
 </span><span class="">  227: # Detection functions - return a score (0 = not detected, higher = more confident)
@@ -585,13 +585,13 @@ Approximate LCSAJ segments: 165<br>
 </span><span class="">  244: 	$score += 2  if path(&#39;t&#39;)-&gt;exists &amp;&amp; path(&#39;t&#39;)-&gt;is_dir;
 </span><span class="">  245: 
 </span><span class="">  246: 	# Check for .pm files in lib/
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  247: 	if (path(&#39;lib&#39;)-&gt;exists) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  247: 	if (path(&#39;lib&#39;)-&gt;is_dir) {
 </span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  248: 		my @pm_files = path(&#39;lib&#39;)-&gt;children(qr/\.pm$/);
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  249: 		$score += 2 if @pm_files &gt; 0;
 </span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  250: 	}
 </span><span class="">  251: 
 </span><span class="">  252: 	# Check for .t files in t/
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">253 → 253 → 258</span></span>  253: 	if (path(&#39;t&#39;)-&gt;exists) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">253 → 253 → 258</span></span>  253: 	if (path(&#39;t&#39;)-&gt;is_dir) {
 </span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  254: 		my @t_files = path(&#39;t&#39;)-&gt;children(qr/\.t$/);
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  255: 		$score += 1 if @t_files &gt; 0;
 </span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  256: 	}

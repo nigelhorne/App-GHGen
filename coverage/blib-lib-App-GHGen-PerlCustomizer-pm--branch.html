@@ -20,27 +20,32 @@ https://pjcj.net
 <h1>Branch Coverage</h1>
 <table>
 <tr><td class="h" align="right">File:</td><td align="left">blib/lib/App/GHGen/PerlCustomizer.pm</td></tr>
-<tr><td class="h" align="right">Coverage:</td><td align="left" class="c2">93.8%</td></tr>
+<tr><td class="h" align="right">Coverage:</td><td align="left" class="c3">100.0%</td></tr>
 </table>
 <div><br/></div>
 <table>
 <tr><th>line</th><th>%</th><th colspan="2">coverage</th><th>branch</th></tr>
-<tr><td class="h"><a id="L126">126</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($reqs{&#39;has_cpanfile&#39;})</td></tr>
-<tr><td class="h"><a id="L128">128</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ($content =~ /requires\s+[&#39;&quot;]perl[&#39;&quot;],?\s+[&#39;&quot;]([0-9.]+)[&#39;&quot;]/u)</td></tr>
-<tr><td class="h"><a id="L133">133</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (not $reqs{&#39;min_version&#39;} and $reqs{&#39;has_makefile_pl&#39;})</td></tr>
-<tr><td class="h"><a id="L135">135</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ($content =~ /MIN_PERL_VERSION\s*=&gt;\s*[&#39;&quot;]([0-9.]+)[&#39;&quot;]/u)</td></tr>
-<tr><td class="h"><a id="L337">337</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opts-&gt;{&#39;perl_versions&#39;} and @{$opts-&gt;{&#39;perl_versions&#39;};}) { }</td></tr>
-<tr><td class="h"><a id="L401">401</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $_ eq &quot;5.40&quot;</td></tr>
+<tr><td class="h"><a id="L143">143</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless -f $file</td></tr>
+<tr><td class="h"><a id="L144">144</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (path($file)-&gt;slurp_raw =~ /$pattern/u)</td></tr>
+<tr><td class="h"><a id="L344">344</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless @os</td></tr>
+<tr><td class="h"><a id="L353">353</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opts-&gt;{&#39;perl_versions&#39;} and @{$opts-&gt;{&#39;perl_versions&#39;};}) { }</td></tr>
+<tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">elsif ($min_version =~ /$PERL_VERSION/u and $max_version =~ /$PERL_VERSION/u) { }</td></tr>
+<tr><td class="h"><a id="L360">360</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $bound =~ /$PERL_VERSION/u</td></tr>
+<tr><td class="h"><a id="L362">362</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless @perl_versions</td></tr>
+<tr><td class="h"><a id="L364">364</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $version and $version =~ /$VERSION_TOKEN/u</td></tr>
+<tr><td class="h"><a id="L368">368</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $os and $os =~ /$OS_LABEL/u</td></tr>
+<tr><td class="h"><a id="L370">370</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $timeout =~ /$TIMEOUT_MINUTES/u</td></tr>
+<tr><td class="h"><a id="L430">430</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $_ eq &quot;5.40&quot;</td></tr>
 <tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (grep {$_ eq &quot;windows-latest&quot;;} @os and my(@bad) = grep({$_ eq &quot;5.42&quot; unless $_ eq &quot;5.40&quot;;} @perl_versions))</td></tr>
-<tr><td class="h"><a id="L403">403</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if @bad &gt; 1</td></tr>
-<tr><td class="h"><a id="L457">457</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($install_db_file)</td></tr>
-<tr><td class="h"><a id="L473">473</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$cpanm_verbose ? :</td></tr>
-<tr><td class="h"><a id="L499">499</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($enable_linter)</td></tr>
-<tr><td class="h"><a id="L524">524</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($enable_linter_unused)</td></tr>
-<tr><td class="h"><a id="L553">553</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($enable_critic)</td></tr>
-<tr><td class="h"><a id="L565">565</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($enable_perlimports)</td></tr>
-<tr><td class="h"><a id="L577">577</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($enable_coverage)</td></tr>
-<tr><td class="h"><a id="L624">624</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($v_normalized &gt;= $min_normalized and $v_normalized &lt;= $max_normalized)</td></tr>
+<tr><td class="h"><a id="L432">432</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if @bad &gt; 1</td></tr>
+<tr><td class="h"><a id="L486">486</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($install_db_file)</td></tr>
+<tr><td class="h"><a id="L502">502</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$cpanm_verbose ? :</td></tr>
+<tr><td class="h"><a id="L528">528</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($enable_linter)</td></tr>
+<tr><td class="h"><a id="L553">553</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($enable_linter_unused)</td></tr>
+<tr><td class="h"><a id="L582">582</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($enable_critic)</td></tr>
+<tr><td class="h"><a id="L594">594</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($enable_perlimports)</td></tr>
+<tr><td class="h"><a id="L606">606</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($enable_coverage)</td></tr>
+<tr><td class="h"><a id="L653">653</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($v_normalized &gt;= $min_normalized and $v_normalized &lt;= $max_normalized)</td></tr>
 </table>
 </body>
 </html>

@@ -28,7 +28,7 @@ https://pjcj.net
 <tr><td class="h"><a id="L99">99</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $score &gt; 0</td></tr>
 <tr><td class="h"><a id="L107">107</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless @detections</td></tr>
 <tr><td class="h"><a id="L108">108</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">wantarray ? :</td></tr>
-<tr><td class="h"><a id="L224">224</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$type ? :</td></tr>
+<tr><td class="h"><a id="L224">224</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">defined $type ? :</td></tr>
 <tr><td class="h"><a id="L233">233</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if path(&quot;cpanfile&quot;)-&gt;exists</td></tr>
 <tr><td class="h"><a id="L234">234</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if path(&quot;dist.ini&quot;)-&gt;exists</td></tr>
 <tr><td class="h"><a id="L235">235</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if path(&quot;Makefile.PL&quot;)-&gt;exists</td></tr>
@@ -37,9 +37,9 @@ https://pjcj.net
 <tr><td class="h"><a id="L240">240</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if path(&quot;META.yml&quot;)-&gt;exists</td></tr>
 <tr><td class="h"><a id="L243">243</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if path(&quot;lib&quot;)-&gt;exists and path(&quot;lib&quot;)-&gt;is_dir</td></tr>
 <tr><td class="h"><a id="L244">244</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if path(&quot;t&quot;)-&gt;exists and path(&quot;t&quot;)-&gt;is_dir</td></tr>
-<tr><td class="h"><a id="L247">247</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (path(&quot;lib&quot;)-&gt;exists)</td></tr>
+<tr><td class="h"><a id="L247">247</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (path(&quot;lib&quot;)-&gt;is_dir)</td></tr>
 <tr><td class="h"><a id="L249">249</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if @pm_files &gt; 0</td></tr>
-<tr><td class="h"><a id="L253">253</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (path(&quot;t&quot;)-&gt;exists)</td></tr>
+<tr><td class="h"><a id="L253">253</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (path(&quot;t&quot;)-&gt;is_dir)</td></tr>
 <tr><td class="h"><a id="L255">255</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if @t_files &gt; 0</td></tr>
 <tr><td class="h"><a id="L265">265</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if path(&quot;package.json&quot;)-&gt;exists</td></tr>
 <tr><td class="h"><a id="L266">266</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if path(&quot;package-lock.json&quot;)-&gt;exists</td></tr>

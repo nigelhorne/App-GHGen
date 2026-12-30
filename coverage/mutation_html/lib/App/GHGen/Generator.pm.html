@@ -290,13 +290,13 @@ a.intra-dot:hover { color: #7700bb; }
 <body>
 <button class="toggle" onclick="toggleTheme()">🌙 Toggle Theme</button>
 <h1>lib/App/GHGen/Generator.pm</h1>
-<div class="nav"><a href="Fixer.pm.html">⬅ Previous</a> <a href="../../../../index.html">Index</a>
- <a href="Interactive.pm.html">Next ➡</a></div><div class='summary'>
+<div class="nav"><a href="Analyzer.pm.html">⬅ Previous</a> <a href="../../../../index.html">Index</a>
+ <a href="CostEstimator.pm.html">Next ➡</a></div><div class='summary'>
 <strong>Structural Coverage (Approximate)</strong><p>
 TER1 (Statement): 100.00%<br>
-TER2 (Branch): 100.00%<br>
+TER2 (Branch): 96.43%<br>
 TER3 (LCSAJ): 100.0% (3/3)<br>
-Approximate LCSAJ segments: 27<br>
+Approximate LCSAJ segments: 29<br>
 </div>
 
     <div class="legend">
@@ -363,7 +363,7 @@ Approximate LCSAJ segments: 27<br>
 </span><span class="">   22: # A version is a single token: letters, digits and . + * - _ only.  Anything
 </span><span class="">   23: # else (newlines, quotes, colons) could break out of the YAML scalar the
 </span><span class="">   24: # version is written into.
-</span><span class="">   25: Readonly my $VERSION_PATTERN =&gt; qr/\A[\w.+*-]+\z/;
+</span><span class="">   25: Readonly my $VERSION_PATTERN =&gt; qr/\A[\w.+*-]+\z/a;
 </span><span class="">   26: 
 </span><span class="">   27: # Short OS names accepted by --os, mapped to GitHub runner labels.
 </span><span class="">   28: Readonly my %RUNNER_LABEL_FOR =&gt; (
@@ -374,7 +374,7 @@ Approximate LCSAJ segments: 27<br>
 </span><span class="">   33: );
 </span><span class="">   34: 
 </span><span class="">   35: # A literal runner label such as ubuntu-22.04 is passed through unchanged.
-</span><span class="">   36: Readonly my $RUNNER_LABEL_PATTERN =&gt; qr/\A(?:ubuntu|macos|windows)-[\w.]+\z/;
+</span><span class="">   36: Readonly my $RUNNER_LABEL_PATTERN =&gt; qr/\A(?:ubuntu|macos|windows)-[\w.]+\z/a;
 </span><span class="">   37: 
 </span><span class="">   38: # Generator types that expose a &quot;&lt;key&gt;:&quot; list of versions in their matrix.
 </span><span class="">   39: Readonly my %MATRIX_KEY_FOR =&gt; (
@@ -563,7 +563,7 @@ Approximate LCSAJ segments: 27<br>
 </span><span class="">  222: 		static =&gt; \&amp;_generate_static_workflow,
 </span><span class="">  223: 	);
 </span><span class="">  224: 
-</span><span class="">  225: 	my $generator = $generators{$type};
+</span><span class="">  225: 	my $generator = $generators{$type // &#39;&#39;};
 </span><span class="">  226: 	my $versions = $opts-&gt;{versions};
 </span><span class="">  227: 	my $yaml;
 </span><span class="">  228: 
@@ -661,7 +661,7 @@ Approximate LCSAJ segments: 27<br>
 </span><span class="">  320: =cut
 </span><span class="">  321: 
 </span><span class="">  322: sub parse_version_list($text) {
-</span><span class="">  323: 	my $versions = _split_unique($text);
+</span><span class="">  323: 	my $versions = _split_unique($text // &#39;&#39;);
 </span><span class="">  324: 
 </span><span class="">  325: 	# An empty list would silently fall back to the default matrix
 </span><span class="">  326: 	croak _message(&#39;no_versions&#39;) unless @{$versions};
@@ -747,7 +747,7 @@ Approximate LCSAJ segments: 27<br>
 </span><span class="">  406: 
 </span><span class="">  407: sub parse_os_list($text) {
 </span><span class="">  408: 	# Lower-case first so &quot;Linux&quot; and &quot;LINUX&quot; are accepted
-</span><span class="">  409: 	my @labels = uniq map { _runner_label($_) } @{ _split_unique(lc($text)) };
+</span><span class="">  409: 	my @labels = uniq map { _runner_label($_) } @{ _split_unique(lc($text // &#39;&#39;)) };
 </span><span class="">  410: 
 </span><span class="">  411: 	croak _message(&#39;no_os&#39;) unless @labels;
 </span><span class="">  412: 
@@ -926,645 +926,676 @@ Approximate LCSAJ segments: 27<br>
 </span><span class="">  585: 	# Generate custom workflow with detected settings
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  586: 	return generate_custom_perl_workflow({
 </span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  587: 		min_perl_version =&gt; $min_version,
-</span><span class="">  588: 		max_perl_version =&gt; &#39;5.40&#39;,
-</span><span class="">  589: 		os =&gt; [&#39;macos-latest&#39;, &#39;ubuntu-latest&#39;, &#39;windows-latest&#39;],
-</span><span class="">  590: 		enable_critic =&gt; 1,
-</span><span class="">  591: 		enable_coverage =&gt; 1,
-</span><span class="">  592: 	});
-</span><span class="">  593: }
-</span><span class="">  594: 
-</span><span class="">  595: sub _generate_node_workflow() {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  596: 	return &lt;&lt;&#39;YAML&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  597: ---
-</span><span class="">  598: name: Node.js CI
-</span><span class="">  599: 
-</span><span class="">  600: &#39;on&#39;:
-</span><span class="">  601:   push:
-</span><span class="">  602:     branches:
-</span><span class="">  603:       - main
-</span><span class="">  604:       - develop
-</span><span class="">  605:   pull_request:
-</span><span class="">  606:     branches:
-</span><span class="">  607:       - main
-</span><span class="">  608:       - develop
-</span><span class="">  609: 
-</span><span class="">  610: concurrency:
-</span><span class="">  611:   group: ${{ github.workflow }}-${{ github.ref }}
-</span><span class="">  612:   cancel-in-progress: true
-</span><span class="">  613: 
-</span><span class="">  614: permissions:
-</span><span class="">  615:   contents: read
-</span><span class="">  616: 
-</span><span class="">  617: jobs:
-</span><span class="">  618:   test:
-</span><span class="">  619:     runs-on: ubuntu-latest
-</span><span class="">  620:     strategy:
-</span><span class="">  621:       matrix:
-</span><span class="">  622:         node-version:
-</span><span class="">  623:           - 18.x
-</span><span class="">  624:           - 20.x
-</span><span class="">  625:           - 22.x
-</span><span class="">  626:     steps:
-</span><span class="">  627:       - name: Checkout code
-</span><span class="">  628:         uses: actions/checkout@76
-</span><span class="">  629: 
-</span><span class="">  630:       - name: Setup Node.js ${{ matrix.node-version }}
-</span><span class="">  631:         uses: actions/setup-node@v4
-</span><span class="">  632:         with:
-</span><span class="">  633:           node-version: ${{ matrix.node-version }}
-</span><span class="">  634: 
-</span><span class="">  635:       - name: Cache dependencies
-</span><span class="">  636:         uses: actions/cache@v6
-</span><span class="">  637:         with:
-</span><span class="">  638:           path: ~/.npm
-</span><span class="">  639:           key: ${{ runner.os }}-node-${{ hashFiles(&#39;**/package-lock.json&#39;) }}
-</span><span class="">  640:           restore-keys: |
-</span><span class="">  641:             ${{ runner.os }}-node-
-</span><span class="">  642: 
-</span><span class="">  643:       - name: Install dependencies
-</span><span class="">  644:         run: npm ci
-</span><span class="">  645: 
-</span><span class="">  646:       - name: Run linter
-</span><span class="">  647:         run: npm run lint --if-present
-</span><span class="">  648: 
-</span><span class="">  649:       - name: Run tests
-</span><span class="">  650:         run: npm test
-</span><span class="">  651: 
-</span><span class="">  652:       - name: Build project
-</span><span class="">  653:         run: npm run build --if-present
-</span><span class="">  654: YAML
-</span><span class="">  655: }
-</span><span class="">  656: 
-</span><span class="">  657: sub _generate_python_workflow() {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  658: 	return &lt;&lt;&#39;YAML&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  659: ---
-</span><span class="">  660: name: Python CI
-</span><span class="">  661: 
-</span><span class="">  662: &#39;on&#39;:
-</span><span class="">  663:   push:
-</span><span class="">  664:     branches:
-</span><span class="">  665:       - main
-</span><span class="">  666:       - develop
-</span><span class="">  667:   pull_request:
-</span><span class="">  668:     branches:
-</span><span class="">  669:       - main
-</span><span class="">  670:       - develop
-</span><span class="">  671: 
-</span><span class="">  672: concurrency:
-</span><span class="">  673:   group: ${{ github.workflow }}-${{ github.ref }}
-</span><span class="">  674:   cancel-in-progress: true
-</span><span class="">  675: 
-</span><span class="">  676: permissions:
-</span><span class="">  677:   contents: read
-</span><span class="">  678: 
-</span><span class="">  679: jobs:
-</span><span class="">  680:   test:
-</span><span class="">  681:     runs-on: ubuntu-latest
-</span><span class="">  682:     strategy:
-</span><span class="">  683:       matrix:
-</span><span class="">  684:         python-version:
-</span><span class="">  685:           - &#39;3.9&#39;
-</span><span class="">  686:           - &#39;3.10&#39;
-</span><span class="">  687:           - &#39;3.11&#39;
-</span><span class="">  688:           - &#39;3.12&#39;
-</span><span class="">  689:     steps:
-</span><span class="">  690:       - name: Checkout code
-</span><span class="">  691:         uses: actions/checkout@v7
-</span><span class="">  692: 
-</span><span class="">  693:       - name: Set up Python ${{ matrix.python-version }}
-</span><span class="">  694:         uses: actions/setup-python@v5
-</span><span class="">  695:         with:
-</span><span class="">  696:           python-version: ${{ matrix.python-version }}
-</span><span class="">  697: 
-</span><span class="">  698:       - name: Cache pip packages
-</span><span class="">  699:         uses: actions/cache@v6
-</span><span class="">  700:         with:
-</span><span class="">  701:           path: ~/.cache/pip
-</span><span class="">  702:           key: ${{ runner.os }}-pip-${{ hashFiles(&#39;**/requirements.txt&#39;) }}
-</span><span class="">  703:           restore-keys: |
-</span><span class="">  704:             ${{ runner.os }}-pip-
-</span><span class="">  705: 
-</span><span class="">  706:       - name: Install dependencies
-</span><span class="">  707:         run: |
-</span><span class="">  708:           pip install -r requirements.txt
-</span><span class="">  709:           pip install pytest pytest-cov flake8
-</span><span class="">  710: 
-</span><span class="">  711:       - name: Lint with flake8
-</span><span class="">  712:         run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-</span><span class="">  713: 
-</span><span class="">  714:       - name: Run tests with coverage
-</span><span class="">  715:         run: pytest --cov=. --cov-report=xml
-</span><span class="">  716: YAML
-</span><span class="">  717: }
-</span><span class="">  718: 
-</span><span class="">  719: sub _generate_rust_workflow() {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  720: 	return &lt;&lt;&#39;YAML&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  721: ---
-</span><span class="">  722: name: Rust CI
-</span><span class="">  723: 
-</span><span class="">  724: &#39;on&#39;:
-</span><span class="">  725:   push:
-</span><span class="">  726:     branches:
-</span><span class="">  727:       - main
-</span><span class="">  728:   pull_request:
-</span><span class="">  729:     branches:
-</span><span class="">  730:       - main
-</span><span class="">  731: 
-</span><span class="">  732: concurrency:
-</span><span class="">  733:   group: ${{ github.workflow }}-${{ github.ref }}
-</span><span class="">  734:   cancel-in-progress: true
-</span><span class="">  735: 
-</span><span class="">  736: permissions:
-</span><span class="">  737:   contents: read
-</span><span class="">  738: 
-</span><span class="">  739: jobs:
-</span><span class="">  740:   test:
-</span><span class="">  741:     runs-on: ubuntu-latest
-</span><span class="">  742:     steps:
-</span><span class="">  743:       - name: Checkout code
-</span><span class="">  744:         uses: actions/checkout@v7
-</span><span class="">  745: 
-</span><span class="">  746:       - name: Setup Rust
-</span><span class="">  747:         uses: dtolnay/rust-toolchain@stable
-</span><span class="">  748: 
-</span><span class="">  749:       - name: Cache cargo
-</span><span class="">  750:         uses: actions/cache@v6
-</span><span class="">  751:         with:
-</span><span class="">  752:           path: |
-</span><span class="">  753:             ~/.cargo/bin/
-</span><span class="">  754:             ~/.cargo/registry/index/
-</span><span class="">  755:             ~/.cargo/registry/cache/
-</span><span class="">  756:             ~/.cargo/git/db/
-</span><span class="">  757:             target/
-</span><span class="">  758:           key: ${{ runner.os }}-cargo-${{ hashFiles(&#39;**/Cargo.lock&#39;) }}
-</span><span class="">  759: 
-</span><span class="">  760:       - name: Check formatting
-</span><span class="">  761:         run: cargo fmt -- --check
-</span><span class="">  762: 
-</span><span class="">  763:       - name: Run clippy
-</span><span class="">  764:         run: cargo clippy -- -D warnings
-</span><span class="">  765: 
-</span><span class="">  766:       - name: Run tests
-</span><span class="">  767:         run: cargo test --verbose
-</span><span class="">  768: 
-</span><span class="">  769:       - name: Build release
-</span><span class="">  770:         run: cargo build --release --verbose
-</span><span class="">  771: YAML
-</span><span class="">  772: }
-</span><span class="">  773: 
-</span><span class="">  774: sub _generate_go_workflow() {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  775: 	return &lt;&lt;&#39;YAML&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  776: ---
-</span><span class="">  777: name: Go CI
-</span><span class="">  778: 
-</span><span class="">  779: &#39;on&#39;:
-</span><span class="">  780:   push:
-</span><span class="">  781:     branches:
-</span><span class="">  782:       - main
-</span><span class="">  783:   pull_request:
-</span><span class="">  784:     branches:
-</span><span class="">  785:       - main
-</span><span class="">  786: 
-</span><span class="">  787: concurrency:
-</span><span class="">  788:   group: ${{ github.workflow }}-${{ github.ref }}
-</span><span class="">  789:   cancel-in-progress: true
-</span><span class="">  790: 
-</span><span class="">  791: permissions:
-</span><span class="">  792:   contents: read
-</span><span class="">  793: 
-</span><span class="">  794: jobs:
-</span><span class="">  795:   test:
-</span><span class="">  796:     runs-on: ubuntu-latest
-</span><span class="">  797:     steps:
-</span><span class="">  798:       - name: Checkout code
-</span><span class="">  799:         uses: actions/checkout@v7
-</span><span class="">  800: 
-</span><span class="">  801:       - name: Setup Go
-</span><span class="">  802:         uses: actions/setup-go@v5
-</span><span class="">  803:         with:
-</span><span class="">  804:           go-version: &#39;1.22&#39;
-</span><span class="">  805: 
-</span><span class="">  806:       - name: Cache Go modules
-</span><span class="">  807:         uses: actions/cache@v6
-</span><span class="">  808:         with:
-</span><span class="">  809:           path: ~/go/pkg/mod
-</span><span class="">  810:           key: ${{ runner.os }}-go-${{ hashFiles(&#39;**/go.sum&#39;) }}
-</span><span class="">  811:           restore-keys: |
-</span><span class="">  812:             ${{ runner.os }}-go-
-</span><span class="">  813: 
-</span><span class="">  814:       - name: Download dependencies
-</span><span class="">  815:         run: go mod download
-</span><span class="">  816: 
-</span><span class="">  817:       - name: Run go vet
-</span><span class="">  818:         run: go vet ./...
-</span><span class="">  819: 
-</span><span class="">  820:       - name: Run tests
-</span><span class="">  821:         run: go test -v -race -coverprofile=coverage.txt -covermode=atomic ./...
-</span><span class="">  822: 
-</span><span class="">  823:       - name: Build
-</span><span class="">  824:         run: go build -v ./...
-</span><span class="">  825: YAML
-</span><span class="">  826: }
-</span><span class="">  827: 
-</span><span class="">  828: sub _generate_ruby_workflow() {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  829: 	return &lt;&lt;&#39;YAML&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  830: ---
-</span><span class="">  831: name: Ruby CI
-</span><span class="">  832: 
-</span><span class="">  833: &#39;on&#39;:
-</span><span class="">  834:   push:
-</span><span class="">  835:     branches:
-</span><span class="">  836:       - main
-</span><span class="">  837:   pull_request:
-</span><span class="">  838:     branches:
-</span><span class="">  839:       - main
-</span><span class="">  840: 
-</span><span class="">  841: concurrency:
-</span><span class="">  842:   group: ${{ github.workflow }}-${{ github.ref }}
-</span><span class="">  843:   cancel-in-progress: true
-</span><span class="">  844: 
-</span><span class="">  845: permissions:
-</span><span class="">  846:   contents: read
-</span><span class="">  847: 
-</span><span class="">  848: jobs:
-</span><span class="">  849:   test:
-</span><span class="">  850:     runs-on: ubuntu-latest
-</span><span class="">  851:     strategy:
-</span><span class="">  852:       matrix:
-</span><span class="">  853:         ruby-version:
-</span><span class="">  854:           - &#39;3.1&#39;
-</span><span class="">  855:           - &#39;3.2&#39;
-</span><span class="">  856:           - &#39;3.3&#39;
-</span><span class="">  857:     steps:
-</span><span class="">  858:       - name: Checkout code
-</span><span class="">  859:         uses: actions/checkout@v7
-</span><span class="">  860: 
-</span><span class="">  861:       - name: Set up Ruby
-</span><span class="">  862:         uses: ruby/setup-ruby@v1
-</span><span class="">  863:         with:
-</span><span class="">  864:           ruby-version: ${{ matrix.ruby-version }}
-</span><span class="">  865:           bundler-cache: true
-</span><span class="">  866: 
-</span><span class="">  867:       - name: Run tests
-</span><span class="">  868:         run: bundle exec rake test
-</span><span class="">  869: YAML
-</span><span class="">  870: }
-</span><span class="">  871: 
-</span><span class="">  872: sub _generate_docker_workflow() {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  873: 	return &lt;&lt;&#39;YAML&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  874: ---
-</span><span class="">  875: name: Docker Build
-</span><span class="">  876: 
-</span><span class="">  877: &#39;on&#39;:
-</span><span class="">  878:   push:
-</span><span class="">  879:     branches:
-</span><span class="">  880:       - main
-</span><span class="">  881:     tags:
-</span><span class="">  882:       - v*
-</span><span class="">  883:   pull_request:
-</span><span class="">  884:     branches:
-</span><span class="">  885:       - main
-</span><span class="">  886: 
-</span><span class="">  887: concurrency:
-</span><span class="">  888:   group: ${{ github.workflow }}-${{ github.ref }}
-</span><span class="">  889:   cancel-in-progress: true
-</span><span class="">  890: 
-</span><span class="">  891: permissions:
-</span><span class="">  892:   contents: read
-</span><span class="">  893:   packages: write
-</span><span class="">  894: 
-</span><span class="">  895: jobs:
-</span><span class="">  896:   build:
-</span><span class="">  897:     runs-on: ubuntu-latest
-</span><span class="">  898:     steps:
-</span><span class="">  899:       - name: Checkout code
-</span><span class="">  900:         uses: actions/checkout@v7
-</span><span class="">  901: 
-</span><span class="">  902:       - name: Set up Docker Buildx
-</span><span class="">  903:         uses: docker/setup-buildx-action@v3
-</span><span class="">  904: 
-</span><span class="">  905:       - name: Log in to Docker Hub
-</span><span class="">  906:         uses: docker/login-action@v3
-</span><span class="">  907:         with:
-</span><span class="">  908:           username: ${{ secrets.DOCKER_USERNAME }}
-</span><span class="">  909:           password: ${{ secrets.DOCKER_PASSWORD }}
-</span><span class="">  910:         if: github.event_name != &#39;pull_request&#39;
-</span><span class="">  911: 
-</span><span class="">  912:       - name: Extract metadata
-</span><span class="">  913:         id: meta
-</span><span class="">  914:         uses: docker/metadata-action@v5
-</span><span class="">  915:         with:
-</span><span class="">  916:           images: your-username/your-image
-</span><span class="">  917: 
-</span><span class="">  918:       - name: Build and push
-</span><span class="">  919:         uses: docker/build-push-action@v5
-</span><span class="">  920:         with:
-</span><span class="">  921:           context: .
-</span><span class="">  922:           push: ${{ github.event_name != &#39;pull_request&#39; }}
-</span><span class="">  923:           tags: ${{ steps.meta.outputs.tags }}
-</span><span class="">  924:           labels: ${{ steps.meta.outputs.labels }}
-</span><span class="">  925:           cache-from: type=gha
-</span><span class="">  926:           cache-to: type=gha,mode=max
-</span><span class="">  927: YAML
-</span><span class="">  928: }
-</span><span class="">  929: 
-</span><span class="">  930: sub _generate_static_workflow() {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  931: 	return &lt;&lt;&#39;YAML&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  932: ---
-</span><span class="">  933: name: Deploy Static Site
-</span><span class="">  934: 
-</span><span class="">  935: &#39;on&#39;:
-</span><span class="">  936:   push:
-</span><span class="">  937:     branches:
-</span><span class="">  938:       - main
-</span><span class="">  939: 
-</span><span class="">  940: permissions:
-</span><span class="">  941:   contents: read
-</span><span class="">  942:   pages: write
-</span><span class="">  943:   id-token: write
-</span><span class="">  944: 
-</span><span class="">  945: concurrency:
-</span><span class="">  946:   group: pages
-</span><span class="">  947:   cancel-in-progress: false
-</span><span class="">  948: 
-</span><span class="">  949: jobs:
-</span><span class="">  950:   build:
-</span><span class="">  951:     runs-on: ubuntu-latest
-</span><span class="">  952:     steps:
-</span><span class="">  953:       - name: Checkout
-</span><span class="">  954:         uses: actions/checkout@v7
-</span><span class="">  955: 
-</span><span class="">  956:       - name: Setup Pages
-</span><span class="">  957:         uses: actions/configure-pages@v4
-</span><span class="">  958: 
-</span><span class="">  959:       - name: Build
-</span><span class="">  960:         run: echo &quot;Add your build command here&quot;
-</span><span class="">  961: 
-</span><span class="">  962:       - name: Upload artifact
-</span><span class="">  963:         uses: actions/upload-pages-artifact@v3
-</span><span class="">  964:         with:
-</span><span class="">  965:           path: ./public
-</span><span class="">  966: 
-</span><span class="">  967:   deploy:
-</span><span class="">  968:     environment:
-</span><span class="">  969:       name: github-pages
-</span><span class="">  970:       url: ${{ steps.deployment.outputs.page_url }}
-</span><span class="">  971:     runs-on: ubuntu-latest
-</span><span class="">  972:     needs: build
-</span><span class="">  973:     steps:
-</span><span class="">  974:       - name: Deploy to GitHub Pages
-</span><span class="">  975:         id: deployment
-</span><span class="">  976:         uses: actions/deploy-pages@v4
-</span><span class="">  977: YAML
-</span><span class="">  978: }
-</span><span class="">  979: 
-</span><span class="">  980: sub _generate_java_workflow() {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  981: 	return &lt;&lt;&#39;YAML&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  982: ---
-</span><span class="">  983: name: Java CI
-</span><span class="">  984: 
-</span><span class="">  985: &#39;on&#39;:
-</span><span class="">  986:   push:
-</span><span class="">  987:     branches:
-</span><span class="">  988:       - main
-</span><span class="">  989:       - develop
-</span><span class="">  990:   pull_request:
-</span><span class="">  991:     branches:
-</span><span class="">  992:       - main
-</span><span class="">  993:       - develop
-</span><span class="">  994: 
-</span><span class="">  995: concurrency:
-</span><span class="">  996:   group: ${{ github.workflow }}-${{ github.ref }}
-</span><span class="">  997:   cancel-in-progress: true
-</span><span class="">  998: 
-</span><span class="">  999: permissions:
-</span><span class=""> 1000:   contents: read
-</span><span class=""> 1001: 
-</span><span class=""> 1002: jobs:
-</span><span class=""> 1003:   test:
-</span><span class=""> 1004:     runs-on: ubuntu-latest
-</span><span class=""> 1005:     strategy:
-</span><span class=""> 1006:       matrix:
-</span><span class=""> 1007:         java-version:
-</span><span class=""> 1008:           - &#39;11&#39;
-</span><span class=""> 1009:           - &#39;17&#39;
-</span><span class=""> 1010:           - &#39;21&#39;
-</span><span class=""> 1011:     steps:
-</span><span class=""> 1012:       - name: Checkout code
-</span><span class=""> 1013:         uses: actions/checkout@v7
-</span><span class=""> 1014: 
-</span><span class=""> 1015:       - name: Set up JDK ${{ matrix.java-version }}
-</span><span class=""> 1016:         uses: actions/setup-java@v4
-</span><span class=""> 1017:         with:
-</span><span class=""> 1018:           java-version: ${{ matrix.java-version }}
-</span><span class=""> 1019:           distribution: &#39;temurin&#39;
-</span><span class=""> 1020: 
-</span><span class=""> 1021:       - name: Cache Maven packages
-</span><span class=""> 1022:         uses: actions/cache@v6
-</span><span class=""> 1023:         with:
-</span><span class=""> 1024:           path: ~/.m2/repository
-</span><span class=""> 1025:           key: ${{ runner.os }}-maven-${{ hashFiles(&#39;**/pom.xml&#39;) }}
-</span><span class=""> 1026:           restore-keys: |
-</span><span class=""> 1027:             ${{ runner.os }}-maven-
-</span><span class=""> 1028: 
-</span><span class=""> 1029:       - name: Build with Maven
-</span><span class=""> 1030:         run: mvn -B package --file pom.xml
-</span><span class=""> 1031: 
-</span><span class=""> 1032:       - name: Run tests
-</span><span class=""> 1033:         run: mvn -B test
-</span><span class=""> 1034: 
-</span><span class=""> 1035:       - name: Generate test report
-</span><span class=""> 1036:         if: always()
-</span><span class=""> 1037:         run: mvn surefire-report:report
-</span><span class=""> 1038: YAML
-</span><span class=""> 1039: }
-</span><span class=""> 1040: 
-</span><span class=""> 1041: sub _generate_cpp_workflow() {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1042: 	return &lt;&lt;&#39;YAML&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 1043: ---
-</span><span class=""> 1044: name: C++ CI
-</span><span class=""> 1045: 
-</span><span class=""> 1046: &#39;on&#39;:
-</span><span class=""> 1047:   push:
-</span><span class=""> 1048:     branches:
-</span><span class=""> 1049:       - main
-</span><span class=""> 1050:   pull_request:
-</span><span class=""> 1051:     branches:
-</span><span class=""> 1052:       - main
-</span><span class=""> 1053: 
-</span><span class=""> 1054: concurrency:
-</span><span class=""> 1055:   group: ${{ github.workflow }}-${{ github.ref }}
-</span><span class=""> 1056:   cancel-in-progress: true
-</span><span class=""> 1057: 
-</span><span class=""> 1058: permissions:
-</span><span class=""> 1059:   contents: read
-</span><span class=""> 1060: 
-</span><span class=""> 1061: jobs:
-</span><span class=""> 1062:   test:
-</span><span class=""> 1063:     runs-on: ${{ matrix.os }}
-</span><span class=""> 1064:     strategy:
-</span><span class=""> 1065:       matrix:
-</span><span class=""> 1066:         os:
-</span><span class=""> 1067:           - ubuntu-latest
-</span><span class=""> 1068:           - macos-latest
-</span><span class=""> 1069:           - windows-latest
-</span><span class=""> 1070:         build-type:
-</span><span class=""> 1071:           - Debug
-</span><span class=""> 1072:           - Release
-</span><span class=""> 1073:     steps:
-</span><span class=""> 1074:       - name: Checkout code
-</span><span class=""> 1075:         uses: actions/checkout@v7
-</span><span class=""> 1076: 
-</span><span class=""> 1077:       - name: Install CMake
-</span><span class=""> 1078:         uses: lukka/get-cmake@latest
-</span><span class=""> 1079: 
-</span><span class=""> 1080:       - name: Cache build artifacts
-</span><span class=""> 1081:         uses: actions/cache@v6
-</span><span class=""> 1082:         with:
-</span><span class=""> 1083:           path: |
-</span><span class=""> 1084:             build
-</span><span class=""> 1085:             ~/.cache/ccache
-</span><span class=""> 1086:           key: ${{ runner.os }}-${{ matrix.build-type }}-${{ hashFiles(&#39;**/CMakeLists.txt&#39;) }}
-</span><span class=""> 1087: 
-</span><span class=""> 1088:       - name: Configure CMake
-</span><span class=""> 1089:         run: cmake -B build -DCMAKE_BUILD_TYPE=${{ matrix.build-type }}
-</span><span class=""> 1090: 
-</span><span class=""> 1091:       - name: Build
-</span><span class=""> 1092:         run: cmake --build build --config ${{ matrix.build-type }}
-</span><span class=""> 1093: 
-</span><span class=""> 1094:       - name: Run tests
-</span><span class=""> 1095:         working-directory: build
-</span><span class=""> 1096:         run: ctest -C ${{ matrix.build-type }} --output-on-failure
-</span><span class=""> 1097: YAML
-</span><span class=""> 1098: }
-</span><span class=""> 1099: 
-</span><span class=""> 1100: sub _generate_php_workflow() {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1101: 	return &lt;&lt;&#39;YAML&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 1102: ---
-</span><span class=""> 1103: name: PHP CI
-</span><span class=""> 1104: 
-</span><span class=""> 1105: &#39;on&#39;:
-</span><span class=""> 1106:   push:
-</span><span class=""> 1107:     branches:
-</span><span class=""> 1108:       - main
-</span><span class=""> 1109:       - develop
-</span><span class=""> 1110:   pull_request:
-</span><span class=""> 1111:     branches:
-</span><span class=""> 1112:       - main
-</span><span class=""> 1113:       - develop
-</span><span class=""> 1114: 
-</span><span class=""> 1115: concurrency:
-</span><span class=""> 1116:   group: ${{ github.workflow }}-${{ github.ref }}
-</span><span class=""> 1117:   cancel-in-progress: true
-</span><span class=""> 1118: 
-</span><span class=""> 1119: permissions:
-</span><span class=""> 1120:   contents: read
-</span><span class=""> 1121: 
-</span><span class=""> 1122: jobs:
-</span><span class=""> 1123:   test:
-</span><span class=""> 1124:     runs-on: ubuntu-latest
-</span><span class=""> 1125:     strategy:
-</span><span class=""> 1126:       matrix:
-</span><span class=""> 1127:         php-version:
-</span><span class=""> 1128:           - &#39;8.1&#39;
-</span><span class=""> 1129:           - &#39;8.2&#39;
-</span><span class=""> 1130:           - &#39;8.3&#39;
-</span><span class=""> 1131:     steps:
-</span><span class=""> 1132:       - name: Checkout code
-</span><span class=""> 1133:         uses: actions/checkout@v7
-</span><span class=""> 1134: 
-</span><span class=""> 1135:       - name: Setup PHP ${{ matrix.php-version }}
-</span><span class=""> 1136:         uses: shivammathur/setup-php@v2
-</span><span class=""> 1137:         with:
-</span><span class=""> 1138:           php-version: ${{ matrix.php-version }}
-</span><span class=""> 1139:           extensions: mbstring, xml, ctype, json
-</span><span class=""> 1140:           coverage: xdebug
-</span><span class=""> 1141: 
-</span><span class=""> 1142:       - name: Validate composer.json
-</span><span class=""> 1143:         run: composer validate --strict
-</span><span class=""> 1144: 
-</span><span class=""> 1145:       - name: Cache Composer packages
-</span><span class=""> 1146:         uses: actions/cache@v6
-</span><span class=""> 1147:         with:
-</span><span class=""> 1148:           path: vendor
-</span><span class=""> 1149:           key: ${{ runner.os }}-php-${{ hashFiles(&#39;**/composer.lock&#39;) }}
-</span><span class=""> 1150:           restore-keys: |
-</span><span class=""> 1151:             ${{ runner.os }}-php-
-</span><span class=""> 1152: 
-</span><span class=""> 1153:       - name: Install dependencies
-</span><span class=""> 1154:         run: composer install --prefer-dist --no-progress
-</span><span class=""> 1155: 
-</span><span class=""> 1156:       - name: Run PHPUnit tests
-</span><span class=""> 1157:         run: vendor/bin/phpunit --coverage-text
-</span><span class=""> 1158: 
-</span><span class=""> 1159:       - name: Run PHP CodeSniffer
-</span><span class=""> 1160:         run: vendor/bin/phpcs --standard=PSR12 src tests
-</span><span class=""> 1161:         continue-on-error: true
-</span><span class=""> 1162: YAML
-</span><span class=""> 1163: }
-</span><span class=""> 1164: 
-</span><span class=""> 1165: =head1 LIMITATIONS
+</span><span class="">  588: 		# A project may require more than the usual newest version
+</span><span class="survived-3 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  589: 		max_perl_version =&gt; App::GHGen::PerlCustomizer::_normalize_version($min_version) &gt; 5.040
+</span>
+					<details class="mutant-details">
+					<summary>Mutants (Total: 3, Killed: 0, Survived: 3)</summary>
+					<ul>
+				<li><b>NUM_BOUNDARY_589_84_&lt;: Numeric boundary flip &gt; to &lt;</b><br>HIGH: Likely missing edge-case test (boundary value)
+
+								<div class="suggested-test">
+								<div class="suggest-label">🧪 Suggested Test</div>
+								<pre># Boundary test suggestion
+is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
+</pre>
+								</div>
+							</li><li><b>NUM_BOUNDARY_589_84_&gt;=: Numeric boundary flip &gt; to &gt;=</b><br>HIGH: Likely missing edge-case test (boundary value)
+
+								<div class="suggested-test">
+								<div class="suggest-label">🧪 Suggested Test</div>
+								<pre># Boundary test suggestion
+is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
+</pre>
+								</div>
+							</li><li><b>NUM_BOUNDARY_589_84_&lt;=: Numeric boundary flip &gt; to &lt;=</b><br>HIGH: Likely missing edge-case test (boundary value)
+
+								<div class="suggested-test">
+								<div class="suggest-label">🧪 Suggested Test</div>
+								<pre># Boundary test suggestion
+is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
+</pre>
+								</div>
+							</li></ul></details>
+<span class="">  590: 			? $min_version : &#39;5.40&#39;,
+</span><span class="">  591: 		os =&gt; [&#39;macos-latest&#39;, &#39;ubuntu-latest&#39;, &#39;windows-latest&#39;],
+</span><span class="">  592: 		enable_critic =&gt; 1,
+</span><span class="">  593: 		enable_coverage =&gt; 1,
+</span><span class="">  594: 	});
+</span><span class="">  595: }
+</span><span class="">  596: 
+</span><span class="">  597: sub _generate_node_workflow() {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  598: 	return &lt;&lt;&#39;YAML&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  599: ---
+</span><span class="">  600: name: Node.js CI
+</span><span class="">  601: 
+</span><span class="">  602: &#39;on&#39;:
+</span><span class="">  603:   push:
+</span><span class="">  604:     branches:
+</span><span class="">  605:       - main
+</span><span class="">  606:       - develop
+</span><span class="">  607:   pull_request:
+</span><span class="">  608:     branches:
+</span><span class="">  609:       - main
+</span><span class="">  610:       - develop
+</span><span class="">  611: 
+</span><span class="">  612: concurrency:
+</span><span class="">  613:   group: ${{ github.workflow }}-${{ github.ref }}
+</span><span class="">  614:   cancel-in-progress: true
+</span><span class="">  615: 
+</span><span class="">  616: permissions:
+</span><span class="">  617:   contents: read
+</span><span class="">  618: 
+</span><span class="">  619: jobs:
+</span><span class="">  620:   test:
+</span><span class="">  621:     runs-on: ubuntu-latest
+</span><span class="">  622:     strategy:
+</span><span class="">  623:       matrix:
+</span><span class="">  624:         node-version:
+</span><span class="">  625:           - 18.x
+</span><span class="">  626:           - 20.x
+</span><span class="">  627:           - 22.x
+</span><span class="">  628:     steps:
+</span><span class="">  629:       - name: Checkout code
+</span><span class="">  630:         uses: actions/checkout@76
+</span><span class="">  631: 
+</span><span class="">  632:       - name: Setup Node.js ${{ matrix.node-version }}
+</span><span class="">  633:         uses: actions/setup-node@v4
+</span><span class="">  634:         with:
+</span><span class="">  635:           node-version: ${{ matrix.node-version }}
+</span><span class="">  636: 
+</span><span class="">  637:       - name: Cache dependencies
+</span><span class="">  638:         uses: actions/cache@v6
+</span><span class="">  639:         with:
+</span><span class="">  640:           path: ~/.npm
+</span><span class="">  641:           key: ${{ runner.os }}-node-${{ hashFiles(&#39;**/package-lock.json&#39;) }}
+</span><span class="">  642:           restore-keys: |
+</span><span class="">  643:             ${{ runner.os }}-node-
+</span><span class="">  644: 
+</span><span class="">  645:       - name: Install dependencies
+</span><span class="">  646:         run: npm ci
+</span><span class="">  647: 
+</span><span class="">  648:       - name: Run linter
+</span><span class="">  649:         run: npm run lint --if-present
+</span><span class="">  650: 
+</span><span class="">  651:       - name: Run tests
+</span><span class="">  652:         run: npm test
+</span><span class="">  653: 
+</span><span class="">  654:       - name: Build project
+</span><span class="">  655:         run: npm run build --if-present
+</span><span class="">  656: YAML
+</span><span class="">  657: }
+</span><span class="">  658: 
+</span><span class="">  659: sub _generate_python_workflow() {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  660: 	return &lt;&lt;&#39;YAML&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  661: ---
+</span><span class="">  662: name: Python CI
+</span><span class="">  663: 
+</span><span class="">  664: &#39;on&#39;:
+</span><span class="">  665:   push:
+</span><span class="">  666:     branches:
+</span><span class="">  667:       - main
+</span><span class="">  668:       - develop
+</span><span class="">  669:   pull_request:
+</span><span class="">  670:     branches:
+</span><span class="">  671:       - main
+</span><span class="">  672:       - develop
+</span><span class="">  673: 
+</span><span class="">  674: concurrency:
+</span><span class="">  675:   group: ${{ github.workflow }}-${{ github.ref }}
+</span><span class="">  676:   cancel-in-progress: true
+</span><span class="">  677: 
+</span><span class="">  678: permissions:
+</span><span class="">  679:   contents: read
+</span><span class="">  680: 
+</span><span class="">  681: jobs:
+</span><span class="">  682:   test:
+</span><span class="">  683:     runs-on: ubuntu-latest
+</span><span class="">  684:     strategy:
+</span><span class="">  685:       matrix:
+</span><span class="">  686:         python-version:
+</span><span class="">  687:           - &#39;3.9&#39;
+</span><span class="">  688:           - &#39;3.10&#39;
+</span><span class="">  689:           - &#39;3.11&#39;
+</span><span class="">  690:           - &#39;3.12&#39;
+</span><span class="">  691:     steps:
+</span><span class="">  692:       - name: Checkout code
+</span><span class="">  693:         uses: actions/checkout@v7
+</span><span class="">  694: 
+</span><span class="">  695:       - name: Set up Python ${{ matrix.python-version }}
+</span><span class="">  696:         uses: actions/setup-python@v5
+</span><span class="">  697:         with:
+</span><span class="">  698:           python-version: ${{ matrix.python-version }}
+</span><span class="">  699: 
+</span><span class="">  700:       - name: Cache pip packages
+</span><span class="">  701:         uses: actions/cache@v6
+</span><span class="">  702:         with:
+</span><span class="">  703:           path: ~/.cache/pip
+</span><span class="">  704:           key: ${{ runner.os }}-pip-${{ hashFiles(&#39;**/requirements.txt&#39;) }}
+</span><span class="">  705:           restore-keys: |
+</span><span class="">  706:             ${{ runner.os }}-pip-
+</span><span class="">  707: 
+</span><span class="">  708:       - name: Install dependencies
+</span><span class="">  709:         run: |
+</span><span class="">  710:           pip install -r requirements.txt
+</span><span class="">  711:           pip install pytest pytest-cov flake8
+</span><span class="">  712: 
+</span><span class="">  713:       - name: Lint with flake8
+</span><span class="">  714:         run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+</span><span class="">  715: 
+</span><span class="">  716:       - name: Run tests with coverage
+</span><span class="">  717:         run: pytest --cov=. --cov-report=xml
+</span><span class="">  718: YAML
+</span><span class="">  719: }
+</span><span class="">  720: 
+</span><span class="">  721: sub _generate_rust_workflow() {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  722: 	return &lt;&lt;&#39;YAML&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  723: ---
+</span><span class="">  724: name: Rust CI
+</span><span class="">  725: 
+</span><span class="">  726: &#39;on&#39;:
+</span><span class="">  727:   push:
+</span><span class="">  728:     branches:
+</span><span class="">  729:       - main
+</span><span class="">  730:   pull_request:
+</span><span class="">  731:     branches:
+</span><span class="">  732:       - main
+</span><span class="">  733: 
+</span><span class="">  734: concurrency:
+</span><span class="">  735:   group: ${{ github.workflow }}-${{ github.ref }}
+</span><span class="">  736:   cancel-in-progress: true
+</span><span class="">  737: 
+</span><span class="">  738: permissions:
+</span><span class="">  739:   contents: read
+</span><span class="">  740: 
+</span><span class="">  741: jobs:
+</span><span class="">  742:   test:
+</span><span class="">  743:     runs-on: ubuntu-latest
+</span><span class="">  744:     steps:
+</span><span class="">  745:       - name: Checkout code
+</span><span class="">  746:         uses: actions/checkout@v7
+</span><span class="">  747: 
+</span><span class="">  748:       - name: Setup Rust
+</span><span class="">  749:         uses: dtolnay/rust-toolchain@stable
+</span><span class="">  750: 
+</span><span class="">  751:       - name: Cache cargo
+</span><span class="">  752:         uses: actions/cache@v6
+</span><span class="">  753:         with:
+</span><span class="">  754:           path: |
+</span><span class="">  755:             ~/.cargo/bin/
+</span><span class="">  756:             ~/.cargo/registry/index/
+</span><span class="">  757:             ~/.cargo/registry/cache/
+</span><span class="">  758:             ~/.cargo/git/db/
+</span><span class="">  759:             target/
+</span><span class="">  760:           key: ${{ runner.os }}-cargo-${{ hashFiles(&#39;**/Cargo.lock&#39;) }}
+</span><span class="">  761: 
+</span><span class="">  762:       - name: Check formatting
+</span><span class="">  763:         run: cargo fmt -- --check
+</span><span class="">  764: 
+</span><span class="">  765:       - name: Run clippy
+</span><span class="">  766:         run: cargo clippy -- -D warnings
+</span><span class="">  767: 
+</span><span class="">  768:       - name: Run tests
+</span><span class="">  769:         run: cargo test --verbose
+</span><span class="">  770: 
+</span><span class="">  771:       - name: Build release
+</span><span class="">  772:         run: cargo build --release --verbose
+</span><span class="">  773: YAML
+</span><span class="">  774: }
+</span><span class="">  775: 
+</span><span class="">  776: sub _generate_go_workflow() {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  777: 	return &lt;&lt;&#39;YAML&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  778: ---
+</span><span class="">  779: name: Go CI
+</span><span class="">  780: 
+</span><span class="">  781: &#39;on&#39;:
+</span><span class="">  782:   push:
+</span><span class="">  783:     branches:
+</span><span class="">  784:       - main
+</span><span class="">  785:   pull_request:
+</span><span class="">  786:     branches:
+</span><span class="">  787:       - main
+</span><span class="">  788: 
+</span><span class="">  789: concurrency:
+</span><span class="">  790:   group: ${{ github.workflow }}-${{ github.ref }}
+</span><span class="">  791:   cancel-in-progress: true
+</span><span class="">  792: 
+</span><span class="">  793: permissions:
+</span><span class="">  794:   contents: read
+</span><span class="">  795: 
+</span><span class="">  796: jobs:
+</span><span class="">  797:   test:
+</span><span class="">  798:     runs-on: ubuntu-latest
+</span><span class="">  799:     steps:
+</span><span class="">  800:       - name: Checkout code
+</span><span class="">  801:         uses: actions/checkout@v7
+</span><span class="">  802: 
+</span><span class="">  803:       - name: Setup Go
+</span><span class="">  804:         uses: actions/setup-go@v5
+</span><span class="">  805:         with:
+</span><span class="">  806:           go-version: &#39;1.22&#39;
+</span><span class="">  807: 
+</span><span class="">  808:       - name: Cache Go modules
+</span><span class="">  809:         uses: actions/cache@v6
+</span><span class="">  810:         with:
+</span><span class="">  811:           path: ~/go/pkg/mod
+</span><span class="">  812:           key: ${{ runner.os }}-go-${{ hashFiles(&#39;**/go.sum&#39;) }}
+</span><span class="">  813:           restore-keys: |
+</span><span class="">  814:             ${{ runner.os }}-go-
+</span><span class="">  815: 
+</span><span class="">  816:       - name: Download dependencies
+</span><span class="">  817:         run: go mod download
+</span><span class="">  818: 
+</span><span class="">  819:       - name: Run go vet
+</span><span class="">  820:         run: go vet ./...
+</span><span class="">  821: 
+</span><span class="">  822:       - name: Run tests
+</span><span class="">  823:         run: go test -v -race -coverprofile=coverage.txt -covermode=atomic ./...
+</span><span class="">  824: 
+</span><span class="">  825:       - name: Build
+</span><span class="">  826:         run: go build -v ./...
+</span><span class="">  827: YAML
+</span><span class="">  828: }
+</span><span class="">  829: 
+</span><span class="">  830: sub _generate_ruby_workflow() {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  831: 	return &lt;&lt;&#39;YAML&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  832: ---
+</span><span class="">  833: name: Ruby CI
+</span><span class="">  834: 
+</span><span class="">  835: &#39;on&#39;:
+</span><span class="">  836:   push:
+</span><span class="">  837:     branches:
+</span><span class="">  838:       - main
+</span><span class="">  839:   pull_request:
+</span><span class="">  840:     branches:
+</span><span class="">  841:       - main
+</span><span class="">  842: 
+</span><span class="">  843: concurrency:
+</span><span class="">  844:   group: ${{ github.workflow }}-${{ github.ref }}
+</span><span class="">  845:   cancel-in-progress: true
+</span><span class="">  846: 
+</span><span class="">  847: permissions:
+</span><span class="">  848:   contents: read
+</span><span class="">  849: 
+</span><span class="">  850: jobs:
+</span><span class="">  851:   test:
+</span><span class="">  852:     runs-on: ubuntu-latest
+</span><span class="">  853:     strategy:
+</span><span class="">  854:       matrix:
+</span><span class="">  855:         ruby-version:
+</span><span class="">  856:           - &#39;3.1&#39;
+</span><span class="">  857:           - &#39;3.2&#39;
+</span><span class="">  858:           - &#39;3.3&#39;
+</span><span class="">  859:     steps:
+</span><span class="">  860:       - name: Checkout code
+</span><span class="">  861:         uses: actions/checkout@v7
+</span><span class="">  862: 
+</span><span class="">  863:       - name: Set up Ruby
+</span><span class="">  864:         uses: ruby/setup-ruby@v1
+</span><span class="">  865:         with:
+</span><span class="">  866:           ruby-version: ${{ matrix.ruby-version }}
+</span><span class="">  867:           bundler-cache: true
+</span><span class="">  868: 
+</span><span class="">  869:       - name: Run tests
+</span><span class="">  870:         run: bundle exec rake test
+</span><span class="">  871: YAML
+</span><span class="">  872: }
+</span><span class="">  873: 
+</span><span class="">  874: sub _generate_docker_workflow() {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  875: 	return &lt;&lt;&#39;YAML&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  876: ---
+</span><span class="">  877: name: Docker Build
+</span><span class="">  878: 
+</span><span class="">  879: &#39;on&#39;:
+</span><span class="">  880:   push:
+</span><span class="">  881:     branches:
+</span><span class="">  882:       - main
+</span><span class="">  883:     tags:
+</span><span class="">  884:       - v*
+</span><span class="">  885:   pull_request:
+</span><span class="">  886:     branches:
+</span><span class="">  887:       - main
+</span><span class="">  888: 
+</span><span class="">  889: concurrency:
+</span><span class="">  890:   group: ${{ github.workflow }}-${{ github.ref }}
+</span><span class="">  891:   cancel-in-progress: true
+</span><span class="">  892: 
+</span><span class="">  893: permissions:
+</span><span class="">  894:   contents: read
+</span><span class="">  895:   packages: write
+</span><span class="">  896: 
+</span><span class="">  897: jobs:
+</span><span class="">  898:   build:
+</span><span class="">  899:     runs-on: ubuntu-latest
+</span><span class="">  900:     steps:
+</span><span class="">  901:       - name: Checkout code
+</span><span class="">  902:         uses: actions/checkout@v7
+</span><span class="">  903: 
+</span><span class="">  904:       - name: Set up Docker Buildx
+</span><span class="">  905:         uses: docker/setup-buildx-action@v3
+</span><span class="">  906: 
+</span><span class="">  907:       - name: Log in to Docker Hub
+</span><span class="">  908:         uses: docker/login-action@v3
+</span><span class="">  909:         with:
+</span><span class="">  910:           username: ${{ secrets.DOCKER_USERNAME }}
+</span><span class="">  911:           password: ${{ secrets.DOCKER_PASSWORD }}
+</span><span class="">  912:         if: github.event_name != &#39;pull_request&#39;
+</span><span class="">  913: 
+</span><span class="">  914:       - name: Extract metadata
+</span><span class="">  915:         id: meta
+</span><span class="">  916:         uses: docker/metadata-action@v5
+</span><span class="">  917:         with:
+</span><span class="">  918:           images: your-username/your-image
+</span><span class="">  919: 
+</span><span class="">  920:       - name: Build and push
+</span><span class="">  921:         uses: docker/build-push-action@v5
+</span><span class="">  922:         with:
+</span><span class="">  923:           context: .
+</span><span class="">  924:           push: ${{ github.event_name != &#39;pull_request&#39; }}
+</span><span class="">  925:           tags: ${{ steps.meta.outputs.tags }}
+</span><span class="">  926:           labels: ${{ steps.meta.outputs.labels }}
+</span><span class="">  927:           cache-from: type=gha
+</span><span class="">  928:           cache-to: type=gha,mode=max
+</span><span class="">  929: YAML
+</span><span class="">  930: }
+</span><span class="">  931: 
+</span><span class="">  932: sub _generate_static_workflow() {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  933: 	return &lt;&lt;&#39;YAML&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  934: ---
+</span><span class="">  935: name: Deploy Static Site
+</span><span class="">  936: 
+</span><span class="">  937: &#39;on&#39;:
+</span><span class="">  938:   push:
+</span><span class="">  939:     branches:
+</span><span class="">  940:       - main
+</span><span class="">  941: 
+</span><span class="">  942: permissions:
+</span><span class="">  943:   contents: read
+</span><span class="">  944:   pages: write
+</span><span class="">  945:   id-token: write
+</span><span class="">  946: 
+</span><span class="">  947: concurrency:
+</span><span class="">  948:   group: pages
+</span><span class="">  949:   cancel-in-progress: false
+</span><span class="">  950: 
+</span><span class="">  951: jobs:
+</span><span class="">  952:   build:
+</span><span class="">  953:     runs-on: ubuntu-latest
+</span><span class="">  954:     steps:
+</span><span class="">  955:       - name: Checkout
+</span><span class="">  956:         uses: actions/checkout@v7
+</span><span class="">  957: 
+</span><span class="">  958:       - name: Setup Pages
+</span><span class="">  959:         uses: actions/configure-pages@v4
+</span><span class="">  960: 
+</span><span class="">  961:       - name: Build
+</span><span class="">  962:         run: echo &quot;Add your build command here&quot;
+</span><span class="">  963: 
+</span><span class="">  964:       - name: Upload artifact
+</span><span class="">  965:         uses: actions/upload-pages-artifact@v3
+</span><span class="">  966:         with:
+</span><span class="">  967:           path: ./public
+</span><span class="">  968: 
+</span><span class="">  969:   deploy:
+</span><span class="">  970:     environment:
+</span><span class="">  971:       name: github-pages
+</span><span class="">  972:       url: ${{ steps.deployment.outputs.page_url }}
+</span><span class="">  973:     runs-on: ubuntu-latest
+</span><span class="">  974:     needs: build
+</span><span class="">  975:     steps:
+</span><span class="">  976:       - name: Deploy to GitHub Pages
+</span><span class="">  977:         id: deployment
+</span><span class="">  978:         uses: actions/deploy-pages@v4
+</span><span class="">  979: YAML
+</span><span class="">  980: }
+</span><span class="">  981: 
+</span><span class="">  982: sub _generate_java_workflow() {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  983: 	return &lt;&lt;&#39;YAML&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  984: ---
+</span><span class="">  985: name: Java CI
+</span><span class="">  986: 
+</span><span class="">  987: &#39;on&#39;:
+</span><span class="">  988:   push:
+</span><span class="">  989:     branches:
+</span><span class="">  990:       - main
+</span><span class="">  991:       - develop
+</span><span class="">  992:   pull_request:
+</span><span class="">  993:     branches:
+</span><span class="">  994:       - main
+</span><span class="">  995:       - develop
+</span><span class="">  996: 
+</span><span class="">  997: concurrency:
+</span><span class="">  998:   group: ${{ github.workflow }}-${{ github.ref }}
+</span><span class="">  999:   cancel-in-progress: true
+</span><span class=""> 1000: 
+</span><span class=""> 1001: permissions:
+</span><span class=""> 1002:   contents: read
+</span><span class=""> 1003: 
+</span><span class=""> 1004: jobs:
+</span><span class=""> 1005:   test:
+</span><span class=""> 1006:     runs-on: ubuntu-latest
+</span><span class=""> 1007:     strategy:
+</span><span class=""> 1008:       matrix:
+</span><span class=""> 1009:         java-version:
+</span><span class=""> 1010:           - &#39;11&#39;
+</span><span class=""> 1011:           - &#39;17&#39;
+</span><span class=""> 1012:           - &#39;21&#39;
+</span><span class=""> 1013:     steps:
+</span><span class=""> 1014:       - name: Checkout code
+</span><span class=""> 1015:         uses: actions/checkout@v7
+</span><span class=""> 1016: 
+</span><span class=""> 1017:       - name: Set up JDK ${{ matrix.java-version }}
+</span><span class=""> 1018:         uses: actions/setup-java@v4
+</span><span class=""> 1019:         with:
+</span><span class=""> 1020:           java-version: ${{ matrix.java-version }}
+</span><span class=""> 1021:           distribution: &#39;temurin&#39;
+</span><span class=""> 1022: 
+</span><span class=""> 1023:       - name: Cache Maven packages
+</span><span class=""> 1024:         uses: actions/cache@v6
+</span><span class=""> 1025:         with:
+</span><span class=""> 1026:           path: ~/.m2/repository
+</span><span class=""> 1027:           key: ${{ runner.os }}-maven-${{ hashFiles(&#39;**/pom.xml&#39;) }}
+</span><span class=""> 1028:           restore-keys: |
+</span><span class=""> 1029:             ${{ runner.os }}-maven-
+</span><span class=""> 1030: 
+</span><span class=""> 1031:       - name: Build with Maven
+</span><span class=""> 1032:         run: mvn -B package --file pom.xml
+</span><span class=""> 1033: 
+</span><span class=""> 1034:       - name: Run tests
+</span><span class=""> 1035:         run: mvn -B test
+</span><span class=""> 1036: 
+</span><span class=""> 1037:       - name: Generate test report
+</span><span class=""> 1038:         if: always()
+</span><span class=""> 1039:         run: mvn surefire-report:report
+</span><span class=""> 1040: YAML
+</span><span class=""> 1041: }
+</span><span class=""> 1042: 
+</span><span class=""> 1043: sub _generate_cpp_workflow() {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1044: 	return &lt;&lt;&#39;YAML&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 1045: ---
+</span><span class=""> 1046: name: C++ CI
+</span><span class=""> 1047: 
+</span><span class=""> 1048: &#39;on&#39;:
+</span><span class=""> 1049:   push:
+</span><span class=""> 1050:     branches:
+</span><span class=""> 1051:       - main
+</span><span class=""> 1052:   pull_request:
+</span><span class=""> 1053:     branches:
+</span><span class=""> 1054:       - main
+</span><span class=""> 1055: 
+</span><span class=""> 1056: concurrency:
+</span><span class=""> 1057:   group: ${{ github.workflow }}-${{ github.ref }}
+</span><span class=""> 1058:   cancel-in-progress: true
+</span><span class=""> 1059: 
+</span><span class=""> 1060: permissions:
+</span><span class=""> 1061:   contents: read
+</span><span class=""> 1062: 
+</span><span class=""> 1063: jobs:
+</span><span class=""> 1064:   test:
+</span><span class=""> 1065:     runs-on: ${{ matrix.os }}
+</span><span class=""> 1066:     strategy:
+</span><span class=""> 1067:       matrix:
+</span><span class=""> 1068:         os:
+</span><span class=""> 1069:           - ubuntu-latest
+</span><span class=""> 1070:           - macos-latest
+</span><span class=""> 1071:           - windows-latest
+</span><span class=""> 1072:         build-type:
+</span><span class=""> 1073:           - Debug
+</span><span class=""> 1074:           - Release
+</span><span class=""> 1075:     steps:
+</span><span class=""> 1076:       - name: Checkout code
+</span><span class=""> 1077:         uses: actions/checkout@v7
+</span><span class=""> 1078: 
+</span><span class=""> 1079:       - name: Install CMake
+</span><span class=""> 1080:         uses: lukka/get-cmake@latest
+</span><span class=""> 1081: 
+</span><span class=""> 1082:       - name: Cache build artifacts
+</span><span class=""> 1083:         uses: actions/cache@v6
+</span><span class=""> 1084:         with:
+</span><span class=""> 1085:           path: |
+</span><span class=""> 1086:             build
+</span><span class=""> 1087:             ~/.cache/ccache
+</span><span class=""> 1088:           key: ${{ runner.os }}-${{ matrix.build-type }}-${{ hashFiles(&#39;**/CMakeLists.txt&#39;) }}
+</span><span class=""> 1089: 
+</span><span class=""> 1090:       - name: Configure CMake
+</span><span class=""> 1091:         run: cmake -B build -DCMAKE_BUILD_TYPE=${{ matrix.build-type }}
+</span><span class=""> 1092: 
+</span><span class=""> 1093:       - name: Build
+</span><span class=""> 1094:         run: cmake --build build --config ${{ matrix.build-type }}
+</span><span class=""> 1095: 
+</span><span class=""> 1096:       - name: Run tests
+</span><span class=""> 1097:         working-directory: build
+</span><span class=""> 1098:         run: ctest -C ${{ matrix.build-type }} --output-on-failure
+</span><span class=""> 1099: YAML
+</span><span class=""> 1100: }
+</span><span class=""> 1101: 
+</span><span class=""> 1102: sub _generate_php_workflow() {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1103: 	return &lt;&lt;&#39;YAML&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""> 1104: ---
+</span><span class=""> 1105: name: PHP CI
+</span><span class=""> 1106: 
+</span><span class=""> 1107: &#39;on&#39;:
+</span><span class=""> 1108:   push:
+</span><span class=""> 1109:     branches:
+</span><span class=""> 1110:       - main
+</span><span class=""> 1111:       - develop
+</span><span class=""> 1112:   pull_request:
+</span><span class=""> 1113:     branches:
+</span><span class=""> 1114:       - main
+</span><span class=""> 1115:       - develop
+</span><span class=""> 1116: 
+</span><span class=""> 1117: concurrency:
+</span><span class=""> 1118:   group: ${{ github.workflow }}-${{ github.ref }}
+</span><span class=""> 1119:   cancel-in-progress: true
+</span><span class=""> 1120: 
+</span><span class=""> 1121: permissions:
+</span><span class=""> 1122:   contents: read
+</span><span class=""> 1123: 
+</span><span class=""> 1124: jobs:
+</span><span class=""> 1125:   test:
+</span><span class=""> 1126:     runs-on: ubuntu-latest
+</span><span class=""> 1127:     strategy:
+</span><span class=""> 1128:       matrix:
+</span><span class=""> 1129:         php-version:
+</span><span class=""> 1130:           - &#39;8.1&#39;
+</span><span class=""> 1131:           - &#39;8.2&#39;
+</span><span class=""> 1132:           - &#39;8.3&#39;
+</span><span class=""> 1133:     steps:
+</span><span class=""> 1134:       - name: Checkout code
+</span><span class=""> 1135:         uses: actions/checkout@v7
+</span><span class=""> 1136: 
+</span><span class=""> 1137:       - name: Setup PHP ${{ matrix.php-version }}
+</span><span class=""> 1138:         uses: shivammathur/setup-php@v2
+</span><span class=""> 1139:         with:
+</span><span class=""> 1140:           php-version: ${{ matrix.php-version }}
+</span><span class=""> 1141:           extensions: mbstring, xml, ctype, json
+</span><span class=""> 1142:           coverage: xdebug
+</span><span class=""> 1143: 
+</span><span class=""> 1144:       - name: Validate composer.json
+</span><span class=""> 1145:         run: composer validate --strict
+</span><span class=""> 1146: 
+</span><span class=""> 1147:       - name: Cache Composer packages
+</span><span class=""> 1148:         uses: actions/cache@v6
+</span><span class=""> 1149:         with:
+</span><span class=""> 1150:           path: vendor
+</span><span class=""> 1151:           key: ${{ runner.os }}-php-${{ hashFiles(&#39;**/composer.lock&#39;) }}
+</span><span class=""> 1152:           restore-keys: |
+</span><span class=""> 1153:             ${{ runner.os }}-php-
+</span><span class=""> 1154: 
+</span><span class=""> 1155:       - name: Install dependencies
+</span><span class=""> 1156:         run: composer install --prefer-dist --no-progress
+</span><span class=""> 1157: 
+</span><span class=""> 1158:       - name: Run PHPUnit tests
+</span><span class=""> 1159:         run: vendor/bin/phpunit --coverage-text
+</span><span class=""> 1160: 
+</span><span class=""> 1161:       - name: Run PHP CodeSniffer
+</span><span class=""> 1162:         run: vendor/bin/phpcs --standard=PSR12 src tests
+</span><span class=""> 1163:         continue-on-error: true
+</span><span class=""> 1164: YAML
+</span><span class=""> 1165: }
 </span><span class=""> 1166: 
-</span><span class=""> 1167: =over 4
+</span><span class=""> 1167: =head1 LIMITATIONS
 </span><span class=""> 1168: 
-</span><span class=""> 1169: =item * Workflows are text templates, not data
+</span><span class=""> 1169: =over 4
 </span><span class=""> 1170: 
-</span><span class=""> 1171: Every generator except C&lt;perl&gt; is a heredoc, and C&lt;--versions&gt; works by
-</span><span class=""> 1172: regex-rewriting that text.  It is tied to the exact layout of each template
-</span><span class=""> 1173: (indentation, the C&lt;ubuntu-latest&gt; job line, the pinned Go and Rust lines)
-</span><span class=""> 1174: and a template edit can silently stop it matching.  Building each workflow as
-</span><span class=""> 1175: a Perl data structure and serialising it with L&lt;YAML::XS&gt; would remove the
-</span><span class=""> 1176: whole class of problem; that is a rewrite of every generator, so it is not
-</span><span class=""> 1177: done here.  The tests in F&lt;t/versions_option.t&gt; parse the output as YAML to
-</span><span class=""> 1178: catch a broken rewrite.
-</span><span class=""> 1179: 
-</span><span class=""> 1180: =item * Default versions are fixed in the templates
+</span><span class=""> 1171: =item * Workflows are text templates, not data
+</span><span class=""> 1172: 
+</span><span class=""> 1173: Every generator except C&lt;perl&gt; is a heredoc, and C&lt;--versions&gt; works by
+</span><span class=""> 1174: regex-rewriting that text.  It is tied to the exact layout of each template
+</span><span class=""> 1175: (indentation, the C&lt;ubuntu-latest&gt; job line, the pinned Go and Rust lines)
+</span><span class=""> 1176: and a template edit can silently stop it matching.  Building each workflow as
+</span><span class=""> 1177: a Perl data structure and serialising it with L&lt;YAML::XS&gt; would remove the
+</span><span class=""> 1178: whole class of problem; that is a rewrite of every generator, so it is not
+</span><span class=""> 1179: done here.  The tests in F&lt;t/versions_option.t&gt; parse the output as YAML to
+</span><span class=""> 1180: catch a broken rewrite.
 </span><span class=""> 1181: 
-</span><span class=""> 1182: The defaults are not validated against what the setup actions support today,
-</span><span class=""> 1183: and some are end of life (node 18, Python 3.9, ruby 3.1).  They are kept so
-</span><span class=""> 1184: existing output does not change.
-</span><span class=""> 1185: 
-</span><span class=""> 1186: =item * One version list per run
+</span><span class=""> 1182: =item * Default versions are fixed in the templates
+</span><span class=""> 1183: 
+</span><span class=""> 1184: The defaults are not validated against what the setup actions support today,
+</span><span class=""> 1185: and some are end of life (node 18, Python 3.9, ruby 3.1).  They are kept so
+</span><span class=""> 1186: existing output does not change.
 </span><span class=""> 1187: 
-</span><span class=""> 1188: C&lt;--versions&gt; applies to the single generated type.  There is no way to give
-</span><span class=""> 1189: different lists to different jobs in one workflow.
-</span><span class=""> 1190: 
-</span><span class=""> 1191: =item * Messages are sprintf formats only
+</span><span class=""> 1188: =item * One version list per run
+</span><span class=""> 1189: 
+</span><span class=""> 1190: C&lt;--versions&gt; applies to the single generated type.  There is no way to give
+</span><span class=""> 1191: different lists to different jobs in one workflow.
 </span><span class=""> 1192: 
-</span><span class=""> 1193: C&lt;%MESSAGES&gt; can be reworded or translated by replacing its values, but there
-</span><span class=""> 1194: is no plural or grammatical-gender handling, and the table is a package
-</span><span class=""> 1195: global rather than per-object configuration.  The messages here take only
-</span><span class=""> 1196: strings, so none is needed yet.
-</span><span class=""> 1197: 
-</span><span class=""> 1198: =item * Version tokens are checked for safety, not meaning
+</span><span class=""> 1193: =item * Messages are sprintf formats only
+</span><span class=""> 1194: 
+</span><span class=""> 1195: C&lt;%MESSAGES&gt; can be reworded or translated by replacing its values, but there
+</span><span class=""> 1196: is no plural or grammatical-gender handling, and the table is a package
+</span><span class=""> 1197: global rather than per-object configuration.  The messages here take only
+</span><span class=""> 1198: strings, so none is needed yet.
 </span><span class=""> 1199: 
-</span><span class=""> 1200: C&lt;9.9.9&gt; is accepted for any language.  Whether the setup action can install
-</span><span class=""> 1201: it is only discovered when the workflow runs.
-</span><span class=""> 1202: 
-</span><span class=""> 1203: =item * Perl ignores project detection when versions are given
+</span><span class=""> 1200: =item * Version tokens are checked for safety, not meaning
+</span><span class=""> 1201: 
+</span><span class=""> 1202: C&lt;9.9.9&gt; is accepted for any language.  Whether the setup action can install
+</span><span class=""> 1203: it is only discovered when the workflow runs.
 </span><span class=""> 1204: 
-</span><span class=""> 1205: C&lt;generate_workflow(&#39;perl&#39;, { versions =&gt; ... })&gt; uses exactly the list given;
-</span><span class=""> 1206: the minimum Perl detected from F&lt;cpanfile&gt; or F&lt;Makefile.PL&gt; is not applied.
-</span><span class=""> 1207: 
-</span><span class=""> 1208: =back
+</span><span class=""> 1205: =item * Perl ignores project detection when versions are given
+</span><span class=""> 1206: 
+</span><span class=""> 1207: C&lt;generate_workflow(&#39;perl&#39;, { versions =&gt; ... })&gt; uses exactly the list given;
+</span><span class=""> 1208: the minimum Perl detected from F&lt;cpanfile&gt; or F&lt;Makefile.PL&gt; is not applied.
 </span><span class=""> 1209: 
-</span><span class=""> 1210: =head1 AUTHOR
+</span><span class=""> 1210: =back
 </span><span class=""> 1211: 
-</span><span class=""> 1212: Nigel Horne E&lt;lt&gt;njh@nigelhorne.comE&lt;gt&gt;
+</span><span class=""> 1212: =head1 AUTHOR
 </span><span class=""> 1213: 
-</span><span class=""> 1214: L&lt;https://github.com/nigelhorne&gt;
+</span><span class=""> 1214: Nigel Horne E&lt;lt&gt;njh@nigelhorne.comE&lt;gt&gt;
 </span><span class=""> 1215: 
-</span><span class=""> 1216: =head1 COPYRIGHT AND LICENSE
+</span><span class=""> 1216: L&lt;https://github.com/nigelhorne&gt;
 </span><span class=""> 1217: 
-</span><span class=""> 1218: Copyright 2025-2026 Nigel Horne.
+</span><span class=""> 1218: =head1 COPYRIGHT AND LICENSE
 </span><span class=""> 1219: 
-</span><span class=""> 1220: Usage is subject to the GPL2 licence terms.
-</span><span class=""> 1221: If you use it,
-</span><span class=""> 1222: please let me know.
-</span><span class=""> 1223: 
-</span><span class=""> 1224: =cut
+</span><span class=""> 1220: Copyright 2025-2026 Nigel Horne.
+</span><span class=""> 1221: 
+</span><span class=""> 1222: Usage is subject to the GPL2 licence terms.
+</span><span class=""> 1223: If you use it,
+</span><span class=""> 1224: please let me know.
 </span><span class=""> 1225: 
-</span><span class=""> 1226: 1;
+</span><span class=""> 1226: =cut
+</span><span class=""> 1227: 
+</span><span class=""> 1228: 1;
 </span></pre>
 
 <script>

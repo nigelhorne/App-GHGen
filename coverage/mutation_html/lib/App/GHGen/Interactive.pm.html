@@ -290,11 +290,11 @@ a.intra-dot:hover { color: #7700bb; }
 <body>
 <button class="toggle" onclick="toggleTheme()">🌙 Toggle Theme</button>
 <h1>lib/App/GHGen/Interactive.pm</h1>
-<div class="nav"><a href="Generator.pm.html">⬅ Previous</a> <a href="../../../../index.html">Index</a>
+<div class="nav"><a href="Fixer.pm.html">⬅ Previous</a> <a href="../../../../index.html">Index</a>
  <a href="Reporter.pm.html">Next ➡</a></div><div class='summary'>
 <strong>Structural Coverage (Approximate)</strong><p>
 TER1 (Statement): 100.00%<br>
-TER2 (Branch): 96.67%<br>
+TER2 (Branch): 100.00%<br>
 TER3 (LCSAJ): 100.0% (5/5)<br>
 Approximate LCSAJ segments: 31<br>
 </div>
@@ -344,770 +344,787 @@ Approximate LCSAJ segments: 31<br>
 </span><span class="">    3: use v5.36;
 </span><span class="">    4: use strict;
 </span><span class="">    5: use warnings;
-</span><span class="">    6: use Term::ANSIColor qw(colored);
-</span><span class="">    7: 
-</span><span class="">    8: use Exporter &#39;import&#39;;
-</span><span class="">    9: our @EXPORT_OK = qw(
-</span><span class="">   10: 	prompt_yes_no
-</span><span class="">   11: 	prompt_choice
-</span><span class="">   12: 	prompt_multiselect
-</span><span class="">   13: 	prompt_text
-</span><span class="">   14: 	customize_workflow
-</span><span class="">   15: );
-</span><span class="">   16: 
-</span><span class="">   17: our $VERSION = &#39;0.16&#39;;
-</span><span class="">   18: 
-</span><span class="">   19: =encoding utf-8
-</span><span class="">   20: 
-</span><span class="">   21: =head1 NAME
-</span><span class="">   22: 
-</span><span class="">   23: App::GHGen::Interactive - Interactive workflow customization
-</span><span class="">   24: 
-</span><span class="">   25: =head1 SYNOPSIS
-</span><span class="">   26: 
-</span><span class="">   27:     use App::GHGen::Interactive qw(customize_workflow);
-</span><span class="">   28: 
-</span><span class="">   29:     my $config = customize_workflow(&#39;perl&#39;);
-</span><span class="">   30:     # Returns hash of user choices
-</span><span class="">   31: 
-</span><span class="">   32: =head1 FUNCTIONS
-</span><span class="">   33: 
-</span><span class="">   34: =head2 prompt_yes_no($question, $default)
-</span><span class="">   35: 
-</span><span class="">   36: Prompt the user for a yes/no answer and return a boolean.
-</span><span class="">   37: 
-</span><span class="">   38: =head3 Purpose
-</span><span class="">   39: 
-</span><span class="">   40: Print C&lt;$question&gt; followed by a bracket hint (C&lt;[Y/n]&gt; or C&lt;[y/N]&gt;),
-</span><span class="">   41: read one line from STDIN, and return C&lt;1&gt; for yes or C&lt;0&gt; for no.  An
-</span><span class="">   42: empty response uses C&lt;$default&gt;.
-</span><span class="">   43: 
-</span><span class="">   44: =head3 Arguments
-</span><span class="">   45: 
-</span><span class="">   46: =over 4
-</span><span class="">   47: 
-</span><span class="">   48: =item C&lt;$question&gt; (Str, required)
-</span><span class="">   49: 
-</span><span class="">   50: The question text to display.
-</span><span class="">   51: 
-</span><span class="">   52: =item C&lt;$default&gt; (Str, optional, default C&lt;&#39;y&#39;&gt;)
-</span><span class="">   53: 
-</span><span class="">   54: The default answer when the user presses Enter without typing.
-</span><span class="">   55: Must be C&lt;&#39;y&#39;&gt; or C&lt;&#39;n&#39;&gt;.
-</span><span class="">   56: 
-</span><span class="">   57: =back
-</span><span class="">   58: 
-</span><span class="">   59: =head3 Returns
-</span><span class="">   60: 
-</span><span class="">   61: C&lt;1&gt; when the answer is affirmative (C&lt;y&gt; or C&lt;yes&gt;, case-insensitive) or
-</span><span class="">   62: when the empty response maps to a C&lt;&#39;y&#39;&gt; default.
-</span><span class="">   63: 
-</span><span class="">   64: C&lt;0&gt; when the answer is negative (C&lt;n&gt; or C&lt;no&gt;, case-insensitive) or
-</span><span class="">   65: when the empty response maps to an C&lt;&#39;n&#39;&gt; default.
-</span><span class="">   66: 
-</span><span class="">   67: =head3 Side Effects
-</span><span class="">   68: 
-</span><span class="">   69: Reads one line from STDIN; prints to STDOUT.
-</span><span class="">   70: 
-</span><span class="">   71: =head3 Usage Example
-</span><span class="">   72: 
-</span><span class="">   73:     my $ok = prompt_yes_no(&quot;Enable coverage?&quot;, &#39;y&#39;);
-</span><span class="">   74: 
-</span><span class="">   75: =head3 API SPECIFICATION
-</span><span class="">   76: 
-</span><span class="">   77: =head4 Input
-</span><span class="">   78: 
-</span><span class="">   79:     {
-</span><span class="">   80:         question =&gt; { type =&gt; &#39;scalar&#39;, required =&gt; 1 },
-</span><span class="">   81:         default  =&gt; { type =&gt; &#39;scalar&#39;, default  =&gt; &#39;y&#39; },
-</span><span class="">   82:     }
-</span><span class="">   83: 
-</span><span class="">   84: =head4 Output
-</span><span class="">   85: 
-</span><span class="">   86:     { type =&gt; &#39;scalar&#39; }   # 1 or 0
-</span><span class="">   87: 
-</span><span class="">   88: =head3 FORMAL SPECIFICATION
-</span><span class="">   89: 
-</span><span class="">   90:     prompt_yes_no : &acirc;&#132;&curren;* &Atilde;&#151; {&#39;y&#39;,&#39;n&#39;} &acirc;&#134;&#146; &eth;&#157;&#148;&sup1;
-</span><span class="">   91: 
-</span><span class="">   92:     answer &acirc;&#137;&#148; chomp(readline(STDIN))
-</span><span class="">   93:     result &acirc;&#137;&#148;
-</span><span class="">   94:         answer =~ /^y(?:es)?$/i &acirc;&#134;&#146; 1
-</span><span class="">   95:         answer =~ /^n(?:o)?$/i  &acirc;&#134;&#146; 0
-</span><span class="">   96:         answer = &quot;&quot;           &acirc;&#134;&#146; default = &#39;y&#39; &acirc;&#134;&#146; 1  |  default = &#39;n&#39; &acirc;&#134;&#146; 0
-</span><span class="">   97: 
-</span><span class="">   98: =cut
-</span><span class="">   99: 
-</span><span class="">  100: sub prompt_yes_no($question, $default = &#39;y&#39;) {
-</span><span class="">  101: 	my $prompt = $default eq &#39;y&#39; ? &#39;[Y/n]&#39; : &#39;[y/N]&#39;;
-</span><span class="">  102: 	print &quot;$question $prompt: &quot;;
-</span><span class="">  103: 	chomp(my $answer = &lt;STDIN&gt;);
-</span><span class="">  104: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  105: 	return 1 if $answer =~ /^y(?:es)?$/i;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  106: 	return 0 if $answer =~ /^n(?:o)?$/i;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  107: 	return $default eq &#39;y&#39; ? 1 : 0;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  108: }
-</span><span class="">  109: 
-</span><span class="">  110: =head2 prompt_choice($question, $choices, $default)
-</span><span class="">  111: 
-</span><span class="">  112: Prompt the user to select one item from a numbered list.
-</span><span class="">  113: 
-</span><span class="">  114: =head3 Purpose
-</span><span class="">  115: 
-</span><span class="">  116: Display C&lt;$question&gt; followed by a numbered list of C&lt;$choices&gt;, read one
-</span><span class="">  117: line from STDIN, and return the zero-based index of the selected item.
-</span><span class="">  118: 
-</span><span class="">  119: =head3 Arguments
-</span><span class="">  120: 
-</span><span class="">  121: =over 4
-</span><span class="">  122: 
-</span><span class="">  123: =item C&lt;$question&gt; (Str, required)
-</span><span class="">  124: 
-</span><span class="">  125: The selection prompt text.
-</span><span class="">  126: 
-</span><span class="">  127: =item C&lt;$choices&gt; (ArrayRef[Str], required)
-</span><span class="">  128: 
-</span><span class="">  129: The available options, displayed numbered from 1.
-</span><span class="">  130: 
-</span><span class="">  131: =item C&lt;$default&gt; (Int, optional, default C&lt;0&gt;)
-</span><span class="">  132: 
-</span><span class="">  133: Zero-based index of the pre-selected option shown in the prompt.
-</span><span class="">  134: 
-</span><span class="">  135: =back
-</span><span class="">  136: 
-</span><span class="">  137: =head3 Returns
-</span><span class="">  138: 
-</span><span class="">  139: A zero-based integer index.  Returns C&lt;$default&gt; when the user presses Enter
-</span><span class="">  140: without input or when the input is out of range (less than 1 or greater than
-</span><span class="">  141: the number of choices).
-</span><span class="">  142: 
-</span><span class="">  143: =head3 Side Effects
-</span><span class="">  144: 
-</span><span class="">  145: Reads one line from STDIN; prints to STDOUT.
-</span><span class="">  146: 
-</span><span class="">  147: =head3 Usage Example
-</span><span class="">  148: 
-</span><span class="">  149:     my $idx = prompt_choice(&quot;Package manager?&quot;, [&#39;npm&#39;,&#39;yarn&#39;,&#39;pnpm&#39;], 0);
-</span><span class="">  150: 
-</span><span class="">  151: =head3 API SPECIFICATION
-</span><span class="">  152: 
-</span><span class="">  153: =head4 Input
-</span><span class="">  154: 
-</span><span class="">  155:     {
-</span><span class="">  156:         question =&gt; { type =&gt; &#39;scalar&#39;,  required =&gt; 1 },
-</span><span class="">  157:         choices  =&gt; { type =&gt; &#39;arrayref&#39;, required =&gt; 1 },
-</span><span class="">  158:         default  =&gt; { type =&gt; &#39;scalar&#39;,  default  =&gt; 0 },
-</span><span class="">  159:     }
-</span><span class="">  160: 
-</span><span class="">  161: =head4 Output
-</span><span class="">  162: 
-</span><span class="">  163:     { type =&gt; &#39;scalar&#39; }   # integer 0 .. |choices|-1
-</span><span class="">  164: 
-</span><span class="">  165: =head3 FORMAL SPECIFICATION
-</span><span class="">  166: 
-</span><span class="">  167:     prompt_choice : &acirc;&#132;&curren;* &Atilde;&#151; seq &acirc;&#132;&curren;* &Atilde;&#151; &acirc;&#132;&#149; &acirc;&#134;&#146; &acirc;&#132;&#149;
-</span><span class="">  168: 
-</span><span class="">  169:     answer &acirc;&#137;&#148; chomp(readline(STDIN))
-</span><span class="">  170:     result &acirc;&#137;&#148;
-</span><span class="">  171:         answer = &quot;&quot;                       &acirc;&#134;&#146; default
-</span><span class="">  172:         answer &acirc;&#136;&#136; &acirc;&#132;&#149; &acirc;&#136;&sect; 1 &acirc;&#137;&curren; answer &acirc;&#137;&curren; |choices| &acirc;&#134;&#146; answer &acirc;&#136;&#146; 1
-</span><span class="">  173:         otherwise                         &acirc;&#134;&#146; default
-</span><span class="">  174: 
-</span><span class="">  175: =cut
-</span><span class="">  176: 
-</span><span class="">  177: sub prompt_choice($question, $choices, $default = 0) {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">178 → 179 → 184</span></span>  178: 	say $question;
-</span><span class="">  179: 	for my $i (0 .. $#$choices) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  180: 		my $marker = $i == $default ? colored([&#39;green&#39;], &#39;&acirc;&#134;&#146;&#39;) : &#39; &#39;;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  181: 		say &quot;  $marker &quot; . ($i + 1) . &quot;. $choices-&gt;[$i]&quot;;
-</span><span class="">  182: 	}
-</span><span class="">  183: 
-</span><span class="">  184: 	print &quot;\nEnter number [&quot; . ($default + 1) . &quot;]: &quot;;
-</span><span class="">  185: 	chomp(my $answer = &lt;STDIN&gt;);
-</span><span class="">  186: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  187: 	return $default if $answer eq &#39;&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  188: 	return $answer - 1 if $answer =~ /^\d+$/ &amp;&amp; $answer &gt;= 1 &amp;&amp; $answer &lt;= @$choices;
-</span><p> <b> Mutants (Total: 8, Killed: 8, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  189: 	return $default;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  190: }
-</span><span class="">  191: 
-</span><span class="">  192: =head2 prompt_multiselect($question, $options, $defaults)
-</span><span class="">  193: 
-</span><span class="">  194: Prompt the user to select zero or more items from a numbered list.
-</span><span class="">  195: 
-</span><span class="">  196: =head3 Purpose
-</span><span class="">  197: 
-</span><span class="">  198: Display C&lt;$question&gt; and a numbered list of C&lt;$options&gt;, accept
-</span><span class="">  199: comma-separated numbers or the keyword C&lt;all&gt;, and return an array reference
-</span><span class="">  200: of the selected option strings.
-</span><span class="">  201: 
-</span><span class="">  202: =head3 Arguments
-</span><span class="">  203: 
-</span><span class="">  204: =over 4
-</span><span class="">  205: 
-</span><span class="">  206: =item C&lt;$question&gt; (Str, required)
-</span><span class="">  207: 
-</span><span class="">  208: The multi-select prompt text.
-</span><span class="">  209: 
-</span><span class="">  210: =item C&lt;$options&gt; (ArrayRef[Str], required)
-</span><span class="">  211: 
-</span><span class="">  212: All available options, displayed numbered from 1.
-</span><span class="">  213: 
-</span><span class="">  214: =item C&lt;$defaults&gt; (ArrayRef[Str], optional, default C&lt;[]&gt;)
-</span><span class="">  215: 
-</span><span class="">  216: The pre-selected options (by value, not index).
-</span><span class="">  217: 
-</span><span class="">  218: =back
-</span><span class="">  219: 
-</span><span class="">  220: =head3 Returns
-</span><span class="">  221: 
-</span><span class="">  222: An array reference of selected option strings.  Possible values:
-</span><span class="">  223: 
-</span><span class="">  224: =over 4
-</span><span class="">  225: 
-</span><span class="">  226: =item *
-</span><span class="">  227: 
-</span><span class="">  228: The full C&lt;$options&gt; list when the user types C&lt;all&gt;.
-</span><span class="">  229: 
-</span><span class="">  230: =item *
-</span><span class="">  231: 
-</span><span class="">  232: A subset derived from the comma/space-separated numbers the user entered.
-</span><span class="">  233: 
-</span><span class="">  234: =item *
-</span><span class="">  235: 
-</span><span class="">  236: C&lt;$defaults&gt; when the user presses Enter without typing.
-</span><span class="">  237: 
-</span><span class="">  238: =back
-</span><span class="">  239: 
-</span><span class="">  240: =head3 Side Effects
-</span><span class="">  241: 
-</span><span class="">  242: Reads one line from STDIN; prints to STDOUT.
-</span><span class="">  243: 
-</span><span class="">  244: =head3 Usage Example
-</span><span class="">  245: 
-</span><span class="">  246:     my $sel = prompt_multiselect(&quot;OS?&quot;, [&#39;ubuntu-latest&#39;,&#39;macos-latest&#39;,&#39;windows-latest&#39;], []);
-</span><span class="">  247: 
-</span><span class="">  248: =head3 API SPECIFICATION
-</span><span class="">  249: 
-</span><span class="">  250: =head4 Input
-</span><span class="">  251: 
-</span><span class="">  252:     {
-</span><span class="">  253:         question =&gt; { type =&gt; &#39;scalar&#39;,  required =&gt; 1 },
-</span><span class="">  254:         options  =&gt; { type =&gt; &#39;arrayref&#39;, required =&gt; 1 },
-</span><span class="">  255:         defaults =&gt; { type =&gt; &#39;arrayref&#39;, default  =&gt; [] },
-</span><span class="">  256:     }
-</span><span class="">  257: 
-</span><span class="">  258: =head4 Output
-</span><span class="">  259: 
-</span><span class="">  260:     { type =&gt; &#39;arrayref&#39; }
-</span><span class="">  261: 
-</span><span class="">  262: =head3 FORMAL SPECIFICATION
-</span><span class="">  263: 
-</span><span class="">  264:     prompt_multiselect : &acirc;&#132;&curren;* &Atilde;&#151; seq &acirc;&#132;&curren;* &Atilde;&#151; seq &acirc;&#132;&curren;* &acirc;&#134;&#146; seq &acirc;&#132;&curren;*
-</span><span class="">  265: 
-</span><span class="">  266:     answer &acirc;&#137;&#148; chomp(readline(STDIN))
-</span><span class="">  267:     result &acirc;&#137;&#148;
-</span><span class="">  268:         answer = &quot;&quot;           &acirc;&#134;&#146; defaults
-</span><span class="">  269:         answer =~ /^all$/i   &acirc;&#134;&#146; options
-</span><span class="">  270:         otherwise            &acirc;&#134;&#146; [ options[n&acirc;&#136;&#146;1] &acirc;&#136;&pound; n &acirc;&#136;&#136; split(/[,\s]+/, answer), 1 &acirc;&#137;&curren; n &acirc;&#137;&curren; |options| ]
-</span><span class="">  271:                                    ?? defaults (when result = &acirc;&#136;&#133;)
-</span><span class="">  272: 
-</span><span class="">  273: =cut
-</span><span class="">  274: 
-</span><span class="">  275: sub prompt_multiselect($question, $options, $defaults = []) {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">276 → 281 → 286</span></span>  276: 	say $question;
-</span><span class="">  277: 	say colored([&#39;cyan&#39;], &quot;(Enter numbers separated by commas, or &#39;all&#39;)&quot;);
-</span><span class="">  278: 
-</span><span class="">  279: 	my %is_default = map { $_ =&gt; 1 } @$defaults;
-</span><span class="">  280: 
-</span><span class="">  281: 	for my $i (0 .. $#$options) {
-</span><span class="">  282: 		my $marker = $is_default{$options-&gt;[$i]} ? colored([&#39;green&#39;], &#39;&acirc;&#156;&#147;&#39;) : &#39; &#39;;
-</span><span class="">  283: 		say &quot;  $marker &quot; . ($i + 1) . &quot;. $options-&gt;[$i]&quot;;
-</span><span class="">  284: 	}
-</span><span class="">  285: 
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">286 → 291 → 295</span></span>  286: 	print &quot;\nEnter choices [&quot; . join(&#39;,&#39;, map { $_+1 } 0..$#$defaults) . &quot;]: &quot;;
-</span><span class="">  287: 	chomp(my $answer = &lt;STDIN&gt;);
-</span><span class="">  288: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  289: 	return $defaults if $answer eq &#39;&#39;;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  290: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  291: 	if ($answer =~ /^all$/i) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  292: 		return $options;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  293: 	}
-</span><span class="">  294: 
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">295 → 296 → 302</span></span>  295: 	my @selected;
-</span><span class="">  296: 	for my $num (split /[,\s]+/, $answer) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  297: 		if ($num =~ /^\d+$/ &amp;&amp; $num &gt;= 1 &amp;&amp; $num &lt;= @$options) {
-</span><p> <b> Mutants (Total: 7, Killed: 7, Survived: 0)</b><p><span class="">  298: 			push @selected, $options-&gt;[$num - 1];
-</span><span class="">  299: 		}
-</span><span class="">  300: 	}
-</span><span class="">  301: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  302: 	return @selected ? \@selected : $defaults;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  303: }
-</span><span class="">  304: 
-</span><span class="">  305: =head2 prompt_text($question, $default)
-</span><span class="">  306: 
-</span><span class="">  307: Prompt the user for a free-form text answer.
-</span><span class="">  308: 
-</span><span class="">  309: =head3 Purpose
-</span><span class="">  310: 
-</span><span class="">  311: Display C&lt;$question&gt; optionally followed by C&lt;[$default]&gt;, read one line
-</span><span class="">  312: from STDIN, and return the user&#39;s answer or C&lt;$default&gt; when empty.
-</span><span class="">  313: 
-</span><span class="">  314: =head3 Arguments
-</span><span class="">  315: 
-</span><span class="">  316: =over 4
-</span><span class="">  317: 
-</span><span class="">  318: =item C&lt;$question&gt; (Str, required)
-</span><span class="">  319: 
-</span><span class="">  320: The prompt text.
-</span><span class="">  321: 
-</span><span class="">  322: =item C&lt;$default&gt; (Str, optional, default C&lt;&#39;&#39;&gt;)
-</span><span class="">  323: 
-</span><span class="">  324: Returned as-is when the user presses Enter without typing anything.
-</span><span class="">  325: 
-</span><span class="">  326: =back
-</span><span class="">  327: 
-</span><span class="">  328: =head3 Returns
-</span><span class="">  329: 
-</span><span class="">  330: The trimmed line the user typed, or C&lt;$default&gt; when the input is empty.
-</span><span class="">  331: 
-</span><span class="">  332: =head3 Side Effects
-</span><span class="">  333: 
-</span><span class="">  334: Reads one line from STDIN; prints to STDOUT.
-</span><span class="">  335: 
-</span><span class="">  336: =head3 Usage Example
-</span><span class="">  337: 
-</span><span class="">  338:     my $name = prompt_text(&quot;Project name&quot;, &#39;my-project&#39;);
-</span><span class="">  339: 
-</span><span class="">  340: =head3 API SPECIFICATION
-</span><span class="">  341: 
-</span><span class="">  342: =head4 Input
-</span><span class="">  343: 
-</span><span class="">  344:     {
-</span><span class="">  345:         question =&gt; { type =&gt; &#39;scalar&#39;, required =&gt; 1 },
-</span><span class="">  346:         default  =&gt; { type =&gt; &#39;scalar&#39;, default  =&gt; &#39;&#39; },
-</span><span class="">  347:     }
-</span><span class="">  348: 
-</span><span class="">  349: =head4 Output
-</span><span class="">  350: 
-</span><span class="">  351:     { type =&gt; &#39;scalar&#39; }
-</span><span class="">  352: 
-</span><span class="">  353: =head3 FORMAL SPECIFICATION
-</span><span class="">  354: 
-</span><span class="">  355:     prompt_text : &acirc;&#132;&curren;* &Atilde;&#151; &acirc;&#132;&curren;* &acirc;&#134;&#146; &acirc;&#132;&curren;*
-</span><span class="">  356: 
-</span><span class="">  357:     answer &acirc;&#137;&#148; chomp(readline(STDIN))
-</span><span class="">  358:     result &acirc;&#137;&#148; answer = &quot;&quot; &acirc;&#134;&#146; default  |  otherwise &acirc;&#134;&#146; answer
-</span><span class="">  359: 
-</span><span class="">  360: =cut
-</span><span class="">  361: 
-</span><span class="">  362: sub prompt_text($question, $default = &#39;&#39;) {
-</span><span class="">  363: 	my $prompt = $default ? &quot;[$default]&quot; : &#39;&#39;;
-</span><span class="">  364: 	print &quot;$question $prompt: &quot;;
-</span><span class="">  365: 	chomp(my $answer = &lt;STDIN&gt;);
-</span><span class="">  366: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  367: 	return $answer eq &#39;&#39; ? $default : $answer;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  368: }
-</span><span class="">  369: 
-</span><span class="">  370: =head2 customize_workflow($type)
-</span><span class="">  371: 
-</span><span class="">  372: Drive an interactive customization session for the given workflow type.
-</span><span class="">  373: 
-</span><span class="">  374: =head3 Purpose
-</span><span class="">  375: 
-</span><span class="">  376: Display a series of prompts relevant to C&lt;$type&gt; and collect user preferences.
-</span><span class="">  377: Dispatches to a private C&lt;_customize_*&gt; helper; returns an empty hash when
-</span><span class="">  378: the type is not supported.
-</span><span class="">  379: 
-</span><span class="">  380: =head3 Arguments
-</span><span class="">  381: 
-</span><span class="">  382: =over 4
-</span><span class="">  383: 
-</span><span class="">  384: =item C&lt;$type&gt; (Str, required)
-</span><span class="">  385: 
-</span><span class="">  386: The workflow type to customise.  Supported: C&lt;perl&gt;, C&lt;node&gt;, C&lt;python&gt;,
-</span><span class="">  387: C&lt;rust&gt;, C&lt;go&gt;, C&lt;ruby&gt;, C&lt;docker&gt;, C&lt;static&gt;.
-</span><span class="">  388: 
-</span><span class="">  389: =back
-</span><span class="">  390: 
-</span><span class="">  391: =head3 Returns
-</span><span class="">  392: 
-</span><span class="">  393: A hash reference of configuration key/value pairs collected from the user.
-</span><span class="">  394: Returns an empty hash reference (C&lt;{}&gt;) when C&lt;$type&gt; is not recognised.
-</span><span class="">  395: 
-</span><span class="">  396: =head3 Side Effects
-</span><span class="">  397: 
-</span><span class="">  398: Reads multiple lines from STDIN; prints to STDOUT.
-</span><span class="">  399: 
-</span><span class="">  400: =head3 Usage Example
-</span><span class="">  401: 
-</span><span class="">  402:     my $config = customize_workflow(&#39;perl&#39;);
-</span><span class="">  403:     # $config-&gt;{enable_critic}, $config-&gt;{perl_versions}, etc.
-</span><span class="">  404: 
-</span><span class="">  405: =head3 API SPECIFICATION
-</span><span class="">  406: 
-</span><span class="">  407: =head4 Input
-</span><span class="">  408: 
-</span><span class="">  409:     { type =&gt; { type =&gt; &#39;scalar&#39;, required =&gt; 1 } }
-</span><span class="">  410: 
-</span><span class="">  411: =head4 Output
-</span><span class="">  412: 
-</span><span class="">  413:     { type =&gt; &#39;hashref&#39; }   # empty or populated with type-specific keys
-</span><span class="">  414: 
-</span><span class="">  415: =head3 FORMAL SPECIFICATION
-</span><span class="">  416: 
-</span><span class="">  417:     SupportedCustomTypes &acirc;&#137;&#148; { perl, node, python, rust, go, ruby, docker, static }
-</span><span class="">  418: 
-</span><span class="">  419:     customize_workflow : &acirc;&#132;&curren;* &acirc;&#134;&#146; Config
-</span><span class="">  420: 
-</span><span class="">  421:     t &acirc;&#136;&#136; SupportedCustomTypes &acirc;&#134;&#146; _customize_t()
-</span><span class="">  422:     t &acirc;&#136;&#137; SupportedCustomTypes &acirc;&#134;&#146; {}
-</span><span class="">  423: 
-</span><span class="">  424: =cut
-</span><span class="">  425: 
-</span><span class="">  426: sub customize_workflow($type) {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">427 → 442 → 446</span></span>  427: 	say &#39;&#39;;
-</span><span class="">  428: 	say colored([&#39;bold cyan&#39;], &quot;=== Workflow Customization: &quot; . uc($type) . &quot; ===&quot;);
-</span><span class="">  429: 	say &#39;&#39;;
-</span><span class="">  430: 
-</span><span class="">  431: 	my %dispatch = (
-</span><span class="">  432: 		perl   =&gt; \&amp;_customize_perl,
-</span><span class="">  433: 		node   =&gt; \&amp;_customize_node,
-</span><span class="">  434: 		python =&gt; \&amp;_customize_python,
-</span><span class="">  435: 		rust   =&gt; \&amp;_customize_rust,
-</span><span class="">  436: 		go     =&gt; \&amp;_customize_go,
-</span><span class="">  437: 		ruby   =&gt; \&amp;_customize_ruby,
-</span><span class="">  438: 		docker =&gt; \&amp;_customize_docker,
-</span><span class="">  439: 		static =&gt; \&amp;_customize_static,
-</span><span class="">  440: 	);
-</span><span class="">  441: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  442: 	if (exists $dispatch{$type}) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  443: 		return $dispatch{$type}-&gt;();
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  444: 	}
-</span><span class="">  445: 
-</span><span class="">  446: 	return {};
-</span><span class="">  447: }
-</span><span class="">  448: 
-</span><span class="">  449: sub _customize_perl() {
-</span><span class="">  450: 	my %config;
-</span><span class="">  451: 
-</span><span class="">  452: 	# Perl versions
-</span><span class="">  453: 	say colored([&#39;bold&#39;], &quot;Perl Versions to Test:&quot;);
-</span><span class="">  454: 	my @all_versions = qw(5.40 5.38 5.36 5.34 5.32 5.30 5.28 5.26 5.24 5.22);
-</span><span class="">  455: 	my @default_versions = qw(5.40 5.38 5.36);
-</span><span class="">  456: 
-</span><span class="">  457: 	$config{perl_versions} = prompt_multiselect(
-</span><span class="">  458: 		&quot;Which Perl versions?&quot;,
-</span><span class="">  459: 		\@all_versions,
-</span><span class="">  460: 		\@default_versions
-</span><span class="">  461: 	);
-</span><span class="">  462: 	say &#39;&#39;;
-</span><span class="">  463: 
-</span><span class="">  464: 	# Operating systems
-</span><span class="">  465: 	say colored([&#39;bold&#39;], &quot;Operating Systems:&quot;);
-</span><span class="">  466: 	my @all_os = (&#39;ubuntu-latest&#39;, &#39;macos-latest&#39;, &#39;windows-latest&#39;);
-</span><span class="">  467: 	my @default_os = @all_os;
-</span><span class="">  468: 
-</span><span class="">  469: 	$config{os} = prompt_multiselect(
-</span><span class="">  470: 		&quot;Which operating systems?&quot;,
-</span><span class="">  471: 		\@all_os,
-</span><span class="">  472: 		\@default_os
-</span><span class="">  473: 	);
-</span><span class="">  474: 	say &#39;&#39;;
-</span><span class="">  475: 
-</span><span class="">  476: 	# Code quality
-</span><span class="">  477: 	say colored([&#39;bold&#39;], &quot;Code Quality Tools:&quot;);
-</span><span class="">  478: 	$config{enable_linter} = prompt_yes_no(
-</span><span class="">  479: 		&quot;Enable syntax linting (perl -c on all matrix cells)?&quot;,
-</span><span class="">  480: 		&#39;y&#39;
-</span><span class="">  481: 	);
-</span><span class="">  482: 	say &#39;&#39;;
-</span><span class="">  483: 
-</span><span class="">  484: 	$config{enable_linter_unused} = prompt_yes_no(
-</span><span class="">  485: 		&quot;Enable unused-variable check (warnings::unused, latest+ubuntu only)?&quot;,
-</span><span class="">  486: 		&#39;n&#39;
-</span><span class="">  487: 	);
-</span><span class="">  488: 	say &#39;&#39;;
-</span><span class="">  489: 
-</span><span class="">  490: 	$config{enable_critic} = prompt_yes_no(
-</span><span class="">  491: 		&quot;Enable Perl::Critic?&quot;,
-</span><span class="">  492: 		&#39;y&#39;
-</span><span class="">  493: 	);
-</span><span class="">  494: 	say &#39;&#39;;
-</span><span class="">  495: 
-</span><span class="">  496: 	# Coverage
-</span><span class="">  497: 	$config{enable_coverage} = prompt_yes_no(
-</span><span class="">  498: 		&quot;Enable test coverage (Devel::Cover)?&quot;,
-</span><span class="">  499: 		&#39;y&#39;
-</span><span class="">  500: 	);
-</span><span class="">  501: 	say &#39;&#39;;
-</span><span class="">  502: 
-</span><span class="">  503: 	# Branches
-</span><span class="">  504: 	say colored([&#39;bold&#39;], &quot;Branch Configuration:&quot;);
-</span><span class="">  505: 	my $branches = prompt_text(
-</span><span class="">  506: 		&quot;Branches to run on (comma-separated)&quot;,
-</span><span class="">  507: 		&#39;main,master&#39;
-</span><span class="">  508: 	);
-</span><span class="">  509: 	$config{branches} = [split /,\s*/, $branches];
-</span><span class="">  510: 	say &#39;&#39;;
-</span><span class="">  511: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  512: 	return \%config;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  513: }
-</span><span class="">  514: 
-</span><span class="">  515: sub _customize_node() {
-</span><span class="">  516: 	my %config;
-</span><span class="">  517: 
-</span><span class="">  518: 	# Node versions
-</span><span class="">  519: 	say colored([&#39;bold&#39;], &quot;Node.js Versions to Test:&quot;);
-</span><span class="">  520: 	my @all_versions = qw(18.x 20.x 22.x 23.x);
-</span><span class="">  521: 	my @default_versions = qw(20.x 22.x);
-</span><span class="">  522: 
-</span><span class="">  523: 	$config{node_versions} = prompt_multiselect(
-</span><span class="">  524: 		&quot;Which Node.js versions?&quot;,
-</span><span class="">  525: 		\@all_versions,
-</span><span class="">  526: 		\@default_versions
-</span><span class="">  527: 	);
-</span><span class="">  528: 	say &#39;&#39;;
-</span><span class="">  529: 
-</span><span class="">  530: 	# Package manager
-</span><span class="">  531: 	say colored([&#39;bold&#39;], &quot;Package Manager:&quot;);
-</span><span class="">  532: 	my $pm_choice = prompt_choice(
-</span><span class="">  533: 		&quot;Which package manager?&quot;,
-</span><span class="">  534: 		[&#39;npm&#39;, &#39;yarn&#39;, &#39;pnpm&#39;],
-</span><span class="">  535: 		0
-</span><span class="">  536: 	);
-</span><span class="">  537: 	$config{package_manager} = [&#39;npm&#39;, &#39;yarn&#39;, &#39;pnpm&#39;]-&gt;[$pm_choice];
-</span><span class="">  538: 	say &#39;&#39;;
-</span><span class="">  539: 
-</span><span class="">  540: 	# Linting
-</span><span class="">  541: 	$config{enable_lint} = prompt_yes_no(
-</span><span class="">  542: 		&quot;Enable linting?&quot;,
-</span><span class="">  543: 		&#39;y&#39;
-</span><span class="">  544: 	);
-</span><span class="">  545: 	say &#39;&#39;;
-</span><span class="">  546: 
-</span><span class="">  547: 	# Build step
-</span><span class="">  548: 	$config{enable_build} = prompt_yes_no(
-</span><span class="">  549: 		&quot;Enable build step?&quot;,
-</span><span class="">  550: 		&#39;y&#39;
-</span><span class="">  551: 	);
-</span><span class="">  552: 	say &#39;&#39;;
-</span><span class="">  553: 
-</span><span class="">  554: 	# Branches
-</span><span class="">  555: 	my $branches = prompt_text(
-</span><span class="">  556: 		&quot;Branches to run on (comma-separated)&quot;,
-</span><span class="">  557: 		&#39;main,develop&#39;
-</span><span class="">  558: 	);
-</span><span class="">  559: 	$config{branches} = [split /,\s*/, $branches];
-</span><span class="">  560: 	say &#39;&#39;;
-</span><span class="">  561: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  562: 	return \%config;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  563: }
-</span><span class="">  564: 
-</span><span class="">  565: sub _customize_python() {
-</span><span class="">  566: 	my %config;
-</span><span class="">  567: 
-</span><span class="">  568: 	# Python versions
-</span><span class="">  569: 	say colored([&#39;bold&#39;], &quot;Python Versions to Test:&quot;);
-</span><span class="">  570: 	my @all_versions = qw(3.9 3.10 3.11 3.12 3.13);
-</span><span class="">  571: 	my @default_versions = qw(3.11 3.12);
-</span><span class="">  572: 
-</span><span class="">  573: 	$config{python_versions} = prompt_multiselect(
-</span><span class="">  574: 		&quot;Which Python versions?&quot;,
-</span><span class="">  575: 		\@all_versions,
-</span><span class="">  576: 		\@default_versions
-</span><span class="">  577: 	);
-</span><span class="">  578: 	say &#39;&#39;;
-</span><span class="">  579: 
-</span><span class="">  580: 	# Linting
-</span><span class="">  581: 	say colored([&#39;bold&#39;], &quot;Code Quality:&quot;);
-</span><span class="">  582: 	$config{enable_flake8} = prompt_yes_no(
-</span><span class="">  583: 		&quot;Enable flake8 linting?&quot;,
-</span><span class="">  584: 		&#39;y&#39;
-</span><span class="">  585: 	);
-</span><span class="">  586: 	say &#39;&#39;;
-</span><span class="">  587: 
-</span><span class="">  588: 	$config{enable_black} = prompt_yes_no(
-</span><span class="">  589: 		&quot;Enable black formatter check?&quot;,
-</span><span class="">  590: 		&#39;n&#39;
-</span><span class="">  591: 	);
-</span><span class="">  592: 	say &#39;&#39;;
-</span><span class="">  593: 
-</span><span class="">  594: 	# Coverage
-</span><span class="">  595: 	$config{enable_coverage} = prompt_yes_no(
-</span><span class="">  596: 		&quot;Enable test coverage?&quot;,
-</span><span class="">  597: 		&#39;y&#39;
-</span><span class="">  598: 	);
-</span><span class="">  599: 	say &#39;&#39;;
-</span><span class="">  600: 
-</span><span class="">  601: 	# Branches
-</span><span class="">  602: 	my $branches = prompt_text(
-</span><span class="">  603: 		&quot;Branches to run on (comma-separated)&quot;,
-</span><span class="">  604: 		&#39;main,develop&#39;
-</span><span class="">  605: 	);
-</span><span class="">  606: 	$config{branches} = [split /,\s*/, $branches];
-</span><span class="">  607: 	say &#39;&#39;;
-</span><span class="">  608: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  609: 	return \%config;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  610: }
-</span><span class="">  611: 
-</span><span class="">  612: sub _customize_rust() {
-</span><span class="">  613: 	my %config;
-</span><span class="">  614: 
-</span><span class="">  615: 	say colored([&#39;bold&#39;], &quot;Rust Workflow Options:&quot;);
-</span><span class="">  616: 
-</span><span class="">  617: 	$config{enable_fmt} = prompt_yes_no(
-</span><span class="">  618: 		&quot;Enable formatting check (cargo fmt)?&quot;,
-</span><span class="">  619: 		&#39;y&#39;
-</span><span class="">  620: 	);
-</span><span class="">  621: 	say &#39;&#39;;
-</span><span class="">  622: 
-</span><span class="">  623: 	$config{enable_clippy} = prompt_yes_no(
-</span><span class="">  624: 		&quot;Enable clippy linting?&quot;,
-</span><span class="">  625: 		&#39;y&#39;
-</span><span class="">  626: 	);
-</span><span class="">  627: 	say &#39;&#39;;
-</span><span class="">  628: 
-</span><span class="">  629: 	$config{enable_release} = prompt_yes_no(
-</span><span class="">  630: 		&quot;Build release binary?&quot;,
-</span><span class="">  631: 		&#39;y&#39;
-</span><span class="">  632: 	);
-</span><span class="">  633: 	say &#39;&#39;;
-</span><span class="">  634: 
-</span><span class="">  635: 	my $branches = prompt_text(
-</span><span class="">  636: 		&quot;Branches to run on (comma-separated)&quot;,
-</span><span class="">  637: 		&#39;main&#39;
-</span><span class="">  638: 	);
-</span><span class="">  639: 	$config{branches} = [split /,\s*/, $branches];
-</span><span class="">  640: 	say &#39;&#39;;
-</span><span class="">  641: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  642: 	return \%config;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  643: }
-</span><span class="">  644: 
-</span><span class="">  645: sub _customize_go() {
-</span><span class="">  646: 	my %config;
-</span><span class="">  647: 
-</span><span class="">  648: 	say colored([&#39;bold&#39;], &quot;Go Workflow Options:&quot;);
-</span><span class="">  649: 
-</span><span class="">  650: 	my $go_version = prompt_text(
-</span><span class="">  651: 		&quot;Go version&quot;,
-</span><span class="">  652: 		&#39;1.22&#39;
-</span><span class="">  653: 	);
-</span><span class="">  654: 	$config{go_version} = $go_version;
-</span><span class="">  655: 	say &#39;&#39;;
-</span><span class="">  656: 
-</span><span class="">  657: 	$config{enable_vet} = prompt_yes_no(
-</span><span class="">  658: 		&quot;Enable go vet?&quot;,
-</span><span class="">  659: 		&#39;y&#39;
-</span><span class="">  660: 	);
-</span><span class="">  661: 	say &#39;&#39;;
-</span><span class="">  662: 
-</span><span class="">  663: 	$config{enable_race} = prompt_yes_no(
-</span><span class="">  664: 		&quot;Enable race detector?&quot;,
-</span><span class="">  665: 		&#39;y&#39;
-</span><span class="">  666: 	);
-</span><span class="">  667: 	say &#39;&#39;;
-</span><span class="">  668: 
-</span><span class="">  669: 	$config{enable_coverage} = prompt_yes_no(
-</span><span class="">  670: 		&quot;Enable test coverage?&quot;,
-</span><span class="">  671: 		&#39;y&#39;
-</span><span class="">  672: 	);
-</span><span class="">  673: 	say &#39;&#39;;
-</span><span class="">  674: 
-</span><span class="">  675: 	my $branches = prompt_text(
-</span><span class="">  676: 		&quot;Branches to run on (comma-separated)&quot;,
-</span><span class="">  677: 		&#39;main&#39;
-</span><span class="">  678: 	);
-</span><span class="">  679: 	$config{branches} = [split /,\s*/, $branches];
-</span><span class="">  680: 	say &#39;&#39;;
-</span><span class="">  681: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  682: 	return \%config;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  683: }
-</span><span class="">  684: 
-</span><span class="">  685: sub _customize_ruby() {
-</span><span class="">  686: 	my %config;
-</span><span class="">  687: 
-</span><span class="">  688: 	say colored([&#39;bold&#39;], &quot;Ruby Versions to Test:&quot;);
-</span><span class="">  689: 	my @all_versions = qw(3.1 3.2 3.3);
-</span><span class="">  690: 	my @default_versions = qw(3.2 3.3);
-</span><span class="">  691: 
-</span><span class="">  692: 	$config{ruby_versions} = prompt_multiselect(
-</span><span class="">  693: 		&quot;Which Ruby versions?&quot;,
-</span><span class="">  694: 		\@all_versions,
-</span><span class="">  695: 		\@default_versions
-</span><span class="">  696: 	);
-</span><span class="">  697: 	say &#39;&#39;;
-</span><span class="">  698: 
-</span><span class="">  699: 	my $branches = prompt_text(
-</span><span class="">  700: 		&quot;Branches to run on (comma-separated)&quot;,
-</span><span class="">  701: 		&#39;main&#39;
-</span><span class="">  702: 	);
-</span><span class="">  703: 	$config{branches} = [split /,\s*/, $branches];
-</span><span class="">  704: 	say &#39;&#39;;
-</span><span class="">  705: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  706: 	return \%config;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  707: }
-</span><span class="">  708: 
-</span><span class="">  709: sub _customize_docker() {
-</span><span class="">  710: 	my %config;
-</span><span class="">  711: 
-</span><span class="">  712: 	say colored([&#39;bold&#39;], &quot;Docker Workflow Options:&quot;);
-</span><span class="">  713: 
-</span><span class="">  714: 	my $image_name = prompt_text(
-</span><span class="">  715: 		&quot;Docker image name (user/image)&quot;,
-</span><span class="">  716: 		&#39;your-username/your-image&#39;
-</span><span class="">  717: 	);
-</span><span class="">  718: 	$config{image_name} = $image_name;
-</span><span class="">  719: 	say &#39;&#39;;
-</span><span class="">  720: 
-</span><span class="">  721: 	$config{push_on_pr} = prompt_yes_no(
-</span><span class="">  722: 		&#39;Push images on pull requests?&#39;,
-</span><span class="">  723: 		&#39;n&#39;
-</span><span class="">  724: 	);
-</span><span class="">  725: 	say &#39;&#39;;
-</span><span class="">  726: 
-</span><span class="">  727: 	my $branches = prompt_text(
-</span><span class="">  728: 		&quot;Branches to run on (comma-separated)&quot;,
-</span><span class="">  729: 		&#39;main&#39;
-</span><span class="">  730: 	);
-</span><span class="">  731: 	$config{branches} = [split /,\s*/, $branches];
-</span><span class="">  732: 	say &#39;&#39;;
-</span><span class="">  733: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  734: 	return \%config;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  735: }
-</span><span class="">  736: 
-</span><span class="">  737: sub _customize_static() {
-</span><span class="">  738: 	my %config;
-</span><span class="">  739: 
-</span><span class="">  740: 	say colored([&#39;bold&#39;], &quot;Static Site Deployment:&quot;);
-</span><span class="">  741: 
-</span><span class="">  742: 	my $build_dir = prompt_text(&#39;Build output directory&#39;, &#39;./public&#39;);
-</span><span class="">  743: 	$config{build_dir} = $build_dir;
-</span><span class="">  744: 	say &#39;&#39;;
-</span><span class="">  745: 
-</span><span class="">  746: 	my $build_command = prompt_text(&quot;Build command&quot;, &#39;npm run build&#39;);
-</span><span class="">  747: 	$config{build_command} = $build_command;
-</span><span class="">  748: 	say &#39;&#39;;
-</span><span class="">  749: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  750: 	return \%config;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  751: }
-</span><span class="">  752: 
-</span><span class="">  753: =head1 AUTHOR
-</span><span class="">  754: 
-</span><span class="">  755: Nigel Horne E&lt;lt&gt;njh@nigelhorne.comE&lt;gt&gt;
-</span><span class="">  756: 
-</span><span class="">  757: L&lt;https://github.com/nigelhorne&gt;
-</span><span class="">  758: 
-</span><span class="">  759: =head1 COPYRIGHT AND LICENSE
-</span><span class="">  760: 
-</span><span class="">  761: Copyright 2025-2026 Nigel Horne.
-</span><span class="">  762: 
-</span><span class="">  763: Usage is subject to the GPL2 licence terms.
-</span><span class="">  764: If you use it,
-</span><span class="">  765: please let me know.
-</span><span class="">  766: 
-</span><span class="">  767: =cut
-</span><span class="">  768: 
-</span><span class="">  769: 1;
+</span><span class="">    6: use List::Util qw(uniq);
+</span><span class="">    7: use Term::ANSIColor qw(colored);
+</span><span class="">    8: 
+</span><span class="">    9: use Exporter &#39;import&#39;;
+</span><span class="">   10: our @EXPORT_OK = qw(
+</span><span class="">   11: 	prompt_yes_no
+</span><span class="">   12: 	prompt_choice
+</span><span class="">   13: 	prompt_multiselect
+</span><span class="">   14: 	prompt_text
+</span><span class="">   15: 	customize_workflow
+</span><span class="">   16: );
+</span><span class="">   17: 
+</span><span class="">   18: our $VERSION = &#39;0.16&#39;;
+</span><span class="">   19: 
+</span><span class="">   20: =encoding utf-8
+</span><span class="">   21: 
+</span><span class="">   22: =head1 NAME
+</span><span class="">   23: 
+</span><span class="">   24: App::GHGen::Interactive - Interactive workflow customization
+</span><span class="">   25: 
+</span><span class="">   26: =head1 SYNOPSIS
+</span><span class="">   27: 
+</span><span class="">   28:     use App::GHGen::Interactive qw(customize_workflow);
+</span><span class="">   29: 
+</span><span class="">   30:     my $config = customize_workflow(&#39;perl&#39;);
+</span><span class="">   31:     # Returns hash of user choices
+</span><span class="">   32: 
+</span><span class="">   33: =head1 FUNCTIONS
+</span><span class="">   34: 
+</span><span class="">   35: =head2 prompt_yes_no($question, $default)
+</span><span class="">   36: 
+</span><span class="">   37: Prompt the user for a yes/no answer and return a boolean.
+</span><span class="">   38: 
+</span><span class="">   39: =head3 Purpose
+</span><span class="">   40: 
+</span><span class="">   41: Print C&lt;$question&gt; followed by a bracket hint (C&lt;[Y/n]&gt; or C&lt;[y/N]&gt;),
+</span><span class="">   42: read one line from STDIN, and return C&lt;1&gt; for yes or C&lt;0&gt; for no.  An
+</span><span class="">   43: empty response uses C&lt;$default&gt;.
+</span><span class="">   44: 
+</span><span class="">   45: =head3 Arguments
+</span><span class="">   46: 
+</span><span class="">   47: =over 4
+</span><span class="">   48: 
+</span><span class="">   49: =item C&lt;$question&gt; (Str, required)
+</span><span class="">   50: 
+</span><span class="">   51: The question text to display.
+</span><span class="">   52: 
+</span><span class="">   53: =item C&lt;$default&gt; (Str, optional, default C&lt;&#39;y&#39;&gt;)
+</span><span class="">   54: 
+</span><span class="">   55: The default answer when the user presses Enter without typing.
+</span><span class="">   56: Must be C&lt;&#39;y&#39;&gt; or C&lt;&#39;n&#39;&gt;.
+</span><span class="">   57: 
+</span><span class="">   58: =back
+</span><span class="">   59: 
+</span><span class="">   60: =head3 Returns
+</span><span class="">   61: 
+</span><span class="">   62: C&lt;1&gt; when the answer is affirmative (C&lt;y&gt; or C&lt;yes&gt;, case-insensitive) or
+</span><span class="">   63: when the empty response maps to a C&lt;&#39;y&#39;&gt; default.
+</span><span class="">   64: 
+</span><span class="">   65: C&lt;0&gt; when the answer is negative (C&lt;n&gt; or C&lt;no&gt;, case-insensitive) or
+</span><span class="">   66: when the empty response maps to an C&lt;&#39;n&#39;&gt; default.
+</span><span class="">   67: 
+</span><span class="">   68: =head3 Side Effects
+</span><span class="">   69: 
+</span><span class="">   70: Reads one line from STDIN; prints to STDOUT.
+</span><span class="">   71: 
+</span><span class="">   72: =head3 Usage Example
+</span><span class="">   73: 
+</span><span class="">   74:     my $ok = prompt_yes_no(&quot;Enable coverage?&quot;, &#39;y&#39;);
+</span><span class="">   75: 
+</span><span class="">   76: =head3 API SPECIFICATION
+</span><span class="">   77: 
+</span><span class="">   78: =head4 Input
+</span><span class="">   79: 
+</span><span class="">   80:     {
+</span><span class="">   81:         question =&gt; { type =&gt; &#39;scalar&#39;, required =&gt; 1 },
+</span><span class="">   82:         default  =&gt; { type =&gt; &#39;scalar&#39;, default  =&gt; &#39;y&#39; },
+</span><span class="">   83:     }
+</span><span class="">   84: 
+</span><span class="">   85: =head4 Output
+</span><span class="">   86: 
+</span><span class="">   87:     { type =&gt; &#39;scalar&#39; }   # 1 or 0
+</span><span class="">   88: 
+</span><span class="">   89: =head3 FORMAL SPECIFICATION
+</span><span class="">   90: 
+</span><span class="">   91:     prompt_yes_no : &acirc;&#132;&curren;* &Atilde;&#151; {&#39;y&#39;,&#39;n&#39;} &acirc;&#134;&#146; &eth;&#157;&#148;&sup1;
+</span><span class="">   92: 
+</span><span class="">   93:     answer &acirc;&#137;&#148; chomp(readline(STDIN))
+</span><span class="">   94:     result &acirc;&#137;&#148;
+</span><span class="">   95:         answer =~ /^y(?:es)?$/i &acirc;&#134;&#146; 1
+</span><span class="">   96:         answer =~ /^n(?:o)?$/i  &acirc;&#134;&#146; 0
+</span><span class="">   97:         answer = &quot;&quot;           &acirc;&#134;&#146; default = &#39;y&#39; &acirc;&#134;&#146; 1  |  default = &#39;n&#39; &acirc;&#134;&#146; 0
+</span><span class="">   98: 
+</span><span class="">   99: =cut
+</span><span class="">  100: 
+</span><span class="">  101: sub prompt_yes_no($question, $default = &#39;y&#39;) {
+</span><span class="">  102: 	my $prompt = $default eq &#39;y&#39; ? &#39;[Y/n]&#39; : &#39;[y/N]&#39;;
+</span><span class="">  103: 	print &quot;$question $prompt: &quot;;
+</span><span class="">  104: 	my $answer = _read_line();
+</span><span class="">  105: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  106: 	return 1 if $answer =~ /^y(?:es)?$/i;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  107: 	return 0 if $answer =~ /^n(?:o)?$/i;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  108: 	return $default eq &#39;y&#39; ? 1 : 0;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  109: }
+</span><span class="">  110: 
+</span><span class="">  111: =head2 prompt_choice($question, $choices, $default)
+</span><span class="">  112: 
+</span><span class="">  113: Prompt the user to select one item from a numbered list.
+</span><span class="">  114: 
+</span><span class="">  115: =head3 Purpose
+</span><span class="">  116: 
+</span><span class="">  117: Display C&lt;$question&gt; followed by a numbered list of C&lt;$choices&gt;, read one
+</span><span class="">  118: line from STDIN, and return the zero-based index of the selected item.
+</span><span class="">  119: 
+</span><span class="">  120: =head3 Arguments
+</span><span class="">  121: 
+</span><span class="">  122: =over 4
+</span><span class="">  123: 
+</span><span class="">  124: =item C&lt;$question&gt; (Str, required)
+</span><span class="">  125: 
+</span><span class="">  126: The selection prompt text.
+</span><span class="">  127: 
+</span><span class="">  128: =item C&lt;$choices&gt; (ArrayRef[Str], required)
+</span><span class="">  129: 
+</span><span class="">  130: The available options, displayed numbered from 1.
+</span><span class="">  131: 
+</span><span class="">  132: =item C&lt;$default&gt; (Int, optional, default C&lt;0&gt;)
+</span><span class="">  133: 
+</span><span class="">  134: Zero-based index of the pre-selected option shown in the prompt.
+</span><span class="">  135: 
+</span><span class="">  136: =back
+</span><span class="">  137: 
+</span><span class="">  138: =head3 Returns
+</span><span class="">  139: 
+</span><span class="">  140: A zero-based integer index.  Returns C&lt;$default&gt; when the user presses Enter
+</span><span class="">  141: without input or when the input is out of range (less than 1 or greater than
+</span><span class="">  142: the number of choices).
+</span><span class="">  143: 
+</span><span class="">  144: =head3 Side Effects
+</span><span class="">  145: 
+</span><span class="">  146: Reads one line from STDIN; prints to STDOUT.
+</span><span class="">  147: 
+</span><span class="">  148: =head3 Usage Example
+</span><span class="">  149: 
+</span><span class="">  150:     my $idx = prompt_choice(&quot;Package manager?&quot;, [&#39;npm&#39;,&#39;yarn&#39;,&#39;pnpm&#39;], 0);
+</span><span class="">  151: 
+</span><span class="">  152: =head3 API SPECIFICATION
+</span><span class="">  153: 
+</span><span class="">  154: =head4 Input
+</span><span class="">  155: 
+</span><span class="">  156:     {
+</span><span class="">  157:         question =&gt; { type =&gt; &#39;scalar&#39;,  required =&gt; 1 },
+</span><span class="">  158:         choices  =&gt; { type =&gt; &#39;arrayref&#39;, required =&gt; 1 },
+</span><span class="">  159:         default  =&gt; { type =&gt; &#39;scalar&#39;,  default  =&gt; 0 },
+</span><span class="">  160:     }
+</span><span class="">  161: 
+</span><span class="">  162: =head4 Output
+</span><span class="">  163: 
+</span><span class="">  164:     { type =&gt; &#39;scalar&#39; }   # integer 0 .. |choices|-1
+</span><span class="">  165: 
+</span><span class="">  166: =head3 FORMAL SPECIFICATION
+</span><span class="">  167: 
+</span><span class="">  168:     prompt_choice : &acirc;&#132;&curren;* &Atilde;&#151; seq &acirc;&#132;&curren;* &Atilde;&#151; &acirc;&#132;&#149; &acirc;&#134;&#146; &acirc;&#132;&#149;
+</span><span class="">  169: 
+</span><span class="">  170:     answer &acirc;&#137;&#148; chomp(readline(STDIN))
+</span><span class="">  171:     result &acirc;&#137;&#148;
+</span><span class="">  172:         answer = &quot;&quot;                       &acirc;&#134;&#146; default
+</span><span class="">  173:         answer &acirc;&#136;&#136; &acirc;&#132;&#149; &acirc;&#136;&sect; 1 &acirc;&#137;&curren; answer &acirc;&#137;&curren; |choices| &acirc;&#134;&#146; answer &acirc;&#136;&#146; 1
+</span><span class="">  174:         otherwise                         &acirc;&#134;&#146; default
+</span><span class="">  175: 
+</span><span class="">  176: =cut
+</span><span class="">  177: 
+</span><span class="">  178: sub prompt_choice($question, $choices, $default = 0) {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">179 → 180 → 185</span></span>  179: 	say $question;
+</span><span class="">  180: 	for my $i (0 .. $#$choices) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  181: 		my $marker = $i == $default ? colored([&#39;green&#39;], &#39;&acirc;&#134;&#146;&#39;) : &#39; &#39;;
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  182: 		say &quot;  $marker &quot; . ($i + 1) . &quot;. $choices-&gt;[$i]&quot;;
+</span><span class="">  183: 	}
+</span><span class="">  184: 
+</span><span class="">  185: 	print &quot;\nEnter number [&quot; . ($default + 1) . &quot;]: &quot;;
+</span><span class="">  186: 	my $answer = _read_line();
+</span><span class="">  187: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  188: 	return $default if $answer eq &#39;&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  189: 	return $answer - 1 if $answer =~ /^\d+$/ &amp;&amp; $answer &gt;= 1 &amp;&amp; $answer &lt;= @$choices;
+</span><p> <b> Mutants (Total: 8, Killed: 8, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  190: 	return $default;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  191: }
+</span><span class="">  192: 
+</span><span class="">  193: =head2 prompt_multiselect($question, $options, $defaults)
+</span><span class="">  194: 
+</span><span class="">  195: Prompt the user to select zero or more items from a numbered list.
+</span><span class="">  196: 
+</span><span class="">  197: =head3 Purpose
+</span><span class="">  198: 
+</span><span class="">  199: Display C&lt;$question&gt; and a numbered list of C&lt;$options&gt;, accept
+</span><span class="">  200: comma-separated numbers or the keyword C&lt;all&gt;, and return an array reference
+</span><span class="">  201: of the selected option strings.
+</span><span class="">  202: 
+</span><span class="">  203: =head3 Arguments
+</span><span class="">  204: 
+</span><span class="">  205: =over 4
+</span><span class="">  206: 
+</span><span class="">  207: =item C&lt;$question&gt; (Str, required)
+</span><span class="">  208: 
+</span><span class="">  209: The multi-select prompt text.
+</span><span class="">  210: 
+</span><span class="">  211: =item C&lt;$options&gt; (ArrayRef[Str], required)
+</span><span class="">  212: 
+</span><span class="">  213: All available options, displayed numbered from 1.
+</span><span class="">  214: 
+</span><span class="">  215: =item C&lt;$defaults&gt; (ArrayRef[Str], optional, default C&lt;[]&gt;)
+</span><span class="">  216: 
+</span><span class="">  217: The pre-selected options (by value, not index).
+</span><span class="">  218: 
+</span><span class="">  219: =back
+</span><span class="">  220: 
+</span><span class="">  221: =head3 Returns
+</span><span class="">  222: 
+</span><span class="">  223: An array reference of selected option strings.  Possible values:
+</span><span class="">  224: 
+</span><span class="">  225: =over 4
+</span><span class="">  226: 
+</span><span class="">  227: =item *
+</span><span class="">  228: 
+</span><span class="">  229: The full C&lt;$options&gt; list when the user types C&lt;all&gt;.
+</span><span class="">  230: 
+</span><span class="">  231: =item *
+</span><span class="">  232: 
+</span><span class="">  233: A subset derived from the comma/space-separated numbers the user entered.
+</span><span class="">  234: 
+</span><span class="">  235: =item *
+</span><span class="">  236: 
+</span><span class="">  237: C&lt;$defaults&gt; when the user presses Enter without typing.
+</span><span class="">  238: 
+</span><span class="">  239: =back
+</span><span class="">  240: 
+</span><span class="">  241: =head3 Side Effects
+</span><span class="">  242: 
+</span><span class="">  243: Reads one line from STDIN; prints to STDOUT.
+</span><span class="">  244: 
+</span><span class="">  245: =head3 Usage Example
+</span><span class="">  246: 
+</span><span class="">  247:     my $sel = prompt_multiselect(&quot;OS?&quot;, [&#39;ubuntu-latest&#39;,&#39;macos-latest&#39;,&#39;windows-latest&#39;], []);
+</span><span class="">  248: 
+</span><span class="">  249: =head3 API SPECIFICATION
+</span><span class="">  250: 
+</span><span class="">  251: =head4 Input
+</span><span class="">  252: 
+</span><span class="">  253:     {
+</span><span class="">  254:         question =&gt; { type =&gt; &#39;scalar&#39;,  required =&gt; 1 },
+</span><span class="">  255:         options  =&gt; { type =&gt; &#39;arrayref&#39;, required =&gt; 1 },
+</span><span class="">  256:         defaults =&gt; { type =&gt; &#39;arrayref&#39;, default  =&gt; [] },
+</span><span class="">  257:     }
+</span><span class="">  258: 
+</span><span class="">  259: =head4 Output
+</span><span class="">  260: 
+</span><span class="">  261:     { type =&gt; &#39;arrayref&#39; }
+</span><span class="">  262: 
+</span><span class="">  263: =head3 FORMAL SPECIFICATION
+</span><span class="">  264: 
+</span><span class="">  265:     prompt_multiselect : &acirc;&#132;&curren;* &Atilde;&#151; seq &acirc;&#132;&curren;* &Atilde;&#151; seq &acirc;&#132;&curren;* &acirc;&#134;&#146; seq &acirc;&#132;&curren;*
+</span><span class="">  266: 
+</span><span class="">  267:     answer &acirc;&#137;&#148; chomp(readline(STDIN))
+</span><span class="">  268:     result &acirc;&#137;&#148;
+</span><span class="">  269:         answer = &quot;&quot;           &acirc;&#134;&#146; defaults
+</span><span class="">  270:         answer =~ /^all$/i   &acirc;&#134;&#146; options
+</span><span class="">  271:         otherwise            &acirc;&#134;&#146; [ options[n&acirc;&#136;&#146;1] &acirc;&#136;&pound; n &acirc;&#136;&#136; split(/[,\s]+/, answer), 1 &acirc;&#137;&curren; n &acirc;&#137;&curren; |options| ]
+</span><span class="">  272:                                    ?? defaults (when result = &acirc;&#136;&#133;)
+</span><span class="">  273: 
+</span><span class="">  274: =cut
+</span><span class="">  275: 
+</span><span class="">  276: sub prompt_multiselect($question, $options, $defaults = []) {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">277 → 282 → 287</span></span>  277: 	say $question;
+</span><span class="">  278: 	say colored([&#39;cyan&#39;], &quot;(Enter numbers separated by commas, or &#39;all&#39;)&quot;);
+</span><span class="">  279: 
+</span><span class="">  280: 	my %is_default = map { $_ =&gt; 1 } @$defaults;
+</span><span class="">  281: 
+</span><span class="">  282: 	for my $i (0 .. $#$options) {
+</span><span class="">  283: 		my $marker = $is_default{$options-&gt;[$i]} ? colored([&#39;green&#39;], &#39;&acirc;&#156;&#147;&#39;) : &#39; &#39;;
+</span><span class="">  284: 		say &quot;  $marker &quot; . ($i + 1) . &quot;. $options-&gt;[$i]&quot;;
+</span><span class="">  285: 	}
+</span><span class="">  286: 
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">287 → 292 → 296</span></span>  287: 	print &quot;\nEnter choices [&quot; . join(&#39;,&#39;, map { $_+1 } 0..$#$defaults) . &quot;]: &quot;;
+</span><span class="">  288: 	my $answer = _read_line();
+</span><span class="">  289: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  290: 	return $defaults if $answer eq &#39;&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  291: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  292: 	if ($answer =~ /^all$/i) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  293: 		return $options;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  294: 	}
+</span><span class="">  295: 
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">296 → 297 → 303</span></span>  296: 	my @selected;
+</span><span class="">  297: 	for my $num (split /[,\s]+/, $answer) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  298: 		if ($num =~ /^\d+$/ &amp;&amp; $num &gt;= 1 &amp;&amp; $num &lt;= @$options) {
+</span><p> <b> Mutants (Total: 7, Killed: 7, Survived: 0)</b><p><span class="">  299: 			push @selected, $options-&gt;[$num - 1];
+</span><span class="">  300: 		}
+</span><span class="">  301: 	}
+</span><span class="">  302: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  303: 	return @selected ? [ uniq @selected ] : $defaults;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  304: }
+</span><span class="">  305: 
+</span><span class="">  306: =head2 prompt_text($question, $default)
+</span><span class="">  307: 
+</span><span class="">  308: Prompt the user for a free-form text answer.
+</span><span class="">  309: 
+</span><span class="">  310: =head3 Purpose
+</span><span class="">  311: 
+</span><span class="">  312: Display C&lt;$question&gt; optionally followed by C&lt;[$default]&gt;, read one line
+</span><span class="">  313: from STDIN, and return the user&#39;s answer or C&lt;$default&gt; when empty.
+</span><span class="">  314: 
+</span><span class="">  315: =head3 Arguments
+</span><span class="">  316: 
+</span><span class="">  317: =over 4
+</span><span class="">  318: 
+</span><span class="">  319: =item C&lt;$question&gt; (Str, required)
+</span><span class="">  320: 
+</span><span class="">  321: The prompt text.
+</span><span class="">  322: 
+</span><span class="">  323: =item C&lt;$default&gt; (Str, optional, default C&lt;&#39;&#39;&gt;)
+</span><span class="">  324: 
+</span><span class="">  325: Returned as-is when the user presses Enter without typing anything.
+</span><span class="">  326: 
+</span><span class="">  327: =back
+</span><span class="">  328: 
+</span><span class="">  329: =head3 Returns
+</span><span class="">  330: 
+</span><span class="">  331: The trimmed line the user typed, or C&lt;$default&gt; when the input is empty.
+</span><span class="">  332: 
+</span><span class="">  333: =head3 Side Effects
+</span><span class="">  334: 
+</span><span class="">  335: Reads one line from STDIN; prints to STDOUT.
+</span><span class="">  336: 
+</span><span class="">  337: =head3 Usage Example
+</span><span class="">  338: 
+</span><span class="">  339:     my $name = prompt_text(&quot;Project name&quot;, &#39;my-project&#39;);
+</span><span class="">  340: 
+</span><span class="">  341: =head3 API SPECIFICATION
+</span><span class="">  342: 
+</span><span class="">  343: =head4 Input
+</span><span class="">  344: 
+</span><span class="">  345:     {
+</span><span class="">  346:         question =&gt; { type =&gt; &#39;scalar&#39;, required =&gt; 1 },
+</span><span class="">  347:         default  =&gt; { type =&gt; &#39;scalar&#39;, default  =&gt; &#39;&#39; },
+</span><span class="">  348:     }
+</span><span class="">  349: 
+</span><span class="">  350: =head4 Output
+</span><span class="">  351: 
+</span><span class="">  352:     { type =&gt; &#39;scalar&#39; }
+</span><span class="">  353: 
+</span><span class="">  354: =head3 FORMAL SPECIFICATION
+</span><span class="">  355: 
+</span><span class="">  356:     prompt_text : &acirc;&#132;&curren;* &Atilde;&#151; &acirc;&#132;&curren;* &acirc;&#134;&#146; &acirc;&#132;&curren;*
+</span><span class="">  357: 
+</span><span class="">  358:     answer &acirc;&#137;&#148; chomp(readline(STDIN))
+</span><span class="">  359:     result &acirc;&#137;&#148; answer = &quot;&quot; &acirc;&#134;&#146; default  |  otherwise &acirc;&#134;&#146; answer
+</span><span class="">  360: 
+</span><span class="">  361: =cut
+</span><span class="">  362: 
+</span><span class="">  363: sub prompt_text($question, $default = &#39;&#39;) {
+</span><span class="">  364: 	my $prompt = length($default) ? &quot;[$default]&quot; : &#39;&#39;;
+</span><span class="">  365: 	print &quot;$question $prompt: &quot;;
+</span><span class="">  366: 	my $answer = _read_line();
+</span><span class="">  367: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  368: 	return $answer eq &#39;&#39; ? $default : $answer;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  369: }
+</span><span class="">  370: 
+</span><span class="">  371: =head2 customize_workflow($type)
+</span><span class="">  372: 
+</span><span class="">  373: Drive an interactive customization session for the given workflow type.
+</span><span class="">  374: 
+</span><span class="">  375: =head3 Purpose
+</span><span class="">  376: 
+</span><span class="">  377: Display a series of prompts relevant to C&lt;$type&gt; and collect user preferences.
+</span><span class="">  378: Dispatches to a private C&lt;_customize_*&gt; helper; returns an empty hash when
+</span><span class="">  379: the type is not supported.
+</span><span class="">  380: 
+</span><span class="">  381: =head3 Arguments
+</span><span class="">  382: 
+</span><span class="">  383: =over 4
+</span><span class="">  384: 
+</span><span class="">  385: =item C&lt;$type&gt; (Str, required)
+</span><span class="">  386: 
+</span><span class="">  387: The workflow type to customise.  Supported: C&lt;perl&gt;, C&lt;node&gt;, C&lt;python&gt;,
+</span><span class="">  388: C&lt;rust&gt;, C&lt;go&gt;, C&lt;ruby&gt;, C&lt;docker&gt;, C&lt;static&gt;.
+</span><span class="">  389: 
+</span><span class="">  390: =back
+</span><span class="">  391: 
+</span><span class="">  392: =head3 Returns
+</span><span class="">  393: 
+</span><span class="">  394: A hash reference of configuration key/value pairs collected from the user.
+</span><span class="">  395: Returns an empty hash reference (C&lt;{}&gt;) when C&lt;$type&gt; is not recognised.
+</span><span class="">  396: 
+</span><span class="">  397: =head3 Side Effects
+</span><span class="">  398: 
+</span><span class="">  399: Reads multiple lines from STDIN; prints to STDOUT.
+</span><span class="">  400: 
+</span><span class="">  401: =head3 Usage Example
+</span><span class="">  402: 
+</span><span class="">  403:     my $config = customize_workflow(&#39;perl&#39;);
+</span><span class="">  404:     # $config-&gt;{enable_critic}, $config-&gt;{perl_versions}, etc.
+</span><span class="">  405: 
+</span><span class="">  406: =head3 API SPECIFICATION
+</span><span class="">  407: 
+</span><span class="">  408: =head4 Input
+</span><span class="">  409: 
+</span><span class="">  410:     { type =&gt; { type =&gt; &#39;scalar&#39;, required =&gt; 1 } }
+</span><span class="">  411: 
+</span><span class="">  412: =head4 Output
+</span><span class="">  413: 
+</span><span class="">  414:     { type =&gt; &#39;hashref&#39; }   # empty or populated with type-specific keys
+</span><span class="">  415: 
+</span><span class="">  416: =head3 FORMAL SPECIFICATION
+</span><span class="">  417: 
+</span><span class="">  418:     SupportedCustomTypes &acirc;&#137;&#148; { perl, node, python, rust, go, ruby, docker, static }
+</span><span class="">  419: 
+</span><span class="">  420:     customize_workflow : &acirc;&#132;&curren;* &acirc;&#134;&#146; Config
+</span><span class="">  421: 
+</span><span class="">  422:     t &acirc;&#136;&#136; SupportedCustomTypes &acirc;&#134;&#146; _customize_t()
+</span><span class="">  423:     t &acirc;&#136;&#137; SupportedCustomTypes &acirc;&#134;&#146; {}
+</span><span class="">  424: 
+</span><span class="">  425: =cut
+</span><span class="">  426: 
+</span><span class="">  427: sub customize_workflow($type) {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">428 → 443 → 447</span></span>  428: 	say &#39;&#39;;
+</span><span class="">  429: 	say colored([&#39;bold cyan&#39;], &quot;=== Workflow Customization: &quot; . uc($type // &#39;&#39;) . &quot; ===&quot;);
+</span><span class="">  430: 	say &#39;&#39;;
+</span><span class="">  431: 
+</span><span class="">  432: 	my %dispatch = (
+</span><span class="">  433: 		perl   =&gt; \&amp;_customize_perl,
+</span><span class="">  434: 		node   =&gt; \&amp;_customize_node,
+</span><span class="">  435: 		python =&gt; \&amp;_customize_python,
+</span><span class="">  436: 		rust   =&gt; \&amp;_customize_rust,
+</span><span class="">  437: 		go     =&gt; \&amp;_customize_go,
+</span><span class="">  438: 		ruby   =&gt; \&amp;_customize_ruby,
+</span><span class="">  439: 		docker =&gt; \&amp;_customize_docker,
+</span><span class="">  440: 		static =&gt; \&amp;_customize_static,
+</span><span class="">  441: 	);
+</span><span class="">  442: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  443: 	if (exists $dispatch{$type // &#39;&#39;}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  444: 		return $dispatch{$type}-&gt;();
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  445: 	}
+</span><span class="">  446: 
+</span><span class="">  447: 	return {};
+</span><span class="">  448: }
+</span><span class="">  449: 
+</span><span class="">  450: sub _customize_perl() {
+</span><span class="">  451: 	my %config;
+</span><span class="">  452: 
+</span><span class="">  453: 	# Perl versions
+</span><span class="">  454: 	say colored([&#39;bold&#39;], &quot;Perl Versions to Test:&quot;);
+</span><span class="">  455: 	my @all_versions = qw(5.40 5.38 5.36 5.34 5.32 5.30 5.28 5.26 5.24 5.22);
+</span><span class="">  456: 	my @default_versions = qw(5.40 5.38 5.36);
+</span><span class="">  457: 
+</span><span class="">  458: 	$config{perl_versions} = prompt_multiselect(
+</span><span class="">  459: 		&quot;Which Perl versions?&quot;,
+</span><span class="">  460: 		\@all_versions,
+</span><span class="">  461: 		\@default_versions
+</span><span class="">  462: 	);
+</span><span class="">  463: 	say &#39;&#39;;
+</span><span class="">  464: 
+</span><span class="">  465: 	# Operating systems
+</span><span class="">  466: 	say colored([&#39;bold&#39;], &quot;Operating Systems:&quot;);
+</span><span class="">  467: 	my @all_os = (&#39;ubuntu-latest&#39;, &#39;macos-latest&#39;, &#39;windows-latest&#39;);
+</span><span class="">  468: 	my @default_os = @all_os;
+</span><span class="">  469: 
+</span><span class="">  470: 	$config{os} = prompt_multiselect(
+</span><span class="">  471: 		&quot;Which operating systems?&quot;,
+</span><span class="">  472: 		\@all_os,
+</span><span class="">  473: 		\@default_os
+</span><span class="">  474: 	);
+</span><span class="">  475: 	say &#39;&#39;;
+</span><span class="">  476: 
+</span><span class="">  477: 	# Code quality
+</span><span class="">  478: 	say colored([&#39;bold&#39;], &quot;Code Quality Tools:&quot;);
+</span><span class="">  479: 	$config{enable_linter} = prompt_yes_no(
+</span><span class="">  480: 		&quot;Enable syntax linting (perl -c on all matrix cells)?&quot;,
+</span><span class="">  481: 		&#39;y&#39;
+</span><span class="">  482: 	);
+</span><span class="">  483: 	say &#39;&#39;;
+</span><span class="">  484: 
+</span><span class="">  485: 	$config{enable_linter_unused} = prompt_yes_no(
+</span><span class="">  486: 		&quot;Enable unused-variable check (warnings::unused, latest+ubuntu only)?&quot;,
+</span><span class="">  487: 		&#39;n&#39;
+</span><span class="">  488: 	);
+</span><span class="">  489: 	say &#39;&#39;;
+</span><span class="">  490: 
+</span><span class="">  491: 	$config{enable_critic} = prompt_yes_no(
+</span><span class="">  492: 		&quot;Enable Perl::Critic?&quot;,
+</span><span class="">  493: 		&#39;y&#39;
+</span><span class="">  494: 	);
+</span><span class="">  495: 	say &#39;&#39;;
+</span><span class="">  496: 
+</span><span class="">  497: 	# Coverage
+</span><span class="">  498: 	$config{enable_coverage} = prompt_yes_no(
+</span><span class="">  499: 		&quot;Enable test coverage (Devel::Cover)?&quot;,
+</span><span class="">  500: 		&#39;y&#39;
+</span><span class="">  501: 	);
+</span><span class="">  502: 	say &#39;&#39;;
+</span><span class="">  503: 
+</span><span class="">  504: 	# Branches
+</span><span class="">  505: 	say colored([&#39;bold&#39;], &quot;Branch Configuration:&quot;);
+</span><span class="">  506: 	my $branches = prompt_text(
+</span><span class="">  507: 		&quot;Branches to run on (comma-separated)&quot;,
+</span><span class="">  508: 		&#39;main,master&#39;
+</span><span class="">  509: 	);
+</span><span class="">  510: 	$config{branches} = [split /,\s*/, $branches];
+</span><span class="">  511: 	say &#39;&#39;;
+</span><span class="">  512: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  513: 	return \%config;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  514: }
+</span><span class="">  515: 
+</span><span class="">  516: sub _customize_node() {
+</span><span class="">  517: 	my %config;
+</span><span class="">  518: 
+</span><span class="">  519: 	# Node versions
+</span><span class="">  520: 	say colored([&#39;bold&#39;], &quot;Node.js Versions to Test:&quot;);
+</span><span class="">  521: 	my @all_versions = qw(18.x 20.x 22.x 23.x);
+</span><span class="">  522: 	my @default_versions = qw(20.x 22.x);
+</span><span class="">  523: 
+</span><span class="">  524: 	$config{node_versions} = prompt_multiselect(
+</span><span class="">  525: 		&quot;Which Node.js versions?&quot;,
+</span><span class="">  526: 		\@all_versions,
+</span><span class="">  527: 		\@default_versions
+</span><span class="">  528: 	);
+</span><span class="">  529: 	say &#39;&#39;;
+</span><span class="">  530: 
+</span><span class="">  531: 	# Package manager
+</span><span class="">  532: 	say colored([&#39;bold&#39;], &quot;Package Manager:&quot;);
+</span><span class="">  533: 	my $pm_choice = prompt_choice(
+</span><span class="">  534: 		&quot;Which package manager?&quot;,
+</span><span class="">  535: 		[&#39;npm&#39;, &#39;yarn&#39;, &#39;pnpm&#39;],
+</span><span class="">  536: 		0
+</span><span class="">  537: 	);
+</span><span class="">  538: 	$config{package_manager} = [&#39;npm&#39;, &#39;yarn&#39;, &#39;pnpm&#39;]-&gt;[$pm_choice];
+</span><span class="">  539: 	say &#39;&#39;;
+</span><span class="">  540: 
+</span><span class="">  541: 	# Linting
+</span><span class="">  542: 	$config{enable_lint} = prompt_yes_no(
+</span><span class="">  543: 		&quot;Enable linting?&quot;,
+</span><span class="">  544: 		&#39;y&#39;
+</span><span class="">  545: 	);
+</span><span class="">  546: 	say &#39;&#39;;
+</span><span class="">  547: 
+</span><span class="">  548: 	# Build step
+</span><span class="">  549: 	$config{enable_build} = prompt_yes_no(
+</span><span class="">  550: 		&quot;Enable build step?&quot;,
+</span><span class="">  551: 		&#39;y&#39;
+</span><span class="">  552: 	);
+</span><span class="">  553: 	say &#39;&#39;;
+</span><span class="">  554: 
+</span><span class="">  555: 	# Branches
+</span><span class="">  556: 	my $branches = prompt_text(
+</span><span class="">  557: 		&quot;Branches to run on (comma-separated)&quot;,
+</span><span class="">  558: 		&#39;main,develop&#39;
+</span><span class="">  559: 	);
+</span><span class="">  560: 	$config{branches} = [split /,\s*/, $branches];
+</span><span class="">  561: 	say &#39;&#39;;
+</span><span class="">  562: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  563: 	return \%config;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  564: }
+</span><span class="">  565: 
+</span><span class="">  566: sub _customize_python() {
+</span><span class="">  567: 	my %config;
+</span><span class="">  568: 
+</span><span class="">  569: 	# Python versions
+</span><span class="">  570: 	say colored([&#39;bold&#39;], &quot;Python Versions to Test:&quot;);
+</span><span class="">  571: 	my @all_versions = qw(3.9 3.10 3.11 3.12 3.13);
+</span><span class="">  572: 	my @default_versions = qw(3.11 3.12);
+</span><span class="">  573: 
+</span><span class="">  574: 	$config{python_versions} = prompt_multiselect(
+</span><span class="">  575: 		&quot;Which Python versions?&quot;,
+</span><span class="">  576: 		\@all_versions,
+</span><span class="">  577: 		\@default_versions
+</span><span class="">  578: 	);
+</span><span class="">  579: 	say &#39;&#39;;
+</span><span class="">  580: 
+</span><span class="">  581: 	# Linting
+</span><span class="">  582: 	say colored([&#39;bold&#39;], &quot;Code Quality:&quot;);
+</span><span class="">  583: 	$config{enable_flake8} = prompt_yes_no(
+</span><span class="">  584: 		&quot;Enable flake8 linting?&quot;,
+</span><span class="">  585: 		&#39;y&#39;
+</span><span class="">  586: 	);
+</span><span class="">  587: 	say &#39;&#39;;
+</span><span class="">  588: 
+</span><span class="">  589: 	$config{enable_black} = prompt_yes_no(
+</span><span class="">  590: 		&quot;Enable black formatter check?&quot;,
+</span><span class="">  591: 		&#39;n&#39;
+</span><span class="">  592: 	);
+</span><span class="">  593: 	say &#39;&#39;;
+</span><span class="">  594: 
+</span><span class="">  595: 	# Coverage
+</span><span class="">  596: 	$config{enable_coverage} = prompt_yes_no(
+</span><span class="">  597: 		&quot;Enable test coverage?&quot;,
+</span><span class="">  598: 		&#39;y&#39;
+</span><span class="">  599: 	);
+</span><span class="">  600: 	say &#39;&#39;;
+</span><span class="">  601: 
+</span><span class="">  602: 	# Branches
+</span><span class="">  603: 	my $branches = prompt_text(
+</span><span class="">  604: 		&quot;Branches to run on (comma-separated)&quot;,
+</span><span class="">  605: 		&#39;main,develop&#39;
+</span><span class="">  606: 	);
+</span><span class="">  607: 	$config{branches} = [split /,\s*/, $branches];
+</span><span class="">  608: 	say &#39;&#39;;
+</span><span class="">  609: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  610: 	return \%config;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  611: }
+</span><span class="">  612: 
+</span><span class="">  613: sub _customize_rust() {
+</span><span class="">  614: 	my %config;
+</span><span class="">  615: 
+</span><span class="">  616: 	say colored([&#39;bold&#39;], &quot;Rust Workflow Options:&quot;);
+</span><span class="">  617: 
+</span><span class="">  618: 	$config{enable_fmt} = prompt_yes_no(
+</span><span class="">  619: 		&quot;Enable formatting check (cargo fmt)?&quot;,
+</span><span class="">  620: 		&#39;y&#39;
+</span><span class="">  621: 	);
+</span><span class="">  622: 	say &#39;&#39;;
+</span><span class="">  623: 
+</span><span class="">  624: 	$config{enable_clippy} = prompt_yes_no(
+</span><span class="">  625: 		&quot;Enable clippy linting?&quot;,
+</span><span class="">  626: 		&#39;y&#39;
+</span><span class="">  627: 	);
+</span><span class="">  628: 	say &#39;&#39;;
+</span><span class="">  629: 
+</span><span class="">  630: 	$config{enable_release} = prompt_yes_no(
+</span><span class="">  631: 		&quot;Build release binary?&quot;,
+</span><span class="">  632: 		&#39;y&#39;
+</span><span class="">  633: 	);
+</span><span class="">  634: 	say &#39;&#39;;
+</span><span class="">  635: 
+</span><span class="">  636: 	my $branches = prompt_text(
+</span><span class="">  637: 		&quot;Branches to run on (comma-separated)&quot;,
+</span><span class="">  638: 		&#39;main&#39;
+</span><span class="">  639: 	);
+</span><span class="">  640: 	$config{branches} = [split /,\s*/, $branches];
+</span><span class="">  641: 	say &#39;&#39;;
+</span><span class="">  642: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  643: 	return \%config;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  644: }
+</span><span class="">  645: 
+</span><span class="">  646: sub _customize_go() {
+</span><span class="">  647: 	my %config;
+</span><span class="">  648: 
+</span><span class="">  649: 	say colored([&#39;bold&#39;], &quot;Go Workflow Options:&quot;);
+</span><span class="">  650: 
+</span><span class="">  651: 	my $go_version = prompt_text(
+</span><span class="">  652: 		&quot;Go version&quot;,
+</span><span class="">  653: 		&#39;1.22&#39;
+</span><span class="">  654: 	);
+</span><span class="">  655: 	$config{go_version} = $go_version;
+</span><span class="">  656: 	say &#39;&#39;;
+</span><span class="">  657: 
+</span><span class="">  658: 	$config{enable_vet} = prompt_yes_no(
+</span><span class="">  659: 		&quot;Enable go vet?&quot;,
+</span><span class="">  660: 		&#39;y&#39;
+</span><span class="">  661: 	);
+</span><span class="">  662: 	say &#39;&#39;;
+</span><span class="">  663: 
+</span><span class="">  664: 	$config{enable_race} = prompt_yes_no(
+</span><span class="">  665: 		&quot;Enable race detector?&quot;,
+</span><span class="">  666: 		&#39;y&#39;
+</span><span class="">  667: 	);
+</span><span class="">  668: 	say &#39;&#39;;
+</span><span class="">  669: 
+</span><span class="">  670: 	$config{enable_coverage} = prompt_yes_no(
+</span><span class="">  671: 		&quot;Enable test coverage?&quot;,
+</span><span class="">  672: 		&#39;y&#39;
+</span><span class="">  673: 	);
+</span><span class="">  674: 	say &#39;&#39;;
+</span><span class="">  675: 
+</span><span class="">  676: 	my $branches = prompt_text(
+</span><span class="">  677: 		&quot;Branches to run on (comma-separated)&quot;,
+</span><span class="">  678: 		&#39;main&#39;
+</span><span class="">  679: 	);
+</span><span class="">  680: 	$config{branches} = [split /,\s*/, $branches];
+</span><span class="">  681: 	say &#39;&#39;;
+</span><span class="">  682: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  683: 	return \%config;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  684: }
+</span><span class="">  685: 
+</span><span class="">  686: sub _customize_ruby() {
+</span><span class="">  687: 	my %config;
+</span><span class="">  688: 
+</span><span class="">  689: 	say colored([&#39;bold&#39;], &quot;Ruby Versions to Test:&quot;);
+</span><span class="">  690: 	my @all_versions = qw(3.1 3.2 3.3);
+</span><span class="">  691: 	my @default_versions = qw(3.2 3.3);
+</span><span class="">  692: 
+</span><span class="">  693: 	$config{ruby_versions} = prompt_multiselect(
+</span><span class="">  694: 		&quot;Which Ruby versions?&quot;,
+</span><span class="">  695: 		\@all_versions,
+</span><span class="">  696: 		\@default_versions
+</span><span class="">  697: 	);
+</span><span class="">  698: 	say &#39;&#39;;
+</span><span class="">  699: 
+</span><span class="">  700: 	my $branches = prompt_text(
+</span><span class="">  701: 		&quot;Branches to run on (comma-separated)&quot;,
+</span><span class="">  702: 		&#39;main&#39;
+</span><span class="">  703: 	);
+</span><span class="">  704: 	$config{branches} = [split /,\s*/, $branches];
+</span><span class="">  705: 	say &#39;&#39;;
+</span><span class="">  706: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  707: 	return \%config;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  708: }
+</span><span class="">  709: 
+</span><span class="">  710: sub _customize_docker() {
+</span><span class="">  711: 	my %config;
+</span><span class="">  712: 
+</span><span class="">  713: 	say colored([&#39;bold&#39;], &quot;Docker Workflow Options:&quot;);
+</span><span class="">  714: 
+</span><span class="">  715: 	my $image_name = prompt_text(
+</span><span class="">  716: 		&quot;Docker image name (user/image)&quot;,
+</span><span class="">  717: 		&#39;your-username/your-image&#39;
+</span><span class="">  718: 	);
+</span><span class="">  719: 	$config{image_name} = $image_name;
+</span><span class="">  720: 	say &#39;&#39;;
+</span><span class="">  721: 
+</span><span class="">  722: 	$config{push_on_pr} = prompt_yes_no(
+</span><span class="">  723: 		&#39;Push images on pull requests?&#39;,
+</span><span class="">  724: 		&#39;n&#39;
+</span><span class="">  725: 	);
+</span><span class="">  726: 	say &#39;&#39;;
+</span><span class="">  727: 
+</span><span class="">  728: 	my $branches = prompt_text(
+</span><span class="">  729: 		&quot;Branches to run on (comma-separated)&quot;,
+</span><span class="">  730: 		&#39;main&#39;
+</span><span class="">  731: 	);
+</span><span class="">  732: 	$config{branches} = [split /,\s*/, $branches];
+</span><span class="">  733: 	say &#39;&#39;;
+</span><span class="">  734: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  735: 	return \%config;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  736: }
+</span><span class="">  737: 
+</span><span class="">  738: sub _customize_static() {
+</span><span class="">  739: 	my %config;
+</span><span class="">  740: 
+</span><span class="">  741: 	say colored([&#39;bold&#39;], &quot;Static Site Deployment:&quot;);
+</span><span class="">  742: 
+</span><span class="">  743: 	my $build_dir = prompt_text(&#39;Build output directory&#39;, &#39;./public&#39;);
+</span><span class="">  744: 	$config{build_dir} = $build_dir;
+</span><span class="">  745: 	say &#39;&#39;;
+</span><span class="">  746: 
+</span><span class="">  747: 	my $build_command = prompt_text(&quot;Build command&quot;, &#39;npm run build&#39;);
+</span><span class="">  748: 	$config{build_command} = $build_command;
+</span><span class="">  749: 	say &#39;&#39;;
+</span><span class="">  750: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  751: 	return \%config;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  752: }
+</span><span class="">  753: 
+</span><span class="">  754: =head1 INTERNAL FUNCTIONS
+</span><span class="">  755: 
+</span><span class="">  756: Not exported; described for maintainers.
+</span><span class="">  757: 
+</span><span class="">  758: =head2 _read_line
+</span><span class="">  759: 
+</span><span class="">  760: A line from STDIN without surrounding white space; empty at end of file.
+</span><span class="">  761: 
+</span><span class="">  762: =cut
+</span><span class="">  763: 
+</span><span class="">  764: sub _read_line() {
+</span><span class="">  765: 	my $line = &lt;STDIN&gt; // &#39;&#39;;
+</span><span class="">  766: 	$line =~ s/\A\s+|\s+\z//g;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  767: 	return $line;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  768: }
+</span><span class="">  769: 
+</span><span class="">  770: =head1 AUTHOR
+</span><span class="">  771: 
+</span><span class="">  772: Nigel Horne E&lt;lt&gt;njh@nigelhorne.comE&lt;gt&gt;
+</span><span class="">  773: 
+</span><span class="">  774: L&lt;https://github.com/nigelhorne&gt;
+</span><span class="">  775: 
+</span><span class="">  776: =head1 COPYRIGHT AND LICENSE
+</span><span class="">  777: 
+</span><span class="">  778: Copyright 2025-2026 Nigel Horne.
+</span><span class="">  779: 
+</span><span class="">  780: Usage is subject to the GPL2 licence terms.
+</span><span class="">  781: If you use it,
+</span><span class="">  782: please let me know.
+</span><span class="">  783: 
+</span><span class="">  784: =cut
+</span><span class="">  785: 
+</span><span class="">  786: 1;
 </span></pre>
 
 <script>

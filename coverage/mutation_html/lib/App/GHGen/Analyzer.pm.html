@@ -291,10 +291,10 @@ a.intra-dot:hover { color: #7700bb; }
 <button class="toggle" onclick="toggleTheme()">🌙 Toggle Theme</button>
 <h1>lib/App/GHGen/Analyzer.pm</h1>
 <div class="nav"><a href="PerlCustomizer.pm.html">⬅ Previous</a> <a href="../../../../index.html">Index</a>
- <a href="CostEstimator.pm.html">Next ➡</a></div><div class='summary'>
+ <a href="Generator.pm.html">Next ➡</a></div><div class='summary'>
 <strong>Structural Coverage (Approximate)</strong><p>
 TER1 (Statement): 100.00%<br>
-TER2 (Branch): 88.24%<br>
+TER2 (Branch): 98.53%<br>
 TER3 (LCSAJ): 100.0% (14/14)<br>
 Approximate LCSAJ segments: 69<br>
 </div>
@@ -430,7 +430,7 @@ Approximate LCSAJ segments: 69<br>
 </span><span class="">   89: 	my $workflows_dir = path(&#39;.github/workflows&#39;);
 </span><span class="">   90: 
 </span><span class="">   91: 	return () unless $workflows_dir-&gt;exists &amp;&amp; $workflows_dir-&gt;is_dir;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">   92: 	return sort $workflows_dir-&gt;children(qr/\.ya?ml$/i);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">   92: 	return sort grep { -f } $workflows_dir-&gt;children(qr/\.ya?ml$/i);
 </span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">   93: }
 </span><span class="">   94: 
 </span><span class="">   95: =head2 analyze_workflow($workflow, $filename)
@@ -882,13 +882,13 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </span><span class="">  499:     find_outdated_actions : Workflow &acirc;&#134;&#146; seq &acirc;&#132;&curren;*
 </span><span class="">  500: 
 </span><span class="">  501:     outdated &acirc;&#137;&#148; { &quot;$old &acirc;&#134;&#146; $new&quot; &acirc;&#136;&pound; job &acirc;&#136;&#136; w.jobs, step &acirc;&#136;&#136; job.steps,
-</span><span class="">  502:                   old &acirc;&#136;&#136; dom(%ACTION_UPDATES), step.uses =~ /^\Qold\E/ }
+</span><span class="">  502:                   old &acirc;&#136;&#136; dom(%ACTION_UPDATES), step.uses =~ /^\Qold\E(?![0-9])/ }
 </span><span class="">  503:     result &acirc;&#137;&#148; seq(outdated)
 </span><span class="">  504: 
 </span><span class="">  505: =cut
 </span><span class="">  506: 
 </span><span class="">  507: sub find_outdated_actions($workflow) {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">508 → 513 → 526</span></span>  508: 	my @outdated;
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">508 → 513 → 527</span></span>  508: 	my @outdated;
 </span><span class="">  509: 	my $jobs = $workflow-&gt;{jobs} or return @outdated;
 </span><span class="">  510: 
 </span><span class="">  511: 	# Premise: %ACTION_UPDATES (from Fixer) is the single source of truth.
@@ -899,62 +899,63 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </span><span class="">  516: 			next unless $step-&gt;{uses};
 </span><span class="">  517: 			my $uses = $step-&gt;{uses};
 </span><span class="">  518: 			for my $old (keys %ACTION_UPDATES) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  519: 				if ($uses =~ /^\Q$old\E/) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  520: 					push @outdated, &quot;$old &acirc;&#134;&#146; $ACTION_UPDATES{$old}&quot;;
-</span><span class="">  521: 				}
-</span><span class="">  522: 			}
-</span><span class="">  523: 		}
-</span><span class="">  524: 	}
-</span><span class="">  525: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  526: 	return @outdated;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  527: }
-</span><span class="">  528: 
-</span><span class="">  529: =head1 INTERNAL FUNCTIONS
-</span><span class="">  530: 
-</span><span class="">  531: Not exported; described for maintainers.
-</span><span class="">  532: 
-</span><span class="">  533: =head2 has_caching
-</span><span class="">  534: 
-</span><span class="">  535: True if any step uses C&lt;actions/cache&gt;.
-</span><span class="">  536: 
-</span><span class="">  537: =head2 find_unpinned_actions
-</span><span class="">  538: 
-</span><span class="">  539: The C&lt;uses&gt; values that are pinned to C&lt;master&gt; or C&lt;main&gt;.
-</span><span class="">  540: 
-</span><span class="">  541: =head2 has_broad_triggers
-</span><span class="">  542: 
-</span><span class="">  543: True if C&lt;push&gt; has neither a path nor a branch filter.
-</span><span class="">  544: 
-</span><span class="">  545: =head2 has_outdated_runners
-</span><span class="">  546: 
-</span><span class="">  547: True if any job runs on a retired Ubuntu or macOS runner.
-</span><span class="">  548: 
-</span><span class="">  549: =head2 detect_project_type
-</span><span class="">  550: 
-</span><span class="">  551: Guess the package manager from the C&lt;run&gt; commands: C&lt;npm&gt;, C&lt;pip&gt;,
-</span><span class="">  552: C&lt;cargo&gt;, C&lt;bundler&gt; or C&lt;unknown&gt;.
-</span><span class="">  553: 
-</span><span class="">  554: =head2 min
-</span><span class="">  555: 
-</span><span class="">  556: The smaller of two numbers.
-</span><span class="">  557: 
-</span><span class="">  558: =cut
-</span><span class="">  559: 
-</span><span class="">  560: =head1 AUTHOR
-</span><span class="">  561: 
-</span><span class="">  562: Nigel Horne E&lt;lt&gt;njh@nigelhorne.comE&lt;gt&gt;
-</span><span class="">  563: 
-</span><span class="">  564: L&lt;https://github.com/nigelhorne&gt;
-</span><span class="">  565: 
-</span><span class="">  566: =head1 LICENCE
-</span><span class="">  567: 
-</span><span class="">  568: Copyright 2025-2026 Nigel Horne.
-</span><span class="">  569: 
-</span><span class="">  570: Usage is subject to license terms.
-</span><span class="">  571: 
-</span><span class="">  572: =cut
-</span><span class="">  573: 
-</span><span class="">  574: 1;
+</span><span class="">  519: 				# Not &quot;@v3&quot; inside &quot;@v30&quot;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  520: 				if ($uses =~ /^\Q$old\E(?![0-9])/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  521: 					push @outdated, &quot;$old &acirc;&#134;&#146; $ACTION_UPDATES{$old}&quot;;
+</span><span class="">  522: 				}
+</span><span class="">  523: 			}
+</span><span class="">  524: 		}
+</span><span class="">  525: 	}
+</span><span class="">  526: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  527: 	return @outdated;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  528: }
+</span><span class="">  529: 
+</span><span class="">  530: =head1 INTERNAL FUNCTIONS
+</span><span class="">  531: 
+</span><span class="">  532: Not exported; described for maintainers.
+</span><span class="">  533: 
+</span><span class="">  534: =head2 has_caching
+</span><span class="">  535: 
+</span><span class="">  536: True if any step uses C&lt;actions/cache&gt;.
+</span><span class="">  537: 
+</span><span class="">  538: =head2 find_unpinned_actions
+</span><span class="">  539: 
+</span><span class="">  540: The C&lt;uses&gt; values that are pinned to C&lt;master&gt; or C&lt;main&gt;.
+</span><span class="">  541: 
+</span><span class="">  542: =head2 has_broad_triggers
+</span><span class="">  543: 
+</span><span class="">  544: True if C&lt;push&gt; has neither a path nor a branch filter.
+</span><span class="">  545: 
+</span><span class="">  546: =head2 has_outdated_runners
+</span><span class="">  547: 
+</span><span class="">  548: True if any job runs on a retired Ubuntu or macOS runner.
+</span><span class="">  549: 
+</span><span class="">  550: =head2 detect_project_type
+</span><span class="">  551: 
+</span><span class="">  552: Guess the package manager from the C&lt;run&gt; commands: C&lt;npm&gt;, C&lt;pip&gt;,
+</span><span class="">  553: C&lt;cargo&gt;, C&lt;bundler&gt; or C&lt;unknown&gt;.
+</span><span class="">  554: 
+</span><span class="">  555: =head2 min
+</span><span class="">  556: 
+</span><span class="">  557: The smaller of two numbers.
+</span><span class="">  558: 
+</span><span class="">  559: =cut
+</span><span class="">  560: 
+</span><span class="">  561: =head1 AUTHOR
+</span><span class="">  562: 
+</span><span class="">  563: Nigel Horne E&lt;lt&gt;njh@nigelhorne.comE&lt;gt&gt;
+</span><span class="">  564: 
+</span><span class="">  565: L&lt;https://github.com/nigelhorne&gt;
+</span><span class="">  566: 
+</span><span class="">  567: =head1 LICENCE
+</span><span class="">  568: 
+</span><span class="">  569: Copyright 2025-2026 Nigel Horne.
+</span><span class="">  570: 
+</span><span class="">  571: Usage is subject to license terms.
+</span><span class="">  572: 
+</span><span class="">  573: =cut
+</span><span class="">  574: 
+</span><span class="">  575: 1;
 </span></pre>
 
 <script>

@@ -291,12 +291,12 @@ a.intra-dot:hover { color: #7700bb; }
 <button class="toggle" onclick="toggleTheme()">🌙 Toggle Theme</button>
 <h1>lib/App/GHGen/Fixer.pm</h1>
 <div class="nav"><a href="Detector.pm.html">⬅ Previous</a> <a href="../../../../index.html">Index</a>
- <a href="Generator.pm.html">Next ➡</a></div><div class='summary'>
+ <a href="Interactive.pm.html">Next ➡</a></div><div class='summary'>
 <strong>Structural Coverage (Approximate)</strong><p>
 TER1 (Statement): 100.00%<br>
-TER2 (Branch): 85.48%<br>
+TER2 (Branch): 85.94%<br>
 TER3 (LCSAJ): 100.0% (9/9)<br>
-Approximate LCSAJ segments: 63<br>
+Approximate LCSAJ segments: 65<br>
 </div>
 
     <div class="legend">
@@ -471,7 +471,7 @@ Approximate LCSAJ segments: 63<br>
 </span><span class="">  130: 		&#39;maintenance&#39; =&gt; 1,  # Can update runners
 </span><span class="">  131: 	);
 </span><span class="">  132: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  133: 	return $fixable{$issue-&gt;{type}} // 0;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  133: 	return $fixable{$issue-&gt;{type} // &#39;&#39;} // 0;
 </span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  134: }
 </span><span class="">  135: 
 </span><span class="">  136: =head2 apply_fixes($workflow, $issues)
@@ -562,7 +562,7 @@ Approximate LCSAJ segments: 63<br>
 </span><span class="">  221: 
 </span><span class="">  222: 		for my $rule (@_APPLY_RULES) {
 </span><span class="">  223: 			my ($type, $pattern, $handler) = @$rule;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  224: 			if ($issue-&gt;{type} eq $type &amp;&amp; $issue-&gt;{message} =~ $pattern) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  224: 			if ($issue-&gt;{type} eq $type &amp;&amp; ($issue-&gt;{message} // &#39;&#39;) =~ $pattern) {
 </span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  225: 				$modified += $handler-&gt;($workflow);
 </span><span class="">  226: 				last;	# first-match-wins; one issue maps to exactly one fix
 </span><span class="">  227: 			}
@@ -599,352 +599,359 @@ Approximate LCSAJ segments: 63<br>
 </span><span class="">  258: =head3 Returns
 </span><span class="">  259: 
 </span><span class="">  260: The number of fixes applied (an integer &gt;= 0).  The file is only rewritten
-</span><span class="">  261: when the count is greater than zero.
-</span><span class="">  262: 
-</span><span class="">  263: =head3 Side Effects
-</span><span class="">  264: 
-</span><span class="">  265: Reads C&lt;$file&gt; from disk; rewrites C&lt;$file&gt; in place when fixes are applied.
-</span><span class="">  266: 
-</span><span class="">  267: =head3 Usage Example
-</span><span class="">  268: 
-</span><span class="">  269:     my $n = fix_workflow(&#39;.github/workflows/ci.yml&#39;, \@issues);
-</span><span class="">  270:     say &quot;$n fix(es) written to ci.yml.&quot;;
-</span><span class="">  271: 
-</span><span class="">  272: =head3 API SPECIFICATION
-</span><span class="">  273: 
-</span><span class="">  274: =head4 Input
-</span><span class="">  275: 
-</span><span class="">  276:     {
-</span><span class="">  277:         file   =&gt; { type =&gt; &#39;scalar&#39;,  required =&gt; 1 },
-</span><span class="">  278:         issues =&gt; { type =&gt; &#39;arrayref&#39;, required =&gt; 1 },
-</span><span class="">  279:     }
-</span><span class="">  280: 
-</span><span class="">  281: =head4 Output
-</span><span class="">  282: 
-</span><span class="">  283:     { type =&gt; &#39;scalar&#39; }   # non-negative integer
-</span><span class="">  284: 
-</span><span class="">  285: =head3 FORMAL SPECIFICATION
-</span><span class="">  286: 
-</span><span class="">  287:     fix_workflow : Path &Atilde;&#151; seq Issue &acirc;&#134;&#146; &acirc;&#132;&#149;
-</span><span class="">  288: 
-</span><span class="">  289:     w       &acirc;&#137;&#148; LoadFile(file)
-</span><span class="">  290:     fixes   &acirc;&#137;&#148; apply_fixes(w, issues)
-</span><span class="">  291:     fixes &gt; 0 &acirc;&#134;&#146; DumpFile(file, w)
-</span><span class="">  292: 
-</span><span class="">  293:     result &acirc;&#137;&#148; fixes
-</span><span class="">  294: 
-</span><span class="">  295: =cut
-</span><span class="">  296: 
-</span><span class="">  297: sub fix_workflow($file, $issues) {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">298 → 301 → 305</span></span>  298: 	my $workflow = LoadFile($file);
-</span><span class="">  299: 	my $fixes = apply_fixes($workflow, $issues);
+</span><span class="">  261: when the count is greater than zero.  A file that does not hold a mapping,
+</span><span class="">  262: such as an empty one, is left alone and 0 is returned.
+</span><span class="">  263: 
+</span><span class="">  264: =head3 Side Effects
+</span><span class="">  265: 
+</span><span class="">  266: Reads C&lt;$file&gt; from disk; rewrites C&lt;$file&gt; in place when fixes are applied.
+</span><span class="">  267: 
+</span><span class="">  268: =head3 Usage Example
+</span><span class="">  269: 
+</span><span class="">  270:     my $n = fix_workflow(&#39;.github/workflows/ci.yml&#39;, \@issues);
+</span><span class="">  271:     say &quot;$n fix(es) written to ci.yml.&quot;;
+</span><span class="">  272: 
+</span><span class="">  273: =head3 API SPECIFICATION
+</span><span class="">  274: 
+</span><span class="">  275: =head4 Input
+</span><span class="">  276: 
+</span><span class="">  277:     {
+</span><span class="">  278:         file   =&gt; { type =&gt; &#39;scalar&#39;,  required =&gt; 1 },
+</span><span class="">  279:         issues =&gt; { type =&gt; &#39;arrayref&#39;, required =&gt; 1 },
+</span><span class="">  280:     }
+</span><span class="">  281: 
+</span><span class="">  282: =head4 Output
+</span><span class="">  283: 
+</span><span class="">  284:     { type =&gt; &#39;scalar&#39; }   # non-negative integer
+</span><span class="">  285: 
+</span><span class="">  286: =head3 FORMAL SPECIFICATION
+</span><span class="">  287: 
+</span><span class="">  288:     fix_workflow : Path &Atilde;&#151; seq Issue &acirc;&#134;&#146; &acirc;&#132;&#149;
+</span><span class="">  289: 
+</span><span class="">  290:     w       &acirc;&#137;&#148; LoadFile(file)
+</span><span class="">  291:     fixes   &acirc;&#137;&#148; apply_fixes(w, issues)
+</span><span class="">  292:     fixes &gt; 0 &acirc;&#134;&#146; DumpFile(file, w)
+</span><span class="">  293: 
+</span><span class="">  294:     result &acirc;&#137;&#148; fixes
+</span><span class="">  295: 
+</span><span class="">  296: =cut
+</span><span class="">  297: 
+</span><span class="">  298: sub fix_workflow($file, $issues) {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">299 → 307 → 311</span></span>  299: 	my $workflow = LoadFile($file);
 </span><span class="">  300: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  301: 	if ($fixes &gt; 0) {
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  302: 		DumpFile($file, $workflow);
-</span><span class="">  303: 	}
-</span><span class="">  304: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  305: 	return $fixes;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  306: }
-</span><span class="">  307: 
-</span><span class="">  308: # Fix implementations
-</span><span class="">  309: 
-</span><span class="">  310: sub add_caching($workflow) {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">311 → 314 → 338</span></span>  311: 	my $jobs = $workflow-&gt;{jobs} or return 0;
-</span><span class="">  312: 	my $modified = 0;
+</span><span class="">  301: 	# An empty, comment-only, scalar or list file has nothing to fix, and
+</span><span class="">  302: 	# must not be overwritten
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  303: 	return 0 unless ref $workflow eq &#39;HASH&#39;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  304: 
+</span><span class="">  305: 	my $fixes = apply_fixes($workflow, $issues);
+</span><span class="">  306: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  307: 	if ($fixes &gt; 0) {
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  308: 		DumpFile($file, $workflow);
+</span><span class="">  309: 	}
+</span><span class="">  310: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  311: 	return $fixes;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  312: }
 </span><span class="">  313: 
-</span><span class="">  314: 	for my $job (values %$jobs) {
-</span><span class="">  315: 		my $steps = $job-&gt;{steps} or next;
-</span><span class="">  316: 
-</span><span class="">  317: 		# Check if already has caching
-</span><span class="">  318: 		my $has_cache = grep { $_-&gt;{uses} &amp;&amp; $_-&gt;{uses} =~ /actions\/cache/ } @$steps;
-</span><span class="">  319: 		next if $has_cache;
-</span><span class="">  320: 
-</span><span class="">  321: 		# Detect project type and add appropriate cache
-</span><span class="">  322: 		my $cache_step = detect_and_create_cache_step($steps);
-</span><span class="">  323: 		next unless $cache_step;
-</span><span class="">  324: 
-</span><span class="">  325: 		# Insert cache step after checkout
-</span><span class="">  326: 		my $insert_at = 0;
-</span><span class="">  327: 		for my $i (0 .. $#$steps) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  328: 			if ($steps-&gt;[$i]-&gt;{uses} &amp;&amp; $steps-&gt;[$i]-&gt;{uses} =~ /actions\/checkout/) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  329: 				$insert_at = $i + 1;
-</span><span class="">  330: 				last;
-</span><span class="">  331: 			}
-</span><span class="">  332: 		}
-</span><span class="">  333: 
-</span><span class="">  334: 		splice @$steps, $insert_at, 0, $cache_step;
-</span><span class="">  335: 		$modified++;
-</span><span class="">  336: 	}
-</span><span class="">  337: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  338: 	return $modified;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  339: }
-</span><span class="">  340: 
-</span><span class="">  341: sub detect_and_create_cache_step($steps) {
-</span><span class="">  342: 	# Detect project type from steps
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">343 → 343 → 398</span></span>  343: 	for my $step (@$steps) {
-</span><span class="">  344: 		my $run = $step-&gt;{run} // &#39;&#39;;
-</span><span class="">  345: 
-</span><span class="">  346: 		# Node.js
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  347: 		if ($run =~ /npm (?:install|ci)/ || ($step-&gt;{uses} &amp;&amp; $step-&gt;{uses} =~ /setup-node/)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  348: 			return {
-</span><span class="">  349: 				name =&gt; &#39;Cache dependencies&#39;,
-</span><span class="">  350: 				uses =&gt; &#39;actions/cache@v5&#39;,
-</span><span class="">  351: 				with =&gt; {
-</span><span class="">  352: 					path =&gt; &#39;~/.npm&#39;,
-</span><span class="">  353: 					key =&gt; &#39;${{ runner.os }}-node-${{ hashFiles(\&#39;**/package-lock.json\&#39;) }}&#39;,
-</span><span class="">  354: 					&#39;restore-keys&#39; =&gt; &#39;${{ runner.os }}-node-&#39;,
-</span><span class="">  355: 				},
-</span><span class="">  356: 			};
-</span><span class="">  357: 		}
-</span><span class="">  358: 
-</span><span class="">  359: 		# Python
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  360: 		if ($run =~ /pip install/ || ($step-&gt;{uses} &amp;&amp; $step-&gt;{uses} =~ /setup-python/)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  361: 			return {
-</span><span class="">  362: 				name =&gt; &#39;Cache pip packages&#39;,
-</span><span class="">  363: 				uses =&gt; &#39;actions/cache@v5&#39;,
-</span><span class="">  364: 				with =&gt; {
-</span><span class="">  365: 					path =&gt; &#39;~/.cache/pip&#39;,
-</span><span class="">  366: 					key =&gt; &#39;${{ runner.os }}-pip-${{ hashFiles(\&#39;**/requirements.txt\&#39;) }}&#39;,
-</span><span class="">  367: 					&#39;restore-keys&#39; =&gt; &#39;${{ runner.os }}-pip-&#39;,
-</span><span class="">  368: 				},
-</span><span class="">  369: 			};
-</span><span class="">  370: 		}
-</span><span class="">  371: 
-</span><span class="">  372: 		# Rust
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  373: 		if ($run =~ /cargo (?:build|test)/) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  374: 			return {
-</span><span class="">  375: 				name =&gt; &#39;Cache cargo&#39;,
-</span><span class="">  376: 				uses =&gt; &#39;actions/cache@v5&#39;,
-</span><span class="">  377: 				with =&gt; {
-</span><span class="">  378: 					path =&gt; &quot;~/.cargo/bin/\n~/.cargo/registry/index/\n~/.cargo/registry/cache/\n~/.cargo/git/db/\ntarget/&quot;,
-</span><span class="">  379: 					key =&gt; &#39;${{ runner.os }}-cargo-${{ hashFiles(\&#39;**/Cargo.lock\&#39;) }}&#39;,
-</span><span class="">  380: 				},
-</span><span class="">  381: 			};
-</span><span class="">  382: 		}
-</span><span class="">  383: 
-</span><span class="">  384: 		# Go
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  385: 		if ($run =~ /go (?:build|test)/ || ($step-&gt;{uses} &amp;&amp; $step-&gt;{uses} =~ /setup-go/)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  386: 			return {
-</span><span class="">  387: 				name =&gt; &#39;Cache Go modules&#39;,
-</span><span class="">  388: 				uses =&gt; &#39;actions/cache@v5&#39;,
-</span><span class="">  389: 				with =&gt; {
-</span><span class="">  390: 					path =&gt; &#39;~/go/pkg/mod&#39;,
-</span><span class="">  391: 					key =&gt; &#39;${{ runner.os }}-go-${{ hashFiles(\&#39;**/go.sum\&#39;) }}&#39;,
-</span><span class="">  392: 					&#39;restore-keys&#39; =&gt; &#39;${{ runner.os }}-go-&#39;,
-</span><span class="">  393: 				},
-</span><span class="">  394: 			};
-</span><span class="">  395: 		}
-</span><span class="">  396: 	}
-</span><span class="">  397: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  398: 	return undef;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  399: }
-</span><span class="">  400: 
-</span><span class="">  401: sub fix_unpinned_actions($workflow) {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">402 → 405 → 420</span></span>  402: 	my $jobs = $workflow-&gt;{jobs} or return 0;
-</span><span class="">  403: 	my $modified = 0;
-</span><span class="">  404: 
-</span><span class="">  405: 	for my $job (values %$jobs) {
-</span><span class="">  406: 		my $steps = $job-&gt;{steps} or next;
-</span><span class="">  407: 		for my $step (@$steps) {
-</span><span class="">  408: 			next unless $step-&gt;{uses};
-</span><span class="">  409: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  410: 			if ($step-&gt;{uses} =~ /^(.+?)\@(?:master|main)$/) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  411: 				my $action = $1;
-</span><span class="">  412: 				# Map to appropriate version
-</span><span class="">  413: 				my $version = get_latest_version($action);
-</span><span class="">  414: 				$step-&gt;{uses} = &quot;$action\@$version&quot;;
-</span><span class="">  415: 				$modified++;
-</span><span class="">  416: 			}
-</span><span class="">  417: 		}
-</span><span class="">  418: 	}
-</span><span class="">  419: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  420: 	return $modified;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  421: }
-</span><span class="">  422: 
-</span><span class="">  423: sub add_permissions($workflow) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  424: 	return 0 if $workflow-&gt;{permissions};
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  425: 
-</span><span class="">  426: 	$workflow-&gt;{permissions} = { contents =&gt; &#39;read&#39; };
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  427: 	return 1;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  428: }
-</span><span class="">  429: 
-</span><span class="">  430: sub update_actions($workflow) {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">431 → 436 → 449</span></span>  431: 	my $jobs = $workflow-&gt;{jobs} or return 0;
-</span><span class="">  432: 	my $modified = 0;
-</span><span class="">  433: 
-</span><span class="">  434: 	# Premise: %ACTION_UPDATES is the canonical version table (defined above).
-</span><span class="">  435: 	# Conclusion: this function and find_outdated_actions (Analyzer) are always in sync.
-</span><span class="">  436: 	for my $job (values %$jobs) {
-</span><span class="">  437: 		my $steps = $job-&gt;{steps} or next;
-</span><span class="">  438: 		for my $step (@$steps) {
-</span><span class="">  439: 			next unless $step-&gt;{uses};
-</span><span class="">  440: 			for my $old (keys %ACTION_UPDATES) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  441: 				if ($step-&gt;{uses} =~ /^\Q$old\E/) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  442: 					$step-&gt;{uses} = $ACTION_UPDATES{$old};
-</span><span class="">  443: 					$modified++;
-</span><span class="">  444: 				}
-</span><span class="">  445: 			}
-</span><span class="">  446: 		}
-</span><span class="">  447: 	}
-</span><span class="">  448: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  449: 	return $modified;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  450: }
-</span><span class="">  451: 
-</span><span class="">  452: sub add_concurrency($workflow) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  453: 	return 0 if $workflow-&gt;{concurrency};
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  454: 
-</span><span class="">  455: 	$workflow-&gt;{concurrency} = {
-</span><span class="">  456: 		group =&gt; &#39;${{ github.workflow }}-${{ github.ref }}&#39;,
-</span><span class="">  457: 		&#39;cancel-in-progress&#39; =&gt; !!1,	# a YAML boolean, not a string
-</span><span class="">  458: 	};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  459: 	return 1;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  460: }
-</span><span class="">  461: 
-</span><span class="">  462: sub add_trigger_filters($workflow) {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">463 → 467 → 486</span></span>  463: 	my $on = $workflow-&gt;{on} or return 0;
-</span><span class="">  464: 	my $modified = 0;
-</span><span class="">  465: 
-</span><span class="">  466: 	# If &#39;on&#39; is just &#39;push&#39;, expand it
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  467: 	if (ref $on eq &#39;ARRAY&#39; &amp;&amp; grep { $_ eq &#39;push&#39; } @$on) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  468: 		$workflow-&gt;{on} = {
-</span><span class="">  469: 			push =&gt; {
-</span><span class="">  470: 				branches =&gt; [&#39;main&#39;, &#39;master&#39;],
-</span><span class="">  471: 			},
-</span><span class="">  472: 			pull_request =&gt; {
-</span><span class="">  473: 				branches =&gt; [&#39;main&#39;, &#39;master&#39;],
-</span><span class="">  474: 			},
-</span><span class="">  475: 		};
-</span><span class="">  476: 		$modified++;
-</span><span class="">  477: 	}
-</span><span class="">  478: 	elsif (ref $on eq &#39;HASH&#39; &amp;&amp; $on-&gt;{push} &amp;&amp; ref $on-&gt;{push} eq &#39;&#39;) {
-</span><span class="">  479: 		# &#39;push&#39; with no filters
-</span><span class="">  480: 		$on-&gt;{push} = {
-</span><span class="">  481: 			branches =&gt; [&#39;main&#39;, &#39;master&#39;],
+</span><span class="">  314: # Fix implementations
+</span><span class="">  315: 
+</span><span class="">  316: sub add_caching($workflow) {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">317 → 320 → 344</span></span>  317: 	my $jobs = $workflow-&gt;{jobs} or return 0;
+</span><span class="">  318: 	my $modified = 0;
+</span><span class="">  319: 
+</span><span class="">  320: 	for my $job (values %$jobs) {
+</span><span class="">  321: 		my $steps = $job-&gt;{steps} or next;
+</span><span class="">  322: 
+</span><span class="">  323: 		# Check if already has caching
+</span><span class="">  324: 		my $has_cache = grep { $_-&gt;{uses} &amp;&amp; $_-&gt;{uses} =~ /actions\/cache/ } @$steps;
+</span><span class="">  325: 		next if $has_cache;
+</span><span class="">  326: 
+</span><span class="">  327: 		# Detect project type and add appropriate cache
+</span><span class="">  328: 		my $cache_step = detect_and_create_cache_step($steps);
+</span><span class="">  329: 		next unless $cache_step;
+</span><span class="">  330: 
+</span><span class="">  331: 		# Insert cache step after checkout
+</span><span class="">  332: 		my $insert_at = 0;
+</span><span class="">  333: 		for my $i (0 .. $#$steps) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  334: 			if ($steps-&gt;[$i]-&gt;{uses} &amp;&amp; $steps-&gt;[$i]-&gt;{uses} =~ /actions\/checkout/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  335: 				$insert_at = $i + 1;
+</span><span class="">  336: 				last;
+</span><span class="">  337: 			}
+</span><span class="">  338: 		}
+</span><span class="">  339: 
+</span><span class="">  340: 		splice @$steps, $insert_at, 0, $cache_step;
+</span><span class="">  341: 		$modified++;
+</span><span class="">  342: 	}
+</span><span class="">  343: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  344: 	return $modified;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  345: }
+</span><span class="">  346: 
+</span><span class="">  347: sub detect_and_create_cache_step($steps) {
+</span><span class="">  348: 	# Detect project type from steps
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">349 → 349 → 404</span></span>  349: 	for my $step (@$steps) {
+</span><span class="">  350: 		my $run = $step-&gt;{run} // &#39;&#39;;
+</span><span class="">  351: 
+</span><span class="">  352: 		# Node.js
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  353: 		if ($run =~ /npm (?:install|ci)/ || ($step-&gt;{uses} &amp;&amp; $step-&gt;{uses} =~ /setup-node/)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  354: 			return {
+</span><span class="">  355: 				name =&gt; &#39;Cache dependencies&#39;,
+</span><span class="">  356: 				uses =&gt; &#39;actions/cache@v5&#39;,
+</span><span class="">  357: 				with =&gt; {
+</span><span class="">  358: 					path =&gt; &#39;~/.npm&#39;,
+</span><span class="">  359: 					key =&gt; &#39;${{ runner.os }}-node-${{ hashFiles(\&#39;**/package-lock.json\&#39;) }}&#39;,
+</span><span class="">  360: 					&#39;restore-keys&#39; =&gt; &#39;${{ runner.os }}-node-&#39;,
+</span><span class="">  361: 				},
+</span><span class="">  362: 			};
+</span><span class="">  363: 		}
+</span><span class="">  364: 
+</span><span class="">  365: 		# Python
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  366: 		if ($run =~ /pip install/ || ($step-&gt;{uses} &amp;&amp; $step-&gt;{uses} =~ /setup-python/)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  367: 			return {
+</span><span class="">  368: 				name =&gt; &#39;Cache pip packages&#39;,
+</span><span class="">  369: 				uses =&gt; &#39;actions/cache@v5&#39;,
+</span><span class="">  370: 				with =&gt; {
+</span><span class="">  371: 					path =&gt; &#39;~/.cache/pip&#39;,
+</span><span class="">  372: 					key =&gt; &#39;${{ runner.os }}-pip-${{ hashFiles(\&#39;**/requirements.txt\&#39;) }}&#39;,
+</span><span class="">  373: 					&#39;restore-keys&#39; =&gt; &#39;${{ runner.os }}-pip-&#39;,
+</span><span class="">  374: 				},
+</span><span class="">  375: 			};
+</span><span class="">  376: 		}
+</span><span class="">  377: 
+</span><span class="">  378: 		# Rust
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  379: 		if ($run =~ /cargo (?:build|test)/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  380: 			return {
+</span><span class="">  381: 				name =&gt; &#39;Cache cargo&#39;,
+</span><span class="">  382: 				uses =&gt; &#39;actions/cache@v5&#39;,
+</span><span class="">  383: 				with =&gt; {
+</span><span class="">  384: 					path =&gt; &quot;~/.cargo/bin/\n~/.cargo/registry/index/\n~/.cargo/registry/cache/\n~/.cargo/git/db/\ntarget/&quot;,
+</span><span class="">  385: 					key =&gt; &#39;${{ runner.os }}-cargo-${{ hashFiles(\&#39;**/Cargo.lock\&#39;) }}&#39;,
+</span><span class="">  386: 				},
+</span><span class="">  387: 			};
+</span><span class="">  388: 		}
+</span><span class="">  389: 
+</span><span class="">  390: 		# Go
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  391: 		if ($run =~ /go (?:build|test)/ || ($step-&gt;{uses} &amp;&amp; $step-&gt;{uses} =~ /setup-go/)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  392: 			return {
+</span><span class="">  393: 				name =&gt; &#39;Cache Go modules&#39;,
+</span><span class="">  394: 				uses =&gt; &#39;actions/cache@v5&#39;,
+</span><span class="">  395: 				with =&gt; {
+</span><span class="">  396: 					path =&gt; &#39;~/go/pkg/mod&#39;,
+</span><span class="">  397: 					key =&gt; &#39;${{ runner.os }}-go-${{ hashFiles(\&#39;**/go.sum\&#39;) }}&#39;,
+</span><span class="">  398: 					&#39;restore-keys&#39; =&gt; &#39;${{ runner.os }}-go-&#39;,
+</span><span class="">  399: 				},
+</span><span class="">  400: 			};
+</span><span class="">  401: 		}
+</span><span class="">  402: 	}
+</span><span class="">  403: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  404: 	return undef;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  405: }
+</span><span class="">  406: 
+</span><span class="">  407: sub fix_unpinned_actions($workflow) {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">408 → 411 → 426</span></span>  408: 	my $jobs = $workflow-&gt;{jobs} or return 0;
+</span><span class="">  409: 	my $modified = 0;
+</span><span class="">  410: 
+</span><span class="">  411: 	for my $job (values %$jobs) {
+</span><span class="">  412: 		my $steps = $job-&gt;{steps} or next;
+</span><span class="">  413: 		for my $step (@$steps) {
+</span><span class="">  414: 			next unless $step-&gt;{uses};
+</span><span class="">  415: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  416: 			if ($step-&gt;{uses} =~ /^(.+?)\@(?:master|main)$/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  417: 				my $action = $1;
+</span><span class="">  418: 				# Map to appropriate version
+</span><span class="">  419: 				my $version = get_latest_version($action);
+</span><span class="">  420: 				$step-&gt;{uses} = &quot;$action\@$version&quot;;
+</span><span class="">  421: 				$modified++;
+</span><span class="">  422: 			}
+</span><span class="">  423: 		}
+</span><span class="">  424: 	}
+</span><span class="">  425: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  426: 	return $modified;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  427: }
+</span><span class="">  428: 
+</span><span class="">  429: sub add_permissions($workflow) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  430: 	return 0 if $workflow-&gt;{permissions};
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  431: 
+</span><span class="">  432: 	$workflow-&gt;{permissions} = { contents =&gt; &#39;read&#39; };
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  433: 	return 1;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  434: }
+</span><span class="">  435: 
+</span><span class="">  436: sub update_actions($workflow) {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">437 → 442 → 456</span></span>  437: 	my $jobs = $workflow-&gt;{jobs} or return 0;
+</span><span class="">  438: 	my $modified = 0;
+</span><span class="">  439: 
+</span><span class="">  440: 	# Premise: %ACTION_UPDATES is the canonical version table (defined above).
+</span><span class="">  441: 	# Conclusion: this function and find_outdated_actions (Analyzer) are always in sync.
+</span><span class="">  442: 	for my $job (values %$jobs) {
+</span><span class="">  443: 		my $steps = $job-&gt;{steps} or next;
+</span><span class="">  444: 		for my $step (@$steps) {
+</span><span class="">  445: 			next unless $step-&gt;{uses};
+</span><span class="">  446: 			for my $old (keys %ACTION_UPDATES) {
+</span><span class="">  447: 				# Not &quot;@v3&quot; inside &quot;@v30&quot;, which would be a downgrade
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  448: 				if ($step-&gt;{uses} =~ /^\Q$old\E(?![0-9])/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  449: 					$step-&gt;{uses} = $ACTION_UPDATES{$old};
+</span><span class="">  450: 					$modified++;
+</span><span class="">  451: 				}
+</span><span class="">  452: 			}
+</span><span class="">  453: 		}
+</span><span class="">  454: 	}
+</span><span class="">  455: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  456: 	return $modified;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  457: }
+</span><span class="">  458: 
+</span><span class="">  459: sub add_concurrency($workflow) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  460: 	return 0 if $workflow-&gt;{concurrency};
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  461: 
+</span><span class="">  462: 	$workflow-&gt;{concurrency} = {
+</span><span class="">  463: 		group =&gt; &#39;${{ github.workflow }}-${{ github.ref }}&#39;,
+</span><span class="">  464: 		&#39;cancel-in-progress&#39; =&gt; !!1,	# a YAML boolean, not a string
+</span><span class="">  465: 	};
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  466: 	return 1;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  467: }
+</span><span class="">  468: 
+</span><span class="">  469: sub add_trigger_filters($workflow) {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">470 → 474 → 493</span></span>  470: 	my $on = $workflow-&gt;{on} or return 0;
+</span><span class="">  471: 	my $modified = 0;
+</span><span class="">  472: 
+</span><span class="">  473: 	# If &#39;on&#39; is just &#39;push&#39;, expand it
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  474: 	if (ref $on eq &#39;ARRAY&#39; &amp;&amp; grep { $_ eq &#39;push&#39; } @$on) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  475: 		$workflow-&gt;{on} = {
+</span><span class="">  476: 			push =&gt; {
+</span><span class="">  477: 				branches =&gt; [&#39;main&#39;, &#39;master&#39;],
+</span><span class="">  478: 			},
+</span><span class="">  479: 			pull_request =&gt; {
+</span><span class="">  480: 				branches =&gt; [&#39;main&#39;, &#39;master&#39;],
+</span><span class="">  481: 			},
 </span><span class="">  482: 		};
 </span><span class="">  483: 		$modified++;
 </span><span class="">  484: 	}
-</span><span class="">  485: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  486: 	return $modified;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  487: }
-</span><span class="">  488: 
-</span><span class="">  489: sub add_missing_timeout($workflow) {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">490 → 493 → 504</span></span>  490: 	my $jobs = $workflow-&gt;{jobs} or return 0;
-</span><span class="">  491: 	my $modified = 0;
+</span><span class="">  485: 	elsif (ref $on eq &#39;HASH&#39; &amp;&amp; $on-&gt;{push} &amp;&amp; ref $on-&gt;{push} eq &#39;&#39;) {
+</span><span class="">  486: 		# &#39;push&#39; with no filters
+</span><span class="">  487: 		$on-&gt;{push} = {
+</span><span class="">  488: 			branches =&gt; [&#39;main&#39;, &#39;master&#39;],
+</span><span class="">  489: 		};
+</span><span class="">  490: 		$modified++;
+</span><span class="">  491: 	}
 </span><span class="">  492: 
-</span><span class="">  493: 	for my $job_name (keys %$jobs) {
-</span><span class="">  494: 		my $job = $jobs-&gt;{$job_name};
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  493: 	return $modified;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  494: }
 </span><span class="">  495: 
-</span><span class="">  496: 		# Skip if timeout already exists
-</span><span class="">  497: 		next if exists $job-&gt;{&#39;timeout-minutes&#39;};
-</span><span class="">  498: 
-</span><span class="">  499: 		# Insert default timeout
-</span><span class="">  500: 		$job-&gt;{&#39;timeout-minutes&#39;} = $DEFAULT_TIMEOUT_MINUTES;
-</span><span class="">  501: 		$modified++;
-</span><span class="">  502: 	}
-</span><span class="">  503: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  504: 	return $modified;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  505: }
-</span><span class="">  506: 
-</span><span class="">  507: sub update_runners($workflow) {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">508 → 518 → 527</span></span>  508: 	my $jobs = $workflow-&gt;{jobs} or return 0;
-</span><span class="">  509: 	my $modified = 0;
+</span><span class="">  496: sub add_missing_timeout($workflow) {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">497 → 500 → 511</span></span>  497: 	my $jobs = $workflow-&gt;{jobs} or return 0;
+</span><span class="">  498: 	my $modified = 0;
+</span><span class="">  499: 
+</span><span class="">  500: 	for my $job_name (keys %$jobs) {
+</span><span class="">  501: 		my $job = $jobs-&gt;{$job_name};
+</span><span class="">  502: 
+</span><span class="">  503: 		# Skip if timeout already exists
+</span><span class="">  504: 		next if exists $job-&gt;{&#39;timeout-minutes&#39;};
+</span><span class="">  505: 
+</span><span class="">  506: 		# Insert default timeout
+</span><span class="">  507: 		$job-&gt;{&#39;timeout-minutes&#39;} = $DEFAULT_TIMEOUT_MINUTES;
+</span><span class="">  508: 		$modified++;
+</span><span class="">  509: 	}
 </span><span class="">  510: 
-</span><span class="">  511: 	my %runner_updates = (
-</span><span class="">  512: 		&#39;ubuntu-18.04&#39; =&gt; &#39;ubuntu-latest&#39;,
-</span><span class="">  513: 		&#39;ubuntu-16.04&#39; =&gt; &#39;ubuntu-latest&#39;,
-</span><span class="">  514: 		&#39;macos-10.15&#39;  =&gt; &#39;macos-latest&#39;,
-</span><span class="">  515: 		&#39;windows-2016&#39; =&gt; &#39;windows-latest&#39;,
-</span><span class="">  516: 	);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  511: 	return $modified;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  512: }
+</span><span class="">  513: 
+</span><span class="">  514: sub update_runners($workflow) {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">515 → 525 → 534</span></span>  515: 	my $jobs = $workflow-&gt;{jobs} or return 0;
+</span><span class="">  516: 	my $modified = 0;
 </span><span class="">  517: 
-</span><span class="">  518: 	for my $job (values %$jobs) {
-</span><span class="">  519: 		my $runs_on = $job-&gt;{&#39;runs-on&#39;} or next;
-</span><span class="">  520: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  521: 		if (exists $runner_updates{$runs_on}) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  522: 			$job-&gt;{&#39;runs-on&#39;} = $runner_updates{$runs_on};
-</span><span class="">  523: 			$modified++;
-</span><span class="">  524: 		}
-</span><span class="">  525: 	}
-</span><span class="">  526: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  527: 	return $modified;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  528: }
-</span><span class="">  529: 
-</span><span class="">  530: sub get_latest_version($action) {
-</span><span class="">  531: 	my %versions = (
-</span><span class="">  532: 		&#39;actions/checkout&#39; =&gt; &#39;v6&#39;,
-</span><span class="">  533: 		&#39;actions/cache&#39; =&gt; &#39;v5&#39;,
-</span><span class="">  534: 		&#39;actions/setup-node&#39; =&gt; &#39;v4&#39;,
-</span><span class="">  535: 		&#39;actions/setup-python&#39; =&gt; &#39;v5&#39;,
-</span><span class="">  536: 		&#39;actions/setup-go&#39; =&gt; &#39;v5&#39;,
-</span><span class="">  537: 		&#39;actions/upload-artifact&#39; =&gt; &#39;v4&#39;,
-</span><span class="">  538: 		&#39;actions/download-artifact&#39; =&gt; &#39;v4&#39;,
-</span><span class="">  539: 	);
-</span><span class="">  540: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  541: 	return $versions{$action} // &#39;v4&#39;;  # Default fallback
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  542: }
-</span><span class="">  543: 
-</span><span class="">  544: =head1 INTERNAL FUNCTIONS
-</span><span class="">  545: 
-</span><span class="">  546: Not exported; described for maintainers.
+</span><span class="">  518: 	my %runner_updates = (
+</span><span class="">  519: 		&#39;ubuntu-18.04&#39; =&gt; &#39;ubuntu-latest&#39;,
+</span><span class="">  520: 		&#39;ubuntu-16.04&#39; =&gt; &#39;ubuntu-latest&#39;,
+</span><span class="">  521: 		&#39;macos-10.15&#39;  =&gt; &#39;macos-latest&#39;,
+</span><span class="">  522: 		&#39;windows-2016&#39; =&gt; &#39;windows-latest&#39;,
+</span><span class="">  523: 	);
+</span><span class="">  524: 
+</span><span class="">  525: 	for my $job (values %$jobs) {
+</span><span class="">  526: 		my $runs_on = $job-&gt;{&#39;runs-on&#39;} or next;
+</span><span class="">  527: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  528: 		if (exists $runner_updates{$runs_on}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  529: 			$job-&gt;{&#39;runs-on&#39;} = $runner_updates{$runs_on};
+</span><span class="">  530: 			$modified++;
+</span><span class="">  531: 		}
+</span><span class="">  532: 	}
+</span><span class="">  533: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  534: 	return $modified;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  535: }
+</span><span class="">  536: 
+</span><span class="">  537: sub get_latest_version($action) {
+</span><span class="">  538: 	my %versions = (
+</span><span class="">  539: 		&#39;actions/checkout&#39; =&gt; &#39;v6&#39;,
+</span><span class="">  540: 		&#39;actions/cache&#39; =&gt; &#39;v5&#39;,
+</span><span class="">  541: 		&#39;actions/setup-node&#39; =&gt; &#39;v4&#39;,
+</span><span class="">  542: 		&#39;actions/setup-python&#39; =&gt; &#39;v5&#39;,
+</span><span class="">  543: 		&#39;actions/setup-go&#39; =&gt; &#39;v5&#39;,
+</span><span class="">  544: 		&#39;actions/upload-artifact&#39; =&gt; &#39;v4&#39;,
+</span><span class="">  545: 		&#39;actions/download-artifact&#39; =&gt; &#39;v4&#39;,
+</span><span class="">  546: 	);
 </span><span class="">  547: 
-</span><span class="">  548: =head2 add_caching
-</span><span class="">  549: 
-</span><span class="">  550: Add a cache step to each job that needs one.
-</span><span class="">  551: 
-</span><span class="">  552: =head2 detect_and_create_cache_step
-</span><span class="">  553: 
-</span><span class="">  554: The cache step suited to these steps, or C&lt;undef&gt;.
-</span><span class="">  555: 
-</span><span class="">  556: =head2 fix_unpinned_actions
-</span><span class="">  557: 
-</span><span class="">  558: Replace C&lt;@master&gt; and C&lt;@main&gt; with a version.
-</span><span class="">  559: 
-</span><span class="">  560: =head2 add_permissions
-</span><span class="">  561: 
-</span><span class="">  562: Add read-only C&lt;contents&gt; permission if none is set.
-</span><span class="">  563: 
-</span><span class="">  564: =head2 update_actions
-</span><span class="">  565: 
-</span><span class="">  566: Upgrade the actions listed in C&lt;%ACTION_UPDATES&gt;.
-</span><span class="">  567: 
-</span><span class="">  568: =head2 add_concurrency
-</span><span class="">  569: 
-</span><span class="">  570: Add a concurrency group that cancels superseded runs.
-</span><span class="">  571: 
-</span><span class="">  572: =head2 add_trigger_filters
-</span><span class="">  573: 
-</span><span class="">  574: Limit an unfiltered C&lt;push&gt; trigger to the main branches.
-</span><span class="">  575: 
-</span><span class="">  576: =head2 add_missing_timeout
-</span><span class="">  577: 
-</span><span class="">  578: Give each job without one a C&lt;timeout-minutes&gt;.
-</span><span class="">  579: 
-</span><span class="">  580: =head2 update_runners
-</span><span class="">  581: 
-</span><span class="">  582: Replace retired runner labels.
-</span><span class="">  583: 
-</span><span class="">  584: =head2 get_latest_version
-</span><span class="">  585: 
-</span><span class="">  586: The version to pin an action to; C&lt;v4&gt; if it is not known.
-</span><span class="">  587: 
-</span><span class="">  588: =cut
-</span><span class="">  589: 
-</span><span class="">  590: =head1 AUTHOR
-</span><span class="">  591: 
-</span><span class="">  592: Nigel Horne E&lt;lt&gt;njh@nigelhorne.comE&lt;gt&gt;
-</span><span class="">  593: 
-</span><span class="">  594: L&lt;https://github.com/nigelhorne&gt;
-</span><span class="">  595: 
-</span><span class="">  596: =head1 COPYRIGHT AND LICENSE
-</span><span class="">  597: 
-</span><span class="">  598: Copyright 2025-2026 Nigel Horne.
-</span><span class="">  599: 
-</span><span class="">  600: Usage is subject to license terms.
-</span><span class="">  601: 
-</span><span class="">  602: The license terms of this software are as follows:
-</span><span class="">  603: 
-</span><span class="">  604: =cut
-</span><span class="">  605: 
-</span><span class="">  606: 1;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  548: 	return $versions{$action} // &#39;v4&#39;;  # Default fallback
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  549: }
+</span><span class="">  550: 
+</span><span class="">  551: =head1 INTERNAL FUNCTIONS
+</span><span class="">  552: 
+</span><span class="">  553: Not exported; described for maintainers.
+</span><span class="">  554: 
+</span><span class="">  555: =head2 add_caching
+</span><span class="">  556: 
+</span><span class="">  557: Add a cache step to each job that needs one.
+</span><span class="">  558: 
+</span><span class="">  559: =head2 detect_and_create_cache_step
+</span><span class="">  560: 
+</span><span class="">  561: The cache step suited to these steps, or C&lt;undef&gt;.
+</span><span class="">  562: 
+</span><span class="">  563: =head2 fix_unpinned_actions
+</span><span class="">  564: 
+</span><span class="">  565: Replace C&lt;@master&gt; and C&lt;@main&gt; with a version.
+</span><span class="">  566: 
+</span><span class="">  567: =head2 add_permissions
+</span><span class="">  568: 
+</span><span class="">  569: Add read-only C&lt;contents&gt; permission if none is set.
+</span><span class="">  570: 
+</span><span class="">  571: =head2 update_actions
+</span><span class="">  572: 
+</span><span class="">  573: Upgrade the actions listed in C&lt;%ACTION_UPDATES&gt;.
+</span><span class="">  574: 
+</span><span class="">  575: =head2 add_concurrency
+</span><span class="">  576: 
+</span><span class="">  577: Add a concurrency group that cancels superseded runs.
+</span><span class="">  578: 
+</span><span class="">  579: =head2 add_trigger_filters
+</span><span class="">  580: 
+</span><span class="">  581: Limit an unfiltered C&lt;push&gt; trigger to the main branches.
+</span><span class="">  582: 
+</span><span class="">  583: =head2 add_missing_timeout
+</span><span class="">  584: 
+</span><span class="">  585: Give each job without one a C&lt;timeout-minutes&gt;.
+</span><span class="">  586: 
+</span><span class="">  587: =head2 update_runners
+</span><span class="">  588: 
+</span><span class="">  589: Replace retired runner labels.
+</span><span class="">  590: 
+</span><span class="">  591: =head2 get_latest_version
+</span><span class="">  592: 
+</span><span class="">  593: The version to pin an action to; C&lt;v4&gt; if it is not known.
+</span><span class="">  594: 
+</span><span class="">  595: =cut
+</span><span class="">  596: 
+</span><span class="">  597: =head1 AUTHOR
+</span><span class="">  598: 
+</span><span class="">  599: Nigel Horne E&lt;lt&gt;njh@nigelhorne.comE&lt;gt&gt;
+</span><span class="">  600: 
+</span><span class="">  601: L&lt;https://github.com/nigelhorne&gt;
+</span><span class="">  602: 
+</span><span class="">  603: =head1 COPYRIGHT AND LICENSE
+</span><span class="">  604: 
+</span><span class="">  605: Copyright 2025-2026 Nigel Horne.
+</span><span class="">  606: 
+</span><span class="">  607: Usage is subject to license terms.
+</span><span class="">  608: 
+</span><span class="">  609: The license terms of this software are as follows:
+</span><span class="">  610: 
+</span><span class="">  611: =cut
+</span><span class="">  612: 
+</span><span class="">  613: 1;
 </span></pre>
 
 <script>
