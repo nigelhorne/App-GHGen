@@ -1,8 +1,12 @@
 Revision history for App-GHGen
 
-0.15
+0.15	Wed Dec 30 01:09:10 PM EST 2026
 	[ Enhancements ]
-	- Updated to actions-setup-perl to 1.44.6
+	- Updated actions-setup-perl to 1.44.6
+	- Updated create-pull-request to 8.1.5
+	- The GitHub Action's mode input now works: auto-fix fixes the workflows,
+	  and pr also opens a pull request.  It has a new invalid-files output.
+	- YAML::XS 0.89 or later is now required
 	- Perl workflows: Windows with Perl 5.42 now uses Strawberry Perl too.
 	  The default 5.42.3 build crashes when it loads an XS module built in
 	  the job (DBI 1.656, exit code 0xC0000005), so cpanm reports "No MYMETA
@@ -18,6 +22,15 @@ Revision history for App-GHGen
 	  YAML but not shaped like a workflow.
 	- ghgen analyze (without --fix) now exits 1 if any file is invalid, and
 	  the summary counts the invalid files.
+	- ghgen analyze --estimate no longer crashes when a job's strategy or
+	  matrix is not a mapping, for example a matrix given as an expression.
+	- ghgen analyze --fix now writes cancel-in-progress as a boolean, not the
+	  string 'true', and warns when it removes comments.  The documentation
+	  no longer claims that comments are preserved.
+	- The GitHub Action could not read the number of fixes from coloured
+	  output, so it never opened a pull request.
+	- The GitHub Action now comments on a pull request when the only problem
+	  is an invalid workflow file.
 	- ghgen analyze --fix now exits 0 when it runs to completion.  It exited 1
 	  if any issue was found, even a fixed one, which made the GitHub Action
 	  fail without showing its report.

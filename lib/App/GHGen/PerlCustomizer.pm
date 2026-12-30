@@ -14,7 +14,7 @@ our @EXPORT_OK = qw(
 	generate_custom_perl_workflow
 );
 
-our $VERSION = '0.14';
+our $VERSION = '0.15';
 
 Readonly my $DEFAULT_TIMEOUT_MINUTES => 60;
 

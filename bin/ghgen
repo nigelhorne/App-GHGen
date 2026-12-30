@@ -248,12 +248,16 @@ sub cmd_analyze() {
 
 			if ($opts{fix} && @fixable) {
 				say "  " . colored(['yellow'], "⚙ ") . "Applying " . scalar(@fixable) . " fix(es)...";
+				my $had_comments = $file->slurp_raw =~ /^\s*#/m;
 
 				my $fixes = fix_workflow($file, \@fixable);
 				$total_fixes += $fixes;
 
 				if ($fixes > 0) {
 					say "  " . colored(['green'], "✓ ") . "Applied $fixes fix(es)";
+					if ($had_comments) {
+						say "  " . colored(['yellow'], "⚠ ") . "The file was rewritten and its comments were removed";
+					}
 				} else {
 					say "  " . colored(['yellow'], "⚠ ") . "Could not apply some fixes automatically";
 				}
@@ -591,6 +595,8 @@ Checks for:
 
 A file that is not valid YAML, or is not shaped like a workflow, is reported
 and left unchanged, and the other files are still analyzed.
+
+C<--fix> rewrites each file that it changes, so its comments are lost.
 
 Exit status: C<ghgen analyze> exits 1 if it finds any issue or invalid file,
 so that it can be used as a check.  C<ghgen analyze --fix> exits 0 when it runs to completion,
